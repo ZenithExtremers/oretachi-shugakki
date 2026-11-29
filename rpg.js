@@ -534,7 +534,7 @@ export function makeRPG(ctx) {
           const boss = x.n === bossOf(r.subj);
           const sv = starsOf(`${r.subj}-${x.k}-${x.n}`)[mapDiff];
           return `<button class="rp-spot${boss ? ' boss' : ''}${x.done ? ' done' : ''}${isHere ? ' here' : ''}" style="left:${pos[i].x}%;top:${top}px" data-rp="stage" data-k="${x.k}" data-n="${x.n}" ${x.open ? '' : 'disabled'}>
-            <span class="c">${!x.open ? '🔒' : boss ? esc(E.boss[x.k]?.[1] || '👑') : x.n}</span>
+            <span class="c">${!x.open ? '🔒' : boss ? ((ic) => (ic.startsWith('<svg') ? ic : esc(ic)))(E.boss[x.k]?.[1] || '👑') : x.n}</span>
             <small>${boss ? 'BOSS' : 'STAGE ' + x.n}${x.done ? ` <i class="rp-stars">${starTxt(sv)}</i>` : ''}</small>
             ${isHere ? `<img class="rp-me" src="${heroSrc()}" alt="">` : ''}
           </button>`;

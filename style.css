@@ -500,7 +500,8 @@ img.rp-face { object-fit: cover; background: #fff; }
 .rp-day .rp-lecb.on { color: #1a1033; background: #f5c542; }
 .rp-spot { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 3px; border: 0; background: none; padding: 0; cursor: pointer; color: var(--text); }
 .rp-spot .c { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: 20px; color: #2a1650; background: radial-gradient(circle at 35% 30%, #fff3c4, #f5c542 60%, #c98f1a); border: 3px solid #fff3c4; box-shadow: 0 4px 0 #8a5a0c, 0 0 18px rgba(245, 197, 66, .45); }
-.rp-spot.boss .c { width: 72px; height: 72px; font-size: 38px; background: radial-gradient(circle at 35% 30%, #ff9aa9, #e11d48 65%, #7f1230); border-color: #ffd1d9; box-shadow: 0 4px 0 #4c0a1d, 0 0 22px rgba(225, 29, 72, .5); }
+.rp-spot .c svg { width: 100%; height: 100%; border-radius: 50%; }
+.rp-spot.boss .c { overflow: hidden; width: 72px; height: 72px; font-size: 38px; background: radial-gradient(circle at 35% 30%, #ff9aa9, #e11d48 65%, #7f1230); border-color: #ffd1d9; box-shadow: 0 4px 0 #4c0a1d, 0 0 22px rgba(225, 29, 72, .5); }
 .rp-spot.done .c { background: radial-gradient(circle at 35% 30%, #c7ffd8, #22c55e 65%, #11733a); border-color: #d1ffe0; box-shadow: 0 4px 0 #0b4a25; color: #fff; }
 .rp-spot small { font-size: 11px; font-weight: 800; letter-spacing: .04em; color: #fff3c4; text-shadow: 0 1px 2px #000; }
 .rp-spot[disabled] { cursor: default; }
