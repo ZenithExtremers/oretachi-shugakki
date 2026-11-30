@@ -7,6 +7,12 @@ const SHELL = [
   'audio/toeicL-p1.mp3', 'audio/toeicL-p2.mp3', 'audio/toeicL-p3.mp3', 'audio/toeicL-p4.mp3', // リスニングの日本語の案内（オフラインでも鳴るように）
 ];
 
+// 新しい版を確実に取る：ブラウザに残った古いファイルを使わず、毎回サーバーに確かめる
+function fresh(req) {
+  return req.mode === 'navigate'
+    ? fetch(new Request(req.url, { cache: 'no-cache', credentials: 'same-origin' }))
+    : fetch(req, { cache: 'no-cache' });
+}
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
@@ -23,7 +29,7 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
   e.respondWith(
-    fetch(req)
+    fresh(req)
       .then((res) => {
         if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
         return res;
