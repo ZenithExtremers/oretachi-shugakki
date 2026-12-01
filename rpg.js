@@ -146,7 +146,7 @@ const SKILL_DESC = {
   inertia: (k) => `${k.pow}ターンのあいだ、間違えてもコンボが切れず、受けるダメージ半分`,
 };
 const RAR = ['', '★', '★★', '★★★', '★★★★'];
-// レベル上限（★ごと）。ガチャでかぶると上限+5（限界突破）。主人公は上限なし（保留中）
+// レベル上限（★ごと）。ガチャでかぶると上限+1（★★★★は+5）。主人公は上限なし（保留中）
 const RCAP = { 1: 30, 2: 40, 3: 50, 4: 50 };
 // 主人公のセリフ（明るく丁寧な実況風。オリジナル）
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
@@ -323,7 +323,10 @@ export function makeRPG(ctx) {
     if (!r.wmiss) r.wmiss = {}; // 冒険の単語4択で間違えた単語（復讐の対象）
     if (!r.rev) r.rev = { n: 0, log: [] }; // 晴らした恨み
     if (r.heroLb === undefined) { r.heroLb = Math.max(0, Math.ceil((r.hero.lv - 50) / MAT.plus)); r.mats = r.mats || 0; r.heroSkill = 0; }
-    if (!r.lbv5) { for (const [id, o] of Object.entries(r.owned)) if (o.lb && CHARS[id] && !CHARS[id].limited) o.lb *= 5; r.lbv5 = 1; } // かぶりの上限+1 → +5 に変わったので、前のぶんも5倍
+    // かぶりの上限開放：★★★★だけ+5（ほかは+1のまま）。前のぶんも★★★★だけ5倍
+    const gachaOf = (id, rar) => CHARS[id] && !CHARS[id].limited && (rar ? CHARS[id].rar === 4 : CHARS[id].rar !== 4);
+    if (r.lbv5 && !r.lbfix) { for (const [id, o] of Object.entries(r.owned)) if (o.lb && gachaOf(id, false)) o.lb = Math.round(o.lb / 5); r.lbfix = 1; } // v4.21.0 で★★★★以外も5倍にしてしまったぶんを戻す
+    if (!r.lbv5) { for (const [id, o] of Object.entries(r.owned)) if (o.lb && gachaOf(id, true)) o.lb *= 5; r.lbv5 = 1; r.lbfix = 1; }
     if (!r.capv) { for (const [id, o] of Object.entries(r.owned)) { const b = RCAP[CHARS[id]?.rar] || 99; o.lb = Math.max(o.lb || 0, o.lv - b); } r.capv = 1; } // 前のデータで上限を超えている分は限界突破あつかい
     return r;
   };
@@ -948,7 +951,7 @@ export function makeRPG(ctx) {
       if (fb && !fb.disabled && sel) {
         const n = +fb.dataset.feed; if (S.food < n) return;
         const o = sel === 'hero' ? r.hero : r.owned[sel];
-        if (o.lv >= capOf(sel)) { toast(`Lv.${capOf(sel)} が上限。ガチャでかぶると上限+5（限界突破）`); return; }
+        if (o.lv >= capOf(sel)) { toast(`Lv.${capOf(sel)} が上限。ガチャでかぶると上限+1（★★★★は+5）`); return; }
         S.food -= n;
         const ups = feedTo(sel, o, n);
         save(); ctx.renderTop?.();
@@ -1044,14 +1047,14 @@ export function makeRPG(ctx) {
     };
     timer = setTimeout(() => { ov.classList.add('open'); show(); }, 1250);
   }
-  // ガチャのかぶり：上限+5。★★★★はさらにレベル+5と「★★★★の欠片」（10個で好きな★★★★と交換）
+  // ガチャのかぶり：上限+1。★★★★だけ上限+5・レベル+5と「★★★★の欠片」（10個で好きな★★★★と交換）
   const LB_PLUS = 5, SHARD_NEED = 10;
   function dupe(id) {
     const r = R(), o = r.owned[id];
-    o.lb = (o.lb || 0) + LB_PLUS;
-    if (CHARS[id].rar === 4) { o.lv = Math.min(capOf(id), o.lv + 5); o.exp = 0; r.shards = (r.shards || 0) + 1; }
+    if (CHARS[id].rar === 4) { o.lb = (o.lb || 0) + LB_PLUS; o.lv = Math.min(capOf(id), o.lv + 5); o.exp = 0; r.shards = (r.shards || 0) + 1; }
+    else o.lb = (o.lb || 0) + 1;
   }
-  const dupeLabel = (id) => (CHARS[id].rar === 4 ? `上限+${LB_PLUS}・Lv+5・🔷欠片` : `上限+${LB_PLUS}`);
+  const dupeLabel = (id) => (CHARS[id].rar === 4 ? `上限+${LB_PLUS}・Lv+5・🔷欠片` : '上限+1');
   // 欠片の交換：持っていない★★★★は交換するまで「？？？」（得意な科目だけ分かる）
   function openShard(B, back) {
     const r = R(), list = [...new Set(GACHAS.flatMap((g) => poolOf(4, g.id)))];
@@ -1082,7 +1085,7 @@ export function makeRPG(ctx) {
         <div class="rp-shard"><span><span>🔷 ★★★★の欠片 <b>${r.shards || 0} / ${SHARD_NEED}</b></span><small>★★★★がかぶるともらえる。${SHARD_NEED}個で好きな★★★★と交換</small></span><button class="rp-btn gold" data-shard ${(r.shards || 0) >= SHARD_NEED ? '' : 'disabled'}>交換</button></div>
         <div class="row rp-gbtns"><button class="rp-btn gold big" data-g="1" ${r.coins < 100 ? 'disabled' : ''}>1回<small>🪙100</small></button><button class="rp-btn gold big rp-g10" data-g="10" ${r.coins < 900 ? 'disabled' : ''}>10連<small>🪙900・★★以上確定</small></button></div>
         <p class="rp-have">持っている 🪙 <b>${r.coins}</b>　<button class="rp-link" data-rates>${showRates ? '閉じる' : '提供割合・キャラ一覧'}</button></p>
-        ${showRates ? `<div class="rp-rates2">${[4, 3, 2, 1].map((k) => `<div class="rr${k}"><b>${RAR[k]}　${['', '68%', '26%', '4%', '2%'][k]}</b><span>${k === 4 ? `？？？（出るまでひみつ・${poolOf(4).length}体）` : poolOf(k).map((id) => esc(CHARS[id].name)).join('・')}</span></div>`).join('')}<p class="muted small">かぶったら限界突破（レベル上限+5）。★★★★のかぶりはレベル+5と🔷★★★★の欠片（10個で好きな★★★★と交換）。章限定の仲間はガチャには出ない。天井はガチャごとに数える。</p></div>` : ''}
+        ${showRates ? `<div class="rp-rates2">${[4, 3, 2, 1].map((k) => `<div class="rr${k}"><b>${RAR[k]}　${['', '68%', '26%', '4%', '2%'][k]}</b><span>${k === 4 ? `？？？（出るまでひみつ・${poolOf(4).length}体）` : poolOf(k).map((id) => esc(CHARS[id].name)).join('・')}</span></div>`).join('')}<p class="muted small">かぶったら限界突破（レベル上限+1）。★★★★のかぶりは上限+5・レベル+5と🔷★★★★の欠片（10個で好きな★★★★と交換）。章限定の仲間はガチャには出ない。天井はガチャごとに数える。</p></div>` : ''}
         ${res ? `<div class="rp-gres">${res.map(([id, isNew], i) => `<span class="rp-gitem r${CHARS[id].rar}" style="animation-delay:${i * 0.05}s">${iconHTML(id)}<span class="rp-rar">${RAR[CHARS[id].rar]}</span><small>${esc(CHARS[id].name)}</small><em>${isNew ? 'NEW!' : dupeLabel(id)}</em></span>`).join('')}</div>` : ''}`;
     };
     draw();
