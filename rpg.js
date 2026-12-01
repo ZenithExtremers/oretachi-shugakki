@@ -7,6 +7,7 @@ import { ENEMIES } from './enemies.js';
 import { STAGE } from './enemies-stage.js';
 import { CHAR_ART, MID_ART, LAST_ART } from './charart.js';
 import { ENEMY_ART } from './enemyart.js';
+import { pickWrong } from './data/distract.js';
 // 敵のオリジナルイラスト：絵がある敵は、絵文字のかわりに SVG を使う（キーは「科目|名前」）
 for (const [sj, E] of Object.entries(ENEMIES)) {
   const fix = (a) => { const k = `${sj}|${a[0]}`; if (ENEMY_ART[k]) a[1] = ENEMY_ART[k]; };
@@ -1278,11 +1279,10 @@ export function makeRPG(ctx) {
         const wd = F.word ? (DECKS.find((x) => x.id === F.deck) || { words: [F.word] }).words : deck;
         let c = F.word;
         if (!c) { let rest = qDeck.filter((x) => !usedW.has(x[0])); if (!rest.length) { usedW.clear(); rest = qDeck; } c = rest[rnd(rest.length)]; usedW.add(c[0]); }
-        const others = shuffle(wd.filter((x) => x[0] !== c[0])); others.sort((x, y) => (String(y[2]) === String(c[2])) - (String(x[2]) === String(c[2]))); // ハズレもなるべく同じ回から
         const listenW = (F.deck || deckId) === 'toeicL'; // リスニングの章：英語を聞いて意味を選ぶ
-        const pool = [c, ...shuffle(others.slice(0, 6))]; const flip = F.word || listenW ? false : rnd(2) === 1;
+        const flip = F.word || listenW ? false : rnd(2) === 1;
         const q = flip ? c[1] : c[0], a = flip ? c[0] : c[1];
-        const opts = shuffle([a, ...pool.slice(1, 4).map((x) => (flip ? x[0] : x[1]))]);
+        const opts = shuffle([a, ...pickWrong(c, wd, flip, F.deck || deckId)]); // ハズレは答えと似た形（数字には数字、手書きのまちがいがあればそれ）
         st.q = { answer: opts.indexOf(a), exp: `<b>${esc(c[0])}</b>：${esc(c[1])}`, n: 4, word: c, deck: F.deck || deckId, choices: opts.map(esc), listen: listenW };
         const sayText = c[3] || c[0];
         qEl.innerHTML = `${listenW ? `<div class="rp-zq rp-zlisten"><button class="rp-btn" id="rp-sayw">🔊 もう一度きく</button><small>音声を聞いて、意味を選ぶ</small></div>` : `<div class="rp-zq${q.length > 14 ? ' long' : ''}">${esc(q)}</div>`}

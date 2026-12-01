@@ -3,6 +3,7 @@
 // 音は鳴らさない（講義中に使うため）。
 
 import DECKS from './data/hima-words.js';
+import { pickWrong } from './data/distract.js';
 import { bgm } from './bgm.js';
 // 冒険・キャラの絵・歴史ゲームは大きいので、ヒマコロシを開いたときに読み込む（本編のホームを速く）
 let makeRPG, CHARS, CHAR_ART, makeHistory;
@@ -60,6 +61,7 @@ function deckCards(id) {
 }
 function deckName(id) { return id === 'mine' ? '自分の単語' : id === 'all' ? '全部まぜる' : DECKS.find((d) => d.id === id)?.name || ''; }
 // 発音（🔊）：TOEIC の単語帳と、英語の「自分の単語」だけ。端末の読み上げ（英語）を使う。タップしたときだけ鳴る
+const deckOfWord = new Map(DECKS.flatMap((d) => d.words.map((w) => [w[0], d.id]))); // 単語 → 単語帳（手書きのまちがいを探す）
 const TOEIC_EN = new Set(DECKS.filter((d) => /^toeic/.test(d.id)).flatMap((d) => d.words.map((w) => w[0])));
 const isEn = (c) => TOEIC_EN.has(c[0]) || (S.cards.includes(c) && /^[A-Za-z][\x20-\x7E]*$/.test(c[0]));
 let enVoice = null;
@@ -478,7 +480,8 @@ function quiz(deck) {
     const pool = shuffle([...cards]); const c = pool[0]; const flip = rnd(2) === 1; const en = isEn(c);
     const q = flip ? c[1] : c[0], a = flip ? c[0] : c[1];
     // 同じ問題文の別の単語（別の単語帳の同じ用語など）は選択肢に入れない
-    const opts = shuffle([a, ...[...new Set(pool.slice(1).filter((x) => (flip ? x[1] : x[0]) !== q).map((x) => (flip ? x[0] : x[1])).filter((x) => x !== a))].slice(0, 3)]);
+    // ハズレは答えと似た形のものを選ぶ（数字には数字、手書きのまちがいがあればそれ）。同じ問題文の別の単語は入れない
+    const opts = shuffle([a, ...pickWrong(c, pool.slice(1).filter((x) => (flip ? x[1] : x[0]) !== q), flip, deckOfWord.get(c[0]) || deck)]);
     info(`連続${streak}`);
     body().innerHTML = `<p class="muted small" style="margin:0">${esc(deckName(deck))}</p><div class="hk-q${q.length > 14 ? ' long' : ''}" style="font-size:28px">${esc(q)}${en && !flip ? sayBtn(q) : ''}</div><div class="hk-choices word">${opts.map((o) => `<button>${esc(o)}</button>`).join('')}</div><p class="muted small">正解 ${total}問</p>${prev ? `<p class="hk-prev small muted">さっきの単語：<b>${esc(prev)}</b>${sayBtn(prev, 'sm')}</p>` : ''}`;
     prev = en ? c[0] : null;
