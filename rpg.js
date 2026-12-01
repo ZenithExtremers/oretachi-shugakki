@@ -1155,11 +1155,15 @@ export function makeRPG(ctx) {
     }
     function drawTeam() {
       const el = document.getElementById('rp-team'); if (!el) return;
+      const fresh = []; // いま溜まったばかりの仲間：音とポップで知らせる
       el.innerHTML = t.map((x) => {
         const g = st.gauge[x.id], full = g >= x.skill.cost;
-        return `<button class="rp-tm${full ? ' ready' : ''}${x.rar === 4 ? ' r4' : ''}" data-skill="${x.id}" ${full ? '' : 'disabled'} title="${esc(x.skill.name)}">${iconHTML(x.id)}
-          <span class="rp-gauge"><i style="width:${Math.min(100, (g / x.skill.cost) * 100)}%"></i></span><small>${full ? 'スキル!' : esc(x.name)}</small></button>`;
+        if (full && !st.readyNow?.[x.id]) fresh.push(x);
+        return `<button class="rp-tm${full ? ' ready' : ''}${x.rar === 4 ? ' r4' : ''}" data-skill="${x.id}" ${full ? '' : 'disabled'} title="${esc(x.skill.name)}">${full ? '<em class="rp-tap">👆 タップ</em>' : ''}${iconHTML(x.id)}
+          <span class="rp-gauge"><i style="width:${Math.min(100, (g / x.skill.cost) * 100)}%"></i></span><small>${full ? esc(x.skill.name) : esc(x.name)}</small></button>`;
       }).join('');
+      st.readyNow = Object.fromEntries(t.map((x) => [x.id, st.gauge[x.id] >= x.skill.cost]));
+      if (fresh.length && !st.over) { bgm.sfx('ready'); pop(`✨ ${fresh.map((x) => x.name).join('・')}のスキルが使える！`, 'info'); }
     }
     function drawHp() {
       const f = foes[st.fi];

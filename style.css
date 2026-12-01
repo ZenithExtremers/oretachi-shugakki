@@ -581,7 +581,15 @@ img.rp-face { object-fit: cover; background: #fff; }
 .rp-tm .rp-face { width: 42px; height: 42px; }
 .rp-tm small { font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 72px; }
 .rp-tm.ready .rp-face { border-color: #f5c542; animation: rp-glow .8s infinite alternate; }
-.rp-tm.ready small { color: #f5c542; font-weight: 900; }
+.rp-tm.ready small { color: #1a1033; background: #f5c542; font-weight: 900; border-radius: 999px; padding: 1px 7px; }
+/* スキルが溜まった仲間：はねて主張する */
+.rp-tm { position: relative; }
+.rp-tm.ready { animation: rp-tmhop .9s ease-in-out infinite; }
+.rp-tm.ready .rp-face { width: 50px; height: 50px; box-shadow: 0 0 0 3px #f5c542, 0 0 18px 4px rgba(245, 197, 66, .8); }
+.rp-tm.ready .rp-gauge i { background: linear-gradient(90deg, #fde047, #f59e0b, #fde047); background-size: 200% 100%; animation: rp-gshine .8s linear infinite; }
+.rp-tap { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-style: normal; font-size: 10px; font-weight: 900; color: #fff; background: #ef4444; border-radius: 999px; padding: 1px 7px; white-space: nowrap; box-shadow: 0 2px 6px rgba(0, 0, 0, .3); z-index: 1; }
+@keyframes rp-tmhop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-6px); } 60% { transform: translateY(-2px); } }
+@keyframes rp-gshine { to { background-position: -200% 0; } }
 @keyframes rp-glow { from { box-shadow: 0 0 0 2px #f5c542; } to { box-shadow: 0 0 0 6px rgba(245, 197, 66, .45), 0 0 16px #f5c542; } }
 .rp-gauge { width: 42px; height: 5px; background: rgba(255, 255, 255, .15); border-radius: 99px; overflow: hidden; }
 .rp-gauge i { display: block; height: 100%; background: #f5c542; }

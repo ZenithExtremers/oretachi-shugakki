@@ -139,6 +139,7 @@ export const bgm = {
       case 'boom': noise(t, 0.6, 0.6, 350); kick(t); note(hz(33), t, 0.9, 'sawtooth', 0.22); note(hz(45), t, 0.6, 'square', 0.12); break;
       case 'pose': seq([72, 76, 79], 0.1, 'square', 0.12); note(hz(84), t + 0.32, 0.7, 'square', 0.13); note(hz(60), t + 0.32, 0.7, 'triangle', 0.2); kick(t + 0.32); break;
       case 'tap': note(hz(84), t, 0.05, 'square', 0.06); break;
+      case 'ready': seq([88, 93, 96, 100], 0.06, 'triangle', 0.16); break; // スキルが溜まった
       default: break;
     }
   },
