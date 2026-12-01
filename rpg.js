@@ -955,9 +955,10 @@ export function makeRPG(ctx) {
   // 召喚の演出：門が開く → 光の色でレア度を予告 → 1体ずつ登場（タップで次の1体へ・右上の「スキップ」で全部とばす）
   function playGacha(res, done) {
     const top = Math.max(...res.map(([id]) => CHARS[id].rar));
-    const promo = top >= 3 && Math.random() < 0.3; // たまに青 → 金（→虹）に昇格
+    // 昇格：★★★以上が出ているときの半分は、光の柱を青（★★と同じ）で見せる。その★★★以上のカードが出る番で「昇格！」
+    const promo = top >= 3 && Math.random() < 0.5;
     const ov = document.createElement('div');
-    ov.className = `rp-gfx r${top}${promo ? ' promo' : ''}`;
+    ov.className = `rp-gfx r${promo ? 2 : top}`;
     ov.innerHTML = `<div class="rp-gate"><i></i><i></i></div><div class="rp-pillar"></div><div class="rp-gstage"></div>
       <button class="rp-gskipall" data-skipall>スキップ ▶▶</button><p class="rp-gskip">タップで次へ</p>`;
     document.body.appendChild(ov);
@@ -970,6 +971,27 @@ export function makeRPG(ctx) {
       idx++;
       if (idx >= res.length) return end();
       const [id, isNew] = res[idx], rr = CHARS[id].rar;
+      // カードの昇格：柱が青だったときの★★★以上は必ず、そうでなくても★★★以上の30%は、青い★★のカードで出てから昇格
+      if (rr >= 3 && (promo || Math.random() < 0.3)) {
+        ov.classList.remove('c1', 'c2', 'c3', 'c4'); void ov.offsetWidth; ov.classList.add('c2');
+        stage.innerHTML = `<div class="rp-gcard one r2 rp-fake"><div class="f"><span class="rp-fq">？</span><span class="rp-rar">${RAR[2]}</span><small>？？？</small></div></div><p class="rp-gcount">${idx + 1} / ${res.length}</p>`;
+        bgm.sfx('tap');
+        let step = 0;
+        pending = () => { clearTimeout(timer); pending = null; reveal(id, isNew, rr); };
+        const next = () => {
+          if (ended || !pending) return;
+          step++;
+          if (step === 1) { stage.querySelector('.rp-fake')?.classList.add('shake'); bgm.sfx('charge'); timer = setTimeout(next, 900); }
+          else if (step === 2) { stage.insertAdjacentHTML('beforeend', `<div class="rp-promoword${rr === 4 ? ' r4' : ''}">昇格！</div>`); stage.querySelector('.rp-fake')?.classList.add('burst'); bgm.sfx('boom'); timer = setTimeout(next, 700); }
+          else pending?.();
+        };
+        timer = setTimeout(next, 700);
+        return;
+      }
+      reveal(id, isNew, rr);
+    };
+    let pending = null; // 昇格演出の途中（タップで本物を出す）
+    const reveal = (id, isNew, rr) => {
       ov.classList.remove('c1', 'c2', 'c3', 'c4'); void ov.offsetWidth; ov.classList.add('c' + rr);
       if (rr === 4) { // ★★★★：暗転 → 虹のひび → LEGEND → 虹の光の中から登場して名乗る
         stage.innerHTML = `<div class="rp-leg"><div class="lg-rays"></div><div class="lg-crack"></div><div class="lg-word">LEGEND</div>
@@ -989,6 +1011,7 @@ export function makeRPG(ctx) {
     ov.onclick = (e) => {
       if (e.target.closest('[data-skipall]')) { e.stopPropagation(); return end(); }
       if (idx < 0) { clearTimeout(timer); ov.classList.add('open'); show(); return; } // 門の演出中のタップ → すぐ1体目
+      if (pending) return pending(); // 昇格の途中 → すぐ本物のカード
       show();
     };
     timer = setTimeout(() => { ov.classList.add('open'); show(); }, 1250);

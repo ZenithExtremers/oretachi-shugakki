@@ -1059,8 +1059,15 @@ body.rp-night.rp-day {
 .rp-pillar { position: absolute; left: 50%; top: 0; bottom: 0; width: 120px; transform: translateX(-50%) scaleX(0); filter: blur(6px); background: linear-gradient(180deg, transparent, #fff, transparent); animation: rp-pil .9s .45s ease-out forwards; }
 .rp-gfx.r2 .rp-pillar { background: linear-gradient(180deg, transparent, #60a5fa, transparent); }
 .rp-gfx.r3 .rp-pillar { background: linear-gradient(180deg, transparent, #fde047, #f59e0b, transparent); }
-.rp-gfx.r3.promo .rp-pillar { animation: rp-pil .9s .45s ease-out forwards, rp-promo .9s .45s steps(1) forwards; }
-@keyframes rp-promo { 0% { background: linear-gradient(180deg, transparent, #60a5fa, transparent); } 55% { background: linear-gradient(180deg, transparent, #fde047, #f59e0b, transparent); } }
+/* ガチャの昇格：青い★★のカード → 震える → 「昇格！」 → 本物（★★★/★★★★） */
+.rp-fq { display: grid; place-items: center; width: 96px; height: 96px; border-radius: 50%; background: rgba(255, 255, 255, .12); color: #bfdbfe; font-size: 56px; font-weight: 900; }
+.rp-fake.shake { animation: rp-fshake .12s linear infinite; }
+@keyframes rp-fshake { 0% { transform: translate(0, 0) rotate(0); } 25% { transform: translate(-4px, 2px) rotate(-2deg); } 50% { transform: translate(3px, -2px) rotate(2deg); } 75% { transform: translate(-2px, -3px) rotate(-1deg); } }
+.rp-fake.burst { animation: rp-fburst .7s ease-in forwards; }
+@keyframes rp-fburst { 0% { filter: brightness(1); } 60% { filter: brightness(3) saturate(0); transform: scale(1.15); } 100% { filter: brightness(6); transform: scale(1.3); opacity: 0; } }
+.rp-promoword { position: absolute; left: 50%; top: -70px; transform: translateX(-50%); font-size: 44px; font-weight: 900; color: #fde047; -webkit-text-stroke: 2px #7c2d12; text-shadow: 0 0 24px #f59e0b; animation: rp-pword .7s ease-out both; white-space: nowrap; pointer-events: none; }
+.rp-promoword.r4 { color: #fff; -webkit-text-stroke: 2px #6d28d9; text-shadow: 0 0 12px #f472b6, 0 0 24px #38bdf8, 0 0 36px #facc15; }
+@keyframes rp-pword { 0% { transform: translateX(-50%) scale(2.4); opacity: 0; } 60% { transform: translateX(-50%) scale(.9); opacity: 1; } 100% { transform: translateX(-50%) scale(1); } }
 @keyframes rp-pil { 0% { transform: translateX(-50%) scaleX(0); opacity: 0; } 40% { transform: translateX(-50%) scaleX(1.4); opacity: 1; } 100% { transform: translateX(-50%) scaleX(.6); opacity: .25; } }
 .rp-gfx.r3::before { content: ''; position: absolute; inset: 0; background: #fff; opacity: 0; animation: rp-flashw .5s .85s; }
 @keyframes rp-flashw { 30% { opacity: .9; } }
