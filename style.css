@@ -1752,3 +1752,19 @@ button:focus:not(:focus-visible) { outline: none; }
 .bk-txt small { color: var(--muted); font-size: 12px; line-height: 1.4; }
 .bk-go { width: auto; flex: none; padding: 10px 12px; min-height: 44px; }
 .bk-x { flex: none; width: 36px; height: 44px; border: 0; background: none; color: var(--muted); font-size: 20px; cursor: pointer; }
+
+/* 周回で減った報酬・★★★★の欠片 */
+.rp-runs { margin: 6px 0 0; font-size: 12px; color: #fbbf24; text-align: center; }
+.rp-shard { display: flex; align-items: center; gap: 10px; margin: 8px 0; padding: 8px 10px; border-radius: 12px; background: rgba(56, 189, 248, .12); border: 1px solid rgba(56, 189, 248, .4); }
+.rp-shard span { flex: 1; display: flex; flex-direction: column; font-size: 13px; }
+.rp-shard small { font-size: 11px; opacity: .75; }
+.rp-shard .rp-btn { width: auto; }
+.rp-shardgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.rp-shardc { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px; border-radius: 12px; border: 2px solid #a78bfa; background: rgba(167, 139, 250, .12); color: inherit; font: inherit; cursor: pointer; }
+.rp-shardc b { font-size: 12px; } .rp-shardc small { font-size: 10px; opacity: .75; }
+.rp-qface { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #1e1b4b; color: #c4b5fd; font-size: 26px; font-weight: 900; }
+
+/* 復讐ステージ */
+.rp-revst { display: grid; gap: 8px; }
+.rp-revst .rp-btn small { display: block; font-size: 11px; font-weight: 700; opacity: .85; }
+.rp-rvexp { background: linear-gradient(180deg, #60a5fa, #2563eb) !important; color: #fff !important; }

@@ -146,7 +146,7 @@ const SKILL_DESC = {
   inertia: (k) => `${k.pow}ターンのあいだ、間違えてもコンボが切れず、受けるダメージ半分`,
 };
 const RAR = ['', '★', '★★', '★★★', '★★★★'];
-// レベル上限（★ごと）。ガチャでかぶると上限+1（限界突破）。主人公は上限なし（保留中）
+// レベル上限（★ごと）。ガチャでかぶると上限+5（限界突破）。主人公は上限なし（保留中）
 const RCAP = { 1: 30, 2: 40, 3: 50, 4: 50 };
 // 主人公のセリフ（明るく丁寧な実況風。オリジナル）
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
@@ -245,7 +245,8 @@ const CHAPTERS = [
   { id: 'menkyo', name: '普通免許（学科）', sub: 'ドライブの街道', color: '#16a34a' },
   { id: 'uchu', name: '宇宙知識', sub: '星くずの航路', color: '#4338ca' },
 ];
-// 章の★集めの報酬（★はノーマル・ハード・ゲキムズの合計。p は全部の★に対する割合）
+// 章の★集めの報酬（★はノーマル・ハード・ゲキムズで別々に数え、難易度ごとに報酬がある。p はその難易度の全部の★に対する割合）
+// ハード・ゲキムズはコインが×1.8・×3、称号のかわりに💎。章限定の仲間がかぶったら💎×3
 const STAR_REW = [
   { p: 0.1, coins: 300, label: '🪙300' },
   { p: 0.25, food: 5, label: '🌰5' },
@@ -322,6 +323,7 @@ export function makeRPG(ctx) {
     if (!r.wmiss) r.wmiss = {}; // 冒険の単語4択で間違えた単語（復讐の対象）
     if (!r.rev) r.rev = { n: 0, log: [] }; // 晴らした恨み
     if (r.heroLb === undefined) { r.heroLb = Math.max(0, Math.ceil((r.hero.lv - 50) / MAT.plus)); r.mats = r.mats || 0; r.heroSkill = 0; }
+    if (!r.lbv5) { for (const [id, o] of Object.entries(r.owned)) if (o.lb && CHARS[id] && !CHARS[id].limited) o.lb *= 5; r.lbv5 = 1; } // かぶりの上限+1 → +5 に変わったので、前のぶんも5倍
     if (!r.capv) { for (const [id, o] of Object.entries(r.owned)) { const b = RCAP[CHARS[id]?.rar] || 99; o.lb = Math.max(o.lb || 0, o.lv - b); } r.capv = 1; } // 前のデータで上限を超えている分は限界突破あつかい
     return r;
   };
@@ -410,25 +412,28 @@ export function makeRPG(ctx) {
   const starsOf = (id) => [0, 1, 2].map((d) => R().stars[`${id}#${d}`] || 0);
   const starTxt = (n) => '★'.repeat(n) + '☆'.repeat(3 - n);
   // 章の★：[集めた数, 全部の数]
-  function chStars(cid) {
+  const rewKey = (cid, d) => (d ? `${cid}#${d}` : cid); // ノーマルは前からのキーのまま
+  const rewOf = (rw, d) => (!d ? rw : { ...rw, coins: rw.coins ? Math.round(rw.coins * DIFF[d].rew) : 0, title: false, mat: rw.title ? 3 : rw.mat, label: rw.title ? '💎結晶×3' : rw.coins ? `🪙${Math.round(rw.coins * DIFF[d].rew)}` : rw.label });
+  function chStars(cid, d = null) { // d を指定するとその難易度だけ
     const r = R(), lecs = Object.keys(lectures[cid] || {});
     let got = 0;
-    for (const k of lecs) for (const n of nodesOf(cid)) for (const d of [0, 1, 2]) got += r.stars[`${cid}-${k}-${n}#${d}`] || 0;
-    return [got, lecs.length * nodesOf(cid).length * 3 * 3];
+    const ds = d == null ? [0, 1, 2] : [d];
+    for (const k of lecs) for (const n of nodesOf(cid)) for (const x of ds) got += r.stars[`${cid}-${k}-${n}#${x}`] || 0;
+    return [got, lecs.length * nodesOf(cid).length * 3 * ds.length];
   }
   const need = (rw, tot) => Math.ceil(tot * rw.p);
-  const claimable = (cid) => { const [g, t] = chStars(cid), c = R().chRew?.[cid] || {}; return STAR_REW.some((rw, i) => !c[i] && g >= need(rw, t)); };
-  function claimStar(cid, i) {
-    const r = R(), rw = STAR_REW[i], [g, t] = chStars(cid);
-    r.chRew = r.chRew || {}; r.chRew[cid] = r.chRew[cid] || {};
-    if (r.chRew[cid][i] || g < need(rw, t)) return;
-    r.chRew[cid][i] = 1;
+  const claimable = (cid) => [0, 1, 2].some((d) => { const [g, t] = chStars(cid, d), c = R().chRew?.[rewKey(cid, d)] || {}; return STAR_REW.some((rw, i) => !c[i] && g >= need(rw, t)); });
+  function claimStar(cid, i, d = 0) {
+    const r = R(), rw = rewOf(STAR_REW[i], d), [g, t] = chStars(cid, d), key = rewKey(cid, d);
+    r.chRew = r.chRew || {}; r.chRew[key] = r.chRew[key] || {};
+    if (r.chRew[key][i] || g < need(rw, t)) return;
+    r.chRew[key][i] = 1;
     const got = [];
     if (rw.coins) { r.coins += rw.coins; got.push(`🪙${rw.coins}`); }
     if (rw.food) { addFood(rw.food); got.push(`🌰${rw.food}`); }
     if (rw.ticket) { r.tickets = (r.tickets || 0) + rw.ticket; got.push('🎟️ガチャチケット'); }
     if (rw.mat) { r.mats = (r.mats || 0) + rw.mat; got.push(`${MAT.icon}${MAT.name}`); }
-    if (rw.char) { const id = Object.keys(CHARS).find((x) => CHARS[x].limited === cid); if (id && !r.owned[id]) { r.owned[id] = { lv: Math.max(1, Math.min(RCAP[CHARS[id].rar] || 50, Math.floor(r.hero.lv / 2))), exp: 0 }; if (r.party.length < 3) r.party.push(id); } got.push(`★★★${CHARS[id].name}（Lv.${r.owned[id].lv}）`); } // 主人公のレベルの半分で仲間になる
+    if (rw.char) { const id = Object.keys(CHARS).find((x) => CHARS[x].limited === cid); if (id && r.owned[id]) { r.mats = (r.mats || 0) + 3; got.push(`${CHARS[id].name}はもういるので ${MAT.icon}×3`); } else if (id) { r.owned[id] = { lv: Math.max(1, Math.min(RCAP[CHARS[id].rar] || 50, Math.floor(r.hero.lv / 2))), exp: 0 }; if (r.party.length < 3) r.party.push(id); got.push(`★★★${CHARS[id].name}（Lv.${r.owned[id].lv}）`); } } // 主人公のレベルの半分で仲間になる
     if (rw.title) { r.titles = [...new Set([...(r.titles || []), CH_TITLE[cid]])]; if (CHAPTERS.every((c) => r.titles.includes(CH_TITLE[c.id]))) r.titles.push(ALL_TITLE); got.push(`称号「${CH_TITLE[cid]}」`); }
     save(); ctx.renderTop?.(); bgm.sfx(rw.char ? 'rare' : 'win');
     toast(`★の報酬：${got.join('・')} をゲット！`);
@@ -521,7 +526,7 @@ export function makeRPG(ctx) {
         <button class="rp-chback" data-rp="chapters">‹ 章の一覧<b>第${CHAPTERS.findIndex((c) => c.id === r.subj) + 1}章 ${esc((CHAPTERS.find((c) => c.id === r.subj) || {}).name || '')}</b></button>
       </div>
       <div class="rp-dtabs" role="tablist">${DIFF.map((x, i) => `<button data-rp="diff" data-d="${i}" class="d${i}${mapDiff === i ? ' on' : ''}">${x.tag}${x.name}${i ? `<small>報酬×${x.rew}</small>` : ''}</button>`).join('')}</div>
-      ${(() => { const [g, t] = chStars(r.subj), c = r.chRew?.[r.subj] || {}; return `<div class="rp-starbar"><div class="rp-sbtrack"><i style="width:${(g / t) * 100}%"></i>${STAR_REW.map((rw, i) => { const ok = g >= need(rw, t); return `<button class="rp-chest${c[i] ? ' got' : ok ? ' ready' : ''}" style="left:${rw.p * 100}%" data-rp="chest" data-i="${i}" title="★${need(rw, t)}：${esc(rw.label)}">${c[i] ? '✓' : rw.char ? '🤝' : rw.title ? '👑' : '🎁'}</button>`; }).join('')}</div><span class="rp-sbtxt"><i class="rp-stars">★</i> ${g}/${t}</span></div>`; })()}
+      ${(() => { const [g, t] = chStars(r.subj, mapDiff), c = r.chRew?.[rewKey(r.subj, mapDiff)] || {}; return `<div class="rp-starbar"><div class="rp-sbtrack"><i style="width:${(g / t) * 100}%"></i>${STAR_REW.map((rw0, i) => { const rw = rewOf(rw0, mapDiff); const ok = g >= need(rw, t); return `<button class="rp-chest${c[i] ? ' got' : ok ? ' ready' : ''}" style="left:${rw.p * 100}%" data-rp="chest" data-i="${i}" title="★${need(rw, t)}：${esc(rw.label)}">${c[i] ? '✓' : rw.char ? '🤝' : rw.title ? '👑' : '🎁'}</button>`; }).join('')}</div><span class="rp-sbtxt"><i class="rp-stars">★</i> ${g}/${t}</span></div>`; })()}
       <div class="rp-mapbox" id="rp-mapbox"><div class="rp-map" style="height:${H}px">
         <svg class="rp-road" viewBox="0 0 100 ${H}" preserveAspectRatio="none"><polyline points="${pts}" class="all"/>${donePts ? `<polyline points="${donePts}" class="done"/>` : ''}</svg>
         ${rows.map((x, i) => {
@@ -551,9 +556,9 @@ export function makeRPG(ctx) {
       else if (a === 'chapters') { mapView = 'chapters'; renderChapters(m); }
       else if (a === 'diff') { mapDiff = +b.dataset.d; renderMap(m); }
       else if (a === 'chest') {
-        const i = +b.dataset.i, rw = STAR_REW[i], [g, t] = chStars(R().subj);
-        if (R().chRew?.[R().subj]?.[i]) toast(`受け取り済み：${rw.label}`);
-        else if (g >= need(rw, t)) { claimStar(R().subj, i); renderMap(m); }
+        const i = +b.dataset.i, rw = rewOf(STAR_REW[i], mapDiff), [g, t] = chStars(R().subj, mapDiff);
+        if (R().chRew?.[rewKey(R().subj, mapDiff)]?.[i]) toast(`受け取り済み：${rw.label}`);
+        else if (g >= need(rw, t)) { claimStar(R().subj, i, mapDiff); renderMap(m); }
         else toast(`★${need(rw, t)} で ${rw.label}（あと ${need(rw, t) - g}）`);
       }
       else if (a === 'rename') openRename();
@@ -588,6 +593,7 @@ export function makeRPG(ctx) {
         <div class="rp-sheet-h"><b>${esc(no)} ${boss ? 'BOSS' : 'STAGE ' + n}　<span class="rp-dtag d${d}">${DIFF[d].tag}${DIFF[d].name}</span></b><button class="rp-x" data-sx aria-label="閉じる">✕</button></div>
         <div class="rp-sfoes">${foes.slice(0, boss ? 1 : 8).map((f) => `<span class="${seen(f[0]) ? '' : 'unk'}">${seen(f[0]) ? f[1] : '？'}</span>`).join('')}${boss ? '' : '<span class="rare">🌟?</span>'}</div>
         <div class="rp-sbest">この難易度の記録 <i class="rp-stars">${starTxt(st[d])}</i>${d ? `　報酬×${DIFF[d].rew}` : ''}</div>
+        ${(() => { const rn = r.runs?.[`${id}#${d}`] || 0; return rn ? `<div class="rp-runs">🔁 ${rn}回クリア済み：次の報酬×${Math.round(Math.max(0.3, 1 - 0.1 * rn) * 100)}%</div>` : ''; })()}
         <p class="rp-starrule">★1 クリア　★2 HPを半分以上残す　★3 ノーミス</p>
         <p class="rp-ssay">${esc(heroName())}「${esc(pick(boss ? HLINE.stageBoss : HLINE.stage))}」</p>
         <button class="rp-btn gold big wide" data-go>出撃！</button></div>`;
@@ -665,6 +671,21 @@ export function makeRPG(ctx) {
     return { name: `怨・${bossName}`, icon, onnen: true, boss: it.kind === 'q', qid: it.qid, sid: it.sid, lec: it.lec, word: it.word, deck: it.deck, w: Math.max(1, it.w), w0: it.w, t: it.t, nemesis: !!it.nemesis,
       label: it.kind === 'q' ? `${it.title}（${it.sname}）` : `単語「${it.word[0]}」`, hp, atk };
   }
+  // 復讐ステージ：経験値の復讐・コインの復讐（それぞれ1日3回）
+  const REV_DAY = 3;
+  const revDay = () => { const r = R(); if (r.revDay?.d !== dayKey()) r.revDay = { d: dayKey() }; return r.revDay; };
+  function startRevStage(kind) {
+    const r = R(), day = revDay(); if ((day[kind] || 0) >= REV_DAY) return;
+    day[kind] = (day[kind] || 0) + 1; save();
+    const pick = shuffle([...(revCache || [])]).slice(0, 5);
+    // 足りないぶん：クリアしたことのある章の単語（なければ今の章）
+    const done = CHAPTERS.filter((c) => Object.keys(r.clear).some((k) => k.startsWith(c.id + '-'))).map((c) => c.id);
+    const decks = (done.length ? done : [r.subj]).map((id) => DECKS.find((x) => x.id === id) || (id === 'toeic' && DECKS.find((x) => x.id === 'toeic3'))).filter(Boolean);
+    const used = new Set(pick.map((x) => x.word?.[0]));
+    while (pick.length < 5 && decks.length) { const dk = decks[rnd(decks.length)], w = dk.words[rnd(dk.words.length)]; if (used.has(w[0])) continue; used.add(w[0]); pick.push({ kind: 'w', word: w, deck: dk.id, w: 1, t: 0, filler: true }); }
+    const sc = 1 + r.hero.lv / 25; // 敵の攻撃は自分の進み具合に合わせる
+    startBattle(r.subj, 'rev', 0, 0, { stage: kind, foes: shuffle(pick.map(revFoe)).map((f) => ({ ...f, atk: Math.round(f.atk * sc), cur: f.hp })) });
+  }
   async function renderRevenge(m) {
     m.innerHTML = '<p class="rp-tip">恨みを数えています…</p>';
     const items = revCache = await revengeItems();
@@ -673,6 +694,10 @@ export function makeRPG(ctx) {
     const nm = (it) => (it.kind === 'q' ? `${esc(it.title)}<small>${esc(it.sname)} ・ ${esc(it.q)}</small>` : `単語「${esc(it.word[0])}」<small>${esc(it.word[1])}</small>`);
     m.innerHTML = `
       <div class="rp-revhead"><b>👻 復讐</b><span>過去に負けた問題が、怨念になって襲ってくる。正解すれば一撃で晴らせる。</span></div>
+      ${(() => { const left = (k) => REV_DAY - (revDay()[k] || 0); return `<h3 class="rp-zsec">🎯 復讐ステージ（それぞれ1日${REV_DAY}回）</h3>
+        <div class="rp-revst"><button class="rp-btn big wide rp-rvexp" data-rvst="exp" ${left('exp') > 0 ? '' : 'disabled'}>📘 経験値の復讐<small>EXP と🌰がたくさん ・ のこり ${left('exp')}/${REV_DAY}</small></button>
+        <button class="rp-btn big wide gold rp-rvcoin" data-rvst="coin" ${left('coin') > 0 ? '' : 'disabled'}>🪙 コインの復讐<small>コインがたくさん ・ のこり ${left('coin')}/${REV_DAY}</small></button></div>
+        <p class="rp-tip">復讐リストの相手が5体出る（足りないぶんはクリアした章の単語）。正解すれば一撃。報酬は正解した数に応じて。</p>`; })()}
       ${items.length ? `
         <div class="rp-revcount"><span>本編の問題 <b>${nq}</b></span><span>単語 <b>${nw}</b></span><span>晴らした恨み <b>${r.rev.n}</b></span></div>
         <div class="rp-nemesis"><span class="rp-nemi">${revFoe(nem).icon}</span><div><em>☠️ 宿敵</em><b>${nm(nem)}</b><small>${nem.w ? nem.w + '回負けた' : '自分で送った'} ・ 倒すと🪙+100</small></div></div>
@@ -683,6 +708,8 @@ export function makeRPG(ctx) {
       : `<div class="rp-revpeace"><span>🕊️</span><b>恨みはすべて晴らした。平和です。</b><small>本編や冒険で間違えた問題・単語が、ここに復讐の相手として現れる。</small></div>`}
       ${r.rev.log.length ? `<h3 class="rp-zsec">リベンジ図鑑（晴らした恨み）</h3><div class="rp-revlist done">${r.rev.log.slice(0, 20).map((x) => `<div class="rp-revitem"><span class="rp-revic">✅</span><div>${esc(x.name)}<small>${x.w}敗からの復讐 ・ ${new Date(x.at).getMonth() + 1}/${new Date(x.at).getDate()}</small></div></div>`).join('')}</div>` : ''}`;
     m.onclick = (e) => {
+      const sb = e.target.closest('[data-rvst]');
+      if (sb && !sb.disabled) { e.stopPropagation(); bgm.sfx('tap'); return startRevStage(sb.dataset.rvst); }
       const b = e.target.closest('[data-rev]'); if (!b) return;
       e.stopPropagation(); bgm.sfx('tap');
       const rush = b.dataset.rev === 'rush';
@@ -921,7 +948,7 @@ export function makeRPG(ctx) {
       if (fb && !fb.disabled && sel) {
         const n = +fb.dataset.feed; if (S.food < n) return;
         const o = sel === 'hero' ? r.hero : r.owned[sel];
-        if (o.lv >= capOf(sel)) { toast(`Lv.${capOf(sel)} が上限。ガチャでかぶると上限+1（限界突破）`); return; }
+        if (o.lv >= capOf(sel)) { toast(`Lv.${capOf(sel)} が上限。ガチャでかぶると上限+5（限界突破）`); return; }
         S.food -= n;
         const ups = feedTo(sel, o, n);
         save(); ctx.renderTop?.();
@@ -997,14 +1024,14 @@ export function makeRPG(ctx) {
       if (rr === 4) { // ★★★★：暗転 → 虹のひび → LEGEND → 虹の光の中から登場して名乗る
         stage.innerHTML = `<div class="rp-leg"><div class="lg-rays"></div><div class="lg-crack"></div><div class="lg-word">LEGEND</div>
           <div class="rp-confetti rb">${Array.from({ length: 40 }, (_, i) => `<b style="left:${(i * 29) % 100}%;animation-delay:${1.6 + (i % 10) * 0.07}s"></b>`).join('')}</div>
-          <div class="lg-card"><div class="lg-face">${iconHTML(id)}</div><span class="rp-rar r4">${RAR[4]}</span><b>${esc(CHARS[id].name)}</b><small>${esc(CHARS[id].prof || '')}</small>${isNew ? '<em>NEW!</em>' : '<em>上限+1</em>'}</div></div>
+          <div class="lg-card"><div class="lg-face">${iconHTML(id)}</div><span class="rp-rar r4">${RAR[4]}</span><b>${esc(CHARS[id].name)}</b><small>${esc(CHARS[id].prof || '')}</small>${isNew ? '<em>NEW!</em>' : `<em>${dupeLabel(id)}</em>`}</div></div>
           <p class="rp-gcount">${idx + 1} / ${res.length}</p>`;
         bgm.sfx('charge'); setTimeout(() => { if (!ended) bgm.sfx('boom'); }, 1100); setTimeout(() => { if (!ended) bgm.sfx('rare'); }, 1600);
         timer = setTimeout(show, 5200);
         return;
       }
       stage.innerHTML = `${rr === 3 ? '<div class="rp-confetti">' + Array.from({ length: 24 }, (_, i) => `<b style="left:${(i * 37) % 100}%;animation-delay:${(i % 8) * 0.06}s"></b>`).join('') + '</div>' : ''}
-        <div class="rp-gcard one r${rr}"><div class="f">${iconHTML(id)}<span class="rp-rar">${RAR[rr]}</span><small>${esc(CHARS[id].name)}</small>${isNew ? '<em>NEW!</em>' : '<em>上限+1</em>'}</div></div>
+        <div class="rp-gcard one r${rr}"><div class="f">${iconHTML(id)}<span class="rp-rar">${RAR[rr]}</span><small>${esc(CHARS[id].name)}</small>${isNew ? '<em>NEW!</em>' : `<em>${dupeLabel(id)}</em>`}</div></div>
         <p class="rp-gcount">${idx + 1} / ${res.length}</p>`;
       if (rr === 3) bgm.sfx('rare'); else bgm.sfx('tap');
       timer = setTimeout(show, rr === 3 ? 2400 : 1500); // 自動でも次へ進む
@@ -1017,6 +1044,31 @@ export function makeRPG(ctx) {
     };
     timer = setTimeout(() => { ov.classList.add('open'); show(); }, 1250);
   }
+  // ガチャのかぶり：上限+5。★★★★はさらにレベル+5と「★★★★の欠片」（10個で好きな★★★★と交換）
+  const LB_PLUS = 5, SHARD_NEED = 10;
+  function dupe(id) {
+    const r = R(), o = r.owned[id];
+    o.lb = (o.lb || 0) + LB_PLUS;
+    if (CHARS[id].rar === 4) { o.lv = Math.min(capOf(id), o.lv + 5); o.exp = 0; r.shards = (r.shards || 0) + 1; }
+  }
+  const dupeLabel = (id) => (CHARS[id].rar === 4 ? `上限+${LB_PLUS}・Lv+5・🔷欠片` : `上限+${LB_PLUS}`);
+  // 欠片の交換：持っていない★★★★は交換するまで「？？？」（得意な科目だけ分かる）
+  function openShard(B, back) {
+    const r = R(), list = [...new Set(GACHAS.flatMap((g) => poolOf(4, g.id)))];
+    B.innerHTML = `<div class="rp-shardx"><h3 class="rp-zsec">🔷 ★★★★と交換（欠片 ${r.shards || 0} / ${SHARD_NEED}）</h3>
+      <p class="muted small">持っていない★★★★は、交換するまでひみつ。持っている★★★★を選ぶと、かぶりと同じ（上限+5・Lv+5）。</p>
+      <div class="rp-shardgrid">${list.map((id) => { const own = !!r.owned[id], sj = SUBJ.find((x) => x[0] === CHARS[id].subj); return `<button class="rp-shardc${own ? ' own' : ''}" data-pick="${id}">${own ? iconHTML(id) : '<span class="rp-face rp-qface">？</span>'}<b>${own ? esc(CHARS[id].name) : '？？？'}</b><small>${(GACHAS.find((g) => g.id === (CHARS[id].gacha || 'aki')) || { name: 'どのガチャでも' }).name}${sj ? `・得意 ${sj[1]}` : ''}</small></button>`; }).join('')}</div>
+      <button class="rp-btn wide mt" data-back>もどる</button></div>`;
+    B.onclick = (e) => {
+      if (e.target.closest('[data-back]')) { openGacha(B); return; }
+      const p = e.target.closest('[data-pick]'); if (!p) return;
+      const id = p.dataset.pick, rr = R(); if ((rr.shards || 0) < SHARD_NEED) return;
+      rr.shards -= SHARD_NEED;
+      const isNew = !rr.owned[id];
+      if (isNew) { rr.owned[id] = { lv: 1, exp: 0 }; if (rr.party.length < 3) rr.party.push(id); } else { const o = rr.owned[id]; o.lb = (o.lb || 0) + LB_PLUS; o.lv = Math.min(capOf(id), o.lv + 5); o.exp = 0; }
+      save(); playGacha([[id, isNew]], () => openGacha(B));
+    };
+  }
   function openGacha(B) {
     let showRates = false;
     const draw = (res) => {
@@ -1026,25 +1078,27 @@ export function makeRPG(ctx) {
         <div class="rp-gbanner g-${gk}"><div class="rp-gbt"><b>${G.name}</b><small>${G.sub} ・ ★★★★ 2%・★★★ 4%　10連は★★以上1体確定</small></div>
           <div class="rp-gfeat">${feat.map((id) => `<span>${iconHTML(id)}<small>${esc(CHARS[id].name)}</small></span>`).join('')}</div></div>
         <div class="rp-pity"><span>★★★以上確定まで あと <b>${left}</b> 回</span><span class="rp-pbar"><i style="width:${((PITY - left) / PITY) * 100}%"></i></span></div>
-        ${r.tickets ? `<button class="rp-btn gold big wide rp-ticket" data-g="t">🎟️ チケットで1回<small>のこり ${r.tickets}枚</small></button>` : ''}
+        ${r.tickets ? `<button class="rp-btn gold big wide rp-ticket" data-g="t">🎟️ チケットで10連<small>★★以上確定・のこり ${r.tickets}枚</small></button>` : ''}
+        <div class="rp-shard"><span><span>🔷 ★★★★の欠片 <b>${r.shards || 0} / ${SHARD_NEED}</b></span><small>★★★★がかぶるともらえる。${SHARD_NEED}個で好きな★★★★と交換</small></span><button class="rp-btn gold" data-shard ${(r.shards || 0) >= SHARD_NEED ? '' : 'disabled'}>交換</button></div>
         <div class="row rp-gbtns"><button class="rp-btn gold big" data-g="1" ${r.coins < 100 ? 'disabled' : ''}>1回<small>🪙100</small></button><button class="rp-btn gold big rp-g10" data-g="10" ${r.coins < 900 ? 'disabled' : ''}>10連<small>🪙900・★★以上確定</small></button></div>
         <p class="rp-have">持っている 🪙 <b>${r.coins}</b>　<button class="rp-link" data-rates>${showRates ? '閉じる' : '提供割合・キャラ一覧'}</button></p>
-        ${showRates ? `<div class="rp-rates2">${[4, 3, 2, 1].map((k) => `<div class="rr${k}"><b>${RAR[k]}　${['', '68%', '26%', '4%', '2%'][k]}</b><span>${k === 4 ? `？？？（出るまでひみつ・${poolOf(4).length}体）` : poolOf(k).map((id) => esc(CHARS[id].name)).join('・')}</span></div>`).join('')}<p class="muted small">かぶったら限界突破（レベル上限+1）。章限定の仲間はガチャには出ない。天井はガチャごとに数える。</p></div>` : ''}
-        ${res ? `<div class="rp-gres">${res.map(([id, isNew], i) => `<span class="rp-gitem r${CHARS[id].rar}" style="animation-delay:${i * 0.05}s">${iconHTML(id)}<span class="rp-rar">${RAR[CHARS[id].rar]}</span><small>${esc(CHARS[id].name)}</small><em>${isNew ? 'NEW!' : '上限+1'}</em></span>`).join('')}</div>` : ''}`;
+        ${showRates ? `<div class="rp-rates2">${[4, 3, 2, 1].map((k) => `<div class="rr${k}"><b>${RAR[k]}　${['', '68%', '26%', '4%', '2%'][k]}</b><span>${k === 4 ? `？？？（出るまでひみつ・${poolOf(4).length}体）` : poolOf(k).map((id) => esc(CHARS[id].name)).join('・')}</span></div>`).join('')}<p class="muted small">かぶったら限界突破（レベル上限+5）。★★★★のかぶりはレベル+5と🔷★★★★の欠片（10個で好きな★★★★と交換）。章限定の仲間はガチャには出ない。天井はガチャごとに数える。</p></div>` : ''}
+        ${res ? `<div class="rp-gres">${res.map(([id, isNew], i) => `<span class="rp-gitem r${CHARS[id].rar}" style="animation-delay:${i * 0.05}s">${iconHTML(id)}<span class="rp-rar">${RAR[CHARS[id].rar]}</span><small>${esc(CHARS[id].name)}</small><em>${isNew ? 'NEW!' : dupeLabel(id)}</em></span>`).join('')}</div>` : ''}`;
     };
     draw();
     B.onclick = (e) => {
       if (e.target.closest('[data-rates]')) { showRates = !showRates; draw(); return; }
+      if (e.target.closest('[data-shard]')) return openShard(B, draw);
       const tb = e.target.closest('[data-gk]'); if (tb) { gk = tb.dataset.gk; bgm.sfx('tap'); draw(); return; }
       const b = e.target.closest('[data-g]'); if (!b || b.disabled) return;
-      const r = R(), tk = b.dataset.g === 't', n = tk ? 1 : +b.dataset.g, cost = tk ? 0 : n === 10 ? 900 : 100;
+      const r = R(), tk = b.dataset.g === 't', n = tk ? 10 : +b.dataset.g, cost = tk ? 0 : n === 10 ? 900 : 100; // チケット1枚で10連
       if (tk ? !r.tickets : r.coins < cost) return;
       if (tk) r.tickets--; else r.coins -= cost;
       r.pulls += n;
       const ids = [];
       for (let i = 0; i < n; i++) ids.push(pullOne(n === 10 && i === 9 && !ids.some((x) => CHARS[x].rar >= 2) ? 2 : 1));
       const res = ids.map((id) => {
-        if (r.owned[id]) { r.owned[id].lb = (r.owned[id].lb || 0) + 1; return [id, false]; } // かぶり → 限界突破（上限+1）
+        if (r.owned[id]) { dupe(id); return [id, false]; } // かぶり → 限界突破（上限+5、★★★★はLv+5と欠片も）
         r.owned[id] = { lv: 1, exp: 0 }; if (r.party.length < 3) r.party.push(id); return [id, true];
       });
       save();
@@ -1105,7 +1159,7 @@ export function makeRPG(ctx) {
     const usedW = new Set(), usedQ = new Set(); // 1回のバトルで同じ問題は全部出るまで出さない
     // ボスの前のステージ（TOEIC は STAGE 4、ほかは STAGE 2）は、その回の本番形式（ボスと同じ範囲）を必ず1〜2問まぜる：2ウェーブ目・3ウェーブ目の最初の問題
     const realAt = !isRev && !isMid && !boss && n === nsOf(subj) ? new Set(rnd(2) ? [1, 2] : [1 + rnd(2)]) : new Set();
-    const no = isRev ? (rev.rush ? '怨念ボスラッシュ' : '復讐') : isLast ? '👑 ラスボス' : isMid ? '中間ボス' : (lectures[subj][lec].match(/^(第\S+?回)/) || [lectures[subj][lec]])[0];
+    const no = isRev ? (rev.rush ? '怨念ボスラッシュ' : rev.stage === 'exp' ? '📘 経験値の復讐' : rev.stage === 'coin' ? '🪙 コインの復讐' : '復讐') : isLast ? '👑 ラスボス' : isMid ? '中間ボス' : (lectures[subj][lec].match(/^(第\S+?回)/) || [lectures[subj][lec]])[0];
     openOv(isRev ? `${no}（${foes.length}体）` : `${no} ${isLast ? '3形態' : isMid ? `${foes.length}連戦` : boss ? 'BOSS' : 'STAGE ' + n}${d ? ' ' + D.tag + D.name : ''}`); darkOv();
     setCleanup(() => { clearInterval(st.timer); bgm.play('map'); document.body.classList.remove('rp-noscript'); window.__sayRate = window.__sayLimit = null; });
     bgm.play(boss ? 'boss' : 'battle');
@@ -1667,13 +1721,26 @@ export function makeRPG(ctx) {
       if (isRev) {
         const ok = st.revOk || 0, all = foes.length, r = R();
         const oni = rev.rush && ok === all;
+        let stg = '', stgUps = []; // 復讐ステージの報酬（正解した割合に応じて）
+        if (rev.stage && ok) {
+          const frac = ok / all, ups = [];
+          if (rev.stage === 'exp') {
+            const exp = Math.round(needExp(r.hero.lv) * 1.5 * frac), food = Math.max(1, Math.round(15 * frac));
+            const grow = (id, o, name) => { if (addExp(id, o, exp)) ups.push(`${name} Lv.${o.lv}`); };
+            grow('hero', r.hero, heroName()); r.party.forEach((pid) => r.owned[pid] && grow(pid, r.owned[pid], CHARS[pid].name)); addFood(food);
+            stg = `<span>EXP ${exp}<em>経験値の復讐</em></span><span>🌰 ${food}</span>`;
+          } else { const c = Math.round((800 + r.hero.lv * 40) * frac); r.coins += c; stg = `<span>🪙 ${c}<em>コインの復讐</em></span>`; }
+          stgUps = ups;
+          save();
+        }
         if (oni) r.titles = [...new Set([...(r.titles || []), '復讐の鬼'])];
         bump('correct', st.correct); save(); ctx.renderTop?.();
         body().innerHTML = `<div class="rp-result${ok ? ' win' : ''}">
           <div class="rp-endicon">${ok === all ? '😈' : ok ? '👻' : '💫'}</div>
           <div class="rp-endtitle">${ok === all ? '完全復讐！' : win ? '復讐おわり' : 'GAME OVER'}</div>
           <p class="rp-endsub">晴らした恨み ${ok} / ${all}${st.revNg ? `　逃げられた ${st.revNg}` : ''}</p>
-          <div class="rp-rewards"><span>🪙 ${st.revCoins || 0}<em>仕返しボーナス</em></span></div>
+          <div class="rp-rewards">${stg}<span>🪙 ${st.revCoins || 0}<em>仕返しボーナス</em></span></div>
+          ${stgUps.length ? `<div class="rp-ups"><b>LEVEL UP!</b>${stgUps.map((u) => `<span>${esc(u)}</span>`).join('')}</div>` : ''}
           ${oni ? '<p class="rp-unlock">👑 称号「復讐の鬼」を手に入れた！</p>' : ''}
           <p class="rp-starrule">正解した問題は本編の「復習」からも消えた。逃げられた敵は、また復讐リストに残る。</p>
           <div class="row"><button class="rp-btn big" id="rp-back">もどる</button></div></div>`;
@@ -1681,7 +1748,7 @@ export function makeRPG(ctx) {
         return;
       }
       const r = R(), id = `${subj}-${lec}-${n}`, dk = `${id}#${d}`, first = win && !r.stars[dk];
-      let coins = 0, exp = 0, food = 0, stars = 0, newBest = false;
+      let coins = 0, exp = 0, food = 0, stars = 0, newBest = false, runN = 0, runMul = 1;
       const ups = [];
       bump('correct', st.correct);
       if (win) {
@@ -1692,6 +1759,10 @@ export function makeRPG(ctx) {
         coins = Math.round((boss ? 120 : 40) * lvScale ** 0.8 * D.rew * st.coinMul) * (first ? 2 : 1) + st.rares * 150; // リスのスキルで×1.5
         exp = Math.round((boss ? 80 : 30) * lvScale * D.rew * st.expMul); // インコのスキルで×1.5
         food = (first ? 2 : 1) + Math.floor((lvScale - 1) / 4) + (boss ? 1 : 0);
+        // 周回：同じステージ（同じ難易度）を勝つたびに報酬が10%ずつ減る（最低30%）。初クリアは100%
+        r.runs = r.runs || {}; runN = r.runs[dk] || 0; r.runs[dk] = runN + 1;
+        runMul = Math.max(0.3, 1 - 0.1 * runN);
+        if (runMul < 1) { coins = Math.round(coins * runMul); exp = Math.round(exp * runMul); food = Math.max(1, Math.round(food * runMul)); }
         r.coins += coins; r.clear[id] = 1; if (newBest) r.stars[dk] = stars;
         const grow = (id, o, name) => { if (addExp(id, o, exp)) ups.push(`${name} Lv.${o.lv}`); };
         grow('hero', r.hero, heroName());
@@ -1711,7 +1782,7 @@ export function makeRPG(ctx) {
         <p class="rp-starrule">★1 クリア ${'✓'}　★2 HP半分以上 ${st.hp / st.maxHp >= 0.5 ? '✓' : '✗'}　★3 ノーミス ${st.miss === 0 ? '✓' : `✗（ミス${st.miss}）`}</p>` : ''}
         <p class="rp-hline"><img src="${heroSrc()}" alt=""><span>${esc(pick(HLINE[!win ? 'lose' : stars === 3 ? 'star3' : 'clear']))}</span></p>
         <p class="rp-endsub">${win ? `${esc(foes[foes.length - 1].name)}をたおした！${newBest && !first ? ' ★の記録更新！' : ''}` : `正解 ${st.correct}問。パーティを育ててまた挑戦しよう`}</p>
-        ${win ? `<div class="rp-rewards"><span>🪙 ${coins}${first ? '<em>初クリア×2</em>' : ''}${st.rares ? `<em>レア+${st.rares * 150}</em>` : ''}</span><span>EXP ${exp}</span><span>🌰 ${food}</span>${st.mats ? `<span>${MAT.icon} ×${st.mats}</span>` : ''}</div>` : ''}
+        ${win ? `<div class="rp-rewards"><span>🪙 ${coins}${first ? '<em>初クリア×2</em>' : ''}${st.rares ? `<em>レア+${st.rares * 150}</em>` : ''}</span><span>EXP ${exp}</span><span>🌰 ${food}</span>${st.mats ? `<span>${MAT.icon} ×${st.mats}</span>` : ''}</div>${runMul < 1 ? `<p class="rp-runs">🔁 ${runN + 1}回目のクリア：報酬×${Math.round(runMul * 100)}%（周回するほど減る・最低30%）</p>` : ''}` : ''}
         ${st.lastFirst ? `<p class="rp-unlock">👑 称号「${esc(LB.crown)}」と ${MAT.icon}×3 を手に入れた！</p>` : ''}
         ${st.joined ? `<div class="rp-joined">${iconHTML(st.joined)}<b>${RAR[CHARS[st.joined].rar]}${esc(CHARS[st.joined].name)} が仲間になった！</b></div>` : (isMid && win && !r.owned[MID[subj].reward]) || (isLast && win && !r.owned[LB.reward]) ? '<p class="rp-unlock">★3でクリアすると仲間になる！</p>' : ''}
         ${nextD ? `<p class="rp-unlock">${nextD.tag}${nextD.name}が解放された！</p>` : ''}
