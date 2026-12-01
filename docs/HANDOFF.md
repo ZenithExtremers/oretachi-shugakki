@@ -1,6 +1,6 @@
 # 引き継ぎメモ（新しいチャットで最初に読む）
 
-最終更新：2026-11-28（v4.21.2）
+最終更新：2026-11-28（v4.22.0）
 
 ## 基本
 - リポジトリ：ZenithExtremers/oretachi-shugakki、作業ブランチ `ccr-166814dd-wt64cg`（ここにだけ push）
@@ -11,7 +11,7 @@
 - 返事は日本語で短く
 - 新機能や見た目を変えるときは、先に選択式で質問する（質問の中身は選択肢の説明に書く。質問の前に書いた文章はユーザーに見えない）。素材の追加だけなら質問なし
 - docs/IDEAS.md のメモにある案は「アプデして」と言われてから実装
-- 変更のたびに：data/patchnotes.js の先頭に追加（先頭のバージョンがアプリのバージョン）、sw.js の CACHE を1つ上げる（今は oretachi-v108）、390px 幅で Playwright 確認、コミットして push
+- 変更のたびに：data/patchnotes.js の先頭に追加（先頭のバージョンがアプリのバージョン）、sw.js の CACHE を1つ上げる（今は oretachi-v109）、390px 幅で Playwright 確認、コミットして push
 - バージョン：左＝大きな節目、真ん中＝機能の追加、右＝小さな修正
 - ユーザーの個人情報は使わない。キャラ・ロゴ・歌詞など既存作品のものは使わず、すべてオリジナル
 - 強さの調整の基準：全員 Lv.50（★1・★2 は上限）、得意なし、正答率 80〜90%、ゲキムズ。結果を伝えるときは主人公 Lv・仲間 Lv・正答率・難易度を必ず書く。Lv.150 の主人公に合わせて敵を強くしない
@@ -41,6 +41,8 @@
 - かぶり：dupe(id)（★4だけ上限+5・Lv+5・r.shards+1、ほかは上限+1）。前のデータは r.lbv5 で★4の lb×5、r.lbfix で v4.21.0 の誤りを戻す。欠片10個 → openShard で交換
 - 復讐ステージ：startRevStage('exp'|'coin')、r.revDay で1日3回。結果は finish の isRev の中（rev.stage）
 - 仲間の説明文は charprof.js（CHARS に prof がない仲間に入る）。新しい仲間を足すときはここにも
+- 宇宙ガチャ（gk 'uchu'）：pickup に限定★4（chaos・cosmos・asteroid、CHARS の gLimited）。共通の★4（gacha:'all'）は出ない。欠片の交換は gLimited を除く
+- カオス（CHARS.chaos）：startBattle で HP・攻撃 ×2^(−1〜1)、スキル st.chaos（answer の hit／enemyTurn をとばす）。コスモス：仲間の平均・スキル harmony。アステロイド：st.belt
 - 周回：r.runs[dk]（勝った回数）で報酬×max(0.3, 1−0.1×回数)
 
 ## 残っていること

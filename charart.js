@@ -998,3 +998,77 @@ ${eyes(52, '#ef4444')}
 <circle cx="60" cy="84" r="4" fill="none" stroke="url(#gd-bison)" stroke-width="2.5"/>
 <path d="M48 88 q12 8 24 0 q-4 14 -12 16 q-8 -2 -12 -16z" fill="#451a03" stroke="${OL}" stroke-width="2"/>`),
 });
+
+// ===== 宇宙ガチャの仲間（v4.22.0） =====
+const tw = (pts) => `<g fill="#fff">${pts.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r || 1.6}"/>`).join('')}</g>`;
+Object.assign(CHAR_ART, {
+  // 月うさぎ（★）：月の上でおもちを持つうさぎ
+  tsukiusa: wrap1('tsukiusa', '#e0e7ff', '#6366f1', `${tw([[22, 30], [98, 24], [104, 60, 1.2]])}
+<ellipse cx="60" cy="112" rx="56" ry="20" fill="#fef3c7" stroke="${OL}" stroke-width="2.5"/><circle cx="44" cy="106" r="4" fill="#fde68a"/><circle cx="80" cy="110" r="5" fill="#fde68a"/>
+<path d="M46 44 q-8 -30 2 -32 q8 2 6 32 M68 44 q2 -30 12 -30 q8 4 -4 32" fill="#fff" stroke="${OL}" stroke-width="2.5"/><path d="M49 40 q-4 -18 1 -22 M74 40 q2 -16 6 -18" stroke="#fda4af" stroke-width="3" fill="none"/>
+<ellipse cx="60" cy="68" rx="26" ry="24" fill="#fff" stroke="${OL}" stroke-width="3"/>${cute(64, 10)}${blush(72, 18)}<path d="M56 72 q4 3 8 0" stroke="${OL}" stroke-width="2" fill="none"/>
+<ellipse cx="60" cy="94" rx="10" ry="6" fill="#fff" stroke="${OL}" stroke-width="2"/>`),
+  // 流星ネズミ（★）：しっぽが流れ星
+  ryusei: wrap1('ryusei', '#fef9c3', '#a78bfa', `${tw([[18, 24], [100, 20]])}
+<path d="M84 80 q16 -4 26 -30" stroke="#fde68a" stroke-width="7" fill="none" stroke-linecap="round" opacity=".7"/><path d="M108 46 l3 6 l6 1 l-5 4 l1 6 l-5 -3 l-5 3 l1 -6 l-5 -4 l6 -1z" fill="#fde047" stroke="${OL}" stroke-width="1.5"/>
+<circle cx="38" cy="44" r="12" fill="#d1d5db" stroke="${OL}" stroke-width="2.5"/><circle cx="82" cy="44" r="12" fill="#d1d5db" stroke="${OL}" stroke-width="2.5"/><circle cx="38" cy="44" r="6" fill="#fbcfe8"/><circle cx="82" cy="44" r="6" fill="#fbcfe8"/>
+<ellipse cx="60" cy="68" rx="28" ry="26" fill="#d1d5db" stroke="${OL}" stroke-width="3"/>${cute(64, 10)}<circle cx="60" cy="74" r="3" fill="#f472b6"/><path d="M50 76 l-10 -2 M50 79 l-10 2 M70 76 l10 -2 M70 79 l10 2" stroke="${OL}" stroke-width="1.5"/>`),
+  // 衛星バト（★）：アンテナとパネルを背負ったハト
+  eisei: wrap1('eisei', '#dbeafe', '#3b82f6', `${tw([[20, 30], [102, 40], [24, 96]])}
+<rect x="8" y="50" width="22" height="14" fill="#1d4ed8" stroke="${OL}" stroke-width="2"/><rect x="90" y="50" width="22" height="14" fill="#1d4ed8" stroke="${OL}" stroke-width="2"/><path d="M30 57 h8 M82 57 h8" stroke="${OL}" stroke-width="2"/>
+<path d="M60 34 v-14" stroke="${OL}" stroke-width="2.5"/><circle cx="60" cy="18" r="4" fill="#ef4444" stroke="${OL}" stroke-width="2"/>
+<ellipse cx="60" cy="66" rx="26" ry="28" fill="#e5e7eb" stroke="${OL}" stroke-width="3"/><path d="M42 80 q18 14 36 0" fill="#a78bfa" opacity=".5"/>${cute(60, 9)}<path d="M56 68 l4 6 l4 -6z" fill="#f59e0b" stroke="${OL}" stroke-width="1.5"/>`),
+  // 火星ガニ（★★）：赤いさびたこうらのカニ
+  kaseigani: wrap2('kaseigani', '#fecaca', '#b91c1c', `
+<path d="M22 50 q-14 -20 4 -26 q10 6 6 16 l-6 -2 M98 50 q14 -20 -4 -26 q-10 6 -6 16 l6 -2" fill="#dc2626" stroke="${OL}" stroke-width="2.5"/>
+<ellipse cx="60" cy="72" rx="38" ry="26" fill="#ef4444" stroke="${OL}" stroke-width="3"/><g fill="#7f1d1d" opacity=".55"><circle cx="44" cy="80" r="4"/><circle cx="74" cy="66" r="3"/><circle cx="62" cy="88" r="3"/></g>
+<path d="M48 48 v-10 M72 48 v-10" stroke="${OL}" stroke-width="3"/><circle cx="48" cy="36" r="6" fill="#fff" stroke="${OL}" stroke-width="2"/><circle cx="72" cy="36" r="6" fill="#fff" stroke="${OL}" stroke-width="2"/><circle cx="49" cy="37" r="2.6" fill="${OL}"/><circle cx="73" cy="37" r="2.6" fill="${OL}"/>
+<path d="M52 72 q8 6 16 0" stroke="${OL}" stroke-width="2.5" fill="none"/><g stroke="${OL}" stroke-width="3" stroke-linecap="round"><path d="M26 86 l-12 10 M30 94 l-10 12 M94 86 l12 10 M90 94 l10 12"/></g>`),
+  // オーロラぎつね（★★）：しっぽがオーロラ
+  aurorafox: wrap2('aurorafox', '#ccfbf1', '#0f766e', `
+<path d="M78 92 q30 -6 34 -40 q-14 10 -22 6 q12 -14 6 -30 q-14 18 -26 30" fill="#34d399" stroke="${OL}" stroke-width="2" opacity=".9"/><path d="M84 80 q16 -10 18 -24" stroke="#a78bfa" stroke-width="5" fill="none"/>
+<path d="M36 46 l-6 -26 l20 14z M84 46 l6 -26 l-20 14z" fill="#fb923c" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M30 60 q0 -24 30 -24 q30 0 30 24 q-4 26 -30 30 q-26 -4 -30 -30z" fill="#fb923c" stroke="${OL}" stroke-width="3"/><path d="M40 70 q20 26 40 0 q-20 10 -40 0z" fill="#fff"/>
+<path d="M44 58 q6 -5 12 0 M64 58 q6 -5 12 0" stroke="${OL}" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="60" cy="72" r="3.5" fill="${OL}"/>`),
+  // ロケットペンギン（★★）：背中にロケット
+  rocketpen: wrap2('rocketpen', '#e0f2fe', '#1e3a8a', `
+<path d="M86 40 q10 10 8 40 h-14 q-2 -30 6 -40z" fill="#f1f5f9" stroke="${OL}" stroke-width="2.5"/><path d="M82 80 q5 16 10 0" fill="#fb923c" stroke="${OL}" stroke-width="2"/>
+<ellipse cx="56" cy="68" rx="28" ry="34" fill="#1f2937" stroke="${OL}" stroke-width="3"/><ellipse cx="56" cy="74" rx="18" ry="24" fill="#fff"/>
+<circle cx="48" cy="56" r="5" fill="#fff"/><circle cx="64" cy="56" r="5" fill="#fff"/><circle cx="49" cy="57" r="2.6" fill="${OL}"/><circle cx="65" cy="57" r="2.6" fill="${OL}"/>
+<path d="M50 64 l6 6 l6 -6z" fill="#f59e0b" stroke="${OL}" stroke-width="1.5"/><path d="M36 40 q20 -12 40 0" fill="none" stroke="#38bdf8" stroke-width="4"/><rect x="42" y="34" width="28" height="8" rx="4" fill="#bae6fd" stroke="${OL}" stroke-width="2"/>`),
+  // 土星ネコ（★★★）：土星の輪に乗るネコ
+  dosei: wrap('dosei', '#fde68a', '#78350f', `
+<ellipse cx="60" cy="86" rx="54" ry="12" fill="none" stroke="#fcd34d" stroke-width="7" opacity=".6"/>
+<path d="M36 44 l-4 -22 l18 12z M84 44 l4 -22 l-18 12z" fill="#fbbf24" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="60" cy="62" r="30" fill="#fbbf24" stroke="${OL}" stroke-width="3"/><path d="M34 58 q26 8 52 0" stroke="#b45309" stroke-width="3" fill="none" opacity=".6"/>
+${eyes(58)}<path d="M54 70 q6 5 12 0" stroke="${OL}" stroke-width="2.5" fill="none"/><path d="M40 68 h-12 M40 72 l-12 4 M80 68 h12 M80 72 l12 4" stroke="${OL}" stroke-width="1.6"/>
+<path d="M6 86 a54 12 0 0 0 108 0" fill="none" stroke="url(#gd-dosei)" stroke-width="7"/>`),
+  // ブラックホール・ガメ（★★★）：こうらがブラックホール
+  bhkame: wrap('bhkame', '#c7d2fe', '#1e1b4b', `
+<ellipse cx="60" cy="74" rx="44" ry="18" fill="none" stroke="#f59e0b" stroke-width="5" opacity=".7"/>
+<path d="M18 80 q2 -40 42 -42 q40 2 42 42z" fill="#0b0618" stroke="url(#gd-bhkame)" stroke-width="4"/><circle cx="60" cy="64" r="12" fill="#000" stroke="#fde68a" stroke-width="2"/>
+<path d="M16 80 a44 18 0 0 0 88 0" fill="none" stroke="#f59e0b" stroke-width="5"/>
+<ellipse cx="102" cy="78" rx="12" ry="10" fill="#86efac" stroke="${OL}" stroke-width="2.5"/><circle cx="105" cy="75" r="2.4" fill="${OL}"/><path d="M98 82 q4 2 8 0" stroke="${OL}" stroke-width="1.6" fill="none"/>
+<g fill="#86efac" stroke="${OL}" stroke-width="2"><ellipse cx="34" cy="92" rx="8" ry="6"/><ellipse cx="82" cy="92" rx="8" ry="6"/></g>`),
+  // カオス（★★★★）：色も形もばらばらにうずまく混沌
+  chaos: wrap4('chaos', '#f5d0fe', '#581c87', `
+<g fill="none" stroke-width="5" stroke-linecap="round" opacity=".85"><path d="M60 60 m-40 0 a40 40 0 1 1 20 34" stroke="#f472b6"/><path d="M60 60 m30 0 a30 30 0 1 1 -14 -26" stroke="#38bdf8"/><path d="M60 60 m-20 0 a20 20 0 1 1 10 17" stroke="#facc15"/></g>
+<path d="M60 28 l7 18 l18 -6 l-10 16 l16 10 l-19 2 l2 19 l-14 -13 l-14 13 l2 -19 l-19 -2 l16 -10 l-10 -16 l18 6z" fill="#7c3aed" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="52" cy="56" r="5" fill="#fde047" stroke="${OL}" stroke-width="1.5"/><circle cx="70" cy="58" r="3" fill="#22d3ee" stroke="${OL}" stroke-width="1.5"/><path d="M50 70 q4 -4 8 0 t8 0 t6 -2" stroke="#fff" stroke-width="2.5" fill="none"/>
+<text x="20" y="104" font-size="12" font-weight="900" fill="#fde047">?</text><text x="92" y="28" font-size="14" font-weight="900" fill="#f472b6">!</text>`),
+  // コスモス（★★★★）：整った光の輪と星座の衣
+  cosmos: wrap4('cosmos', '#e0f2fe', '#1e3a8a', `
+<circle cx="60" cy="58" r="40" fill="none" stroke="url(#gd-cosmos)" stroke-width="2"/><circle cx="60" cy="58" r="32" fill="none" stroke="#bae6fd" stroke-width="1.5" stroke-dasharray="2 4"/>
+<g fill="#fde68a" stroke="${OL}" stroke-width="1">${Array.from({ length: 8 }, (_, i) => { const a = (i / 8) * Math.PI * 2; return `<circle cx="${60 + Math.cos(a) * 40}" cy="${58 + Math.sin(a) * 40}" r="3.2"/>`; }).join('')}</g>
+<path d="M36 112 q4 -36 24 -40 q20 4 24 40z" fill="#1e40af" stroke="${OL}" stroke-width="2.5"/><g stroke="#e0f2fe" stroke-width="1.2" fill="#fff"><path d="M44 96 L52 88 L62 94 L72 86" fill="none"/><circle cx="44" cy="96" r="1.8"/><circle cx="52" cy="88" r="1.8"/><circle cx="62" cy="94" r="1.8"/><circle cx="72" cy="86" r="1.8"/></g>
+<circle cx="60" cy="56" r="17" fill="#f5d0b0" stroke="${OL}" stroke-width="2.5"/><path d="M44 52 q16 -22 32 0" fill="#e0f2fe" stroke="${OL}" stroke-width="2"/>
+<path d="M53 57 q2 -2 4 0 M63 57 q2 -2 4 0" stroke="${OL}" stroke-width="2" fill="none"/><path d="M56 64 q4 2 8 0" stroke="${OL}" stroke-width="1.8" fill="none"/>`),
+  // アステロイド・バレット（★★★★）：小惑星をまとう撃ち手
+  asteroid: wrap4('asteroid', '#fed7aa', '#7c2d12', `
+<g fill="#78716c" stroke="${OL}" stroke-width="2">${[[22, 30, 8], [100, 36, 6], [96, 96, 9], [18, 90, 5], [74, 18, 4]].map(([x, y, r]) => `<path d="M${x - r} ${y} q${r * 0.2} ${-r} ${r} ${-r} q${r} ${r * 0.1} ${r} ${r} q${-r * 0.1} ${r} ${-r} ${r} q${-r} ${-r * 0.1} ${-r} ${-r}z"/>`).join('')}</g>
+<path d="M14 90 l22 -18" stroke="#fb923c" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+<path d="M34 112 q2 -34 26 -38 q24 4 26 38z" fill="#44403c" stroke="${OL}" stroke-width="2.5"/>
+<circle cx="60" cy="56" r="18" fill="#f5d0b0" stroke="${OL}" stroke-width="2.5"/><path d="M40 52 q20 -24 40 0 l-6 -2 q-14 -10 -28 0z" fill="#7c2d12" stroke="${OL}" stroke-width="2"/>
+<rect x="44" y="52" width="32" height="8" rx="4" fill="#fb923c" stroke="${OL}" stroke-width="2"/><path d="M54 66 q6 3 12 0" stroke="${OL}" stroke-width="2" fill="none"/>
+<g transform="translate(84 80) rotate(-30)"><rect x="-4" y="-18" width="10" height="30" rx="3" fill="url(#gd-asteroid)" stroke="${OL}" stroke-width="2"/></g>`),
+});

@@ -31,7 +31,7 @@ def run(ctx, seed):
         # スキル：回復系は HP 60%未満のときだけ、ほかは溜まったらすぐ
         ids = pg.evaluate("""async()=>{const C=(await import('/rpg.js')).CHARS;const hp=document.querySelector('.rp-hpbar.team i, #rp-hp i');const t=document.body.innerText.match(/HP (\\d+) \\/ (\\d+)/);const low=t? (+t[1]/+t[2])<0.6 : false;return [...document.querySelectorAll('.rp-tm.ready')].map(b=>b.dataset.skill).filter(id=>{const k=id==='hero'?'hint':C[id]?.skill.kind;return !['heal','healguard','revive','rollback'].includes(k)||low})}""")
         for sid in ids:
-            try: pg.locator(f'.rp-tm.ready[data-skill="{sid}"]').click(timeout=300); pg.wait_for_timeout(80)
+            try: pg.locator(f'.rp-tm.ready[data-skill="{sid}"]').click(timeout=300, force=True); pg.wait_for_timeout(80)
             except Exception: pass
         q = pg.evaluate('window.__RPG_TEST.q && !document.querySelector("#rp-next") && document.querySelector("#rp-q [data-c]:not([disabled])") ? window.__RPG_TEST.q.answer : null')
         if q is not None and seen != id:
