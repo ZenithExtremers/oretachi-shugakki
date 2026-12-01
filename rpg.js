@@ -1426,7 +1426,8 @@ export function makeRPG(ctx) {
     }
 
     function koBook(f) { // 図鑑に登録・目標・素材
-      const r = R(), key = `${subj}|${isLast ? LB.title : f.name}`; const isNew = !r.zukan[key]; // ラスボスは形態をまとめて1つ r.zukan[key] = (r.zukan[key] || 0) + 1; if (f.rare) st.rares++; if (!f.boss) bump('zako');
+      const r = R(), key = `${subj}|${isLast ? LB.title : f.name}`; const isNew = !r.zukan[key]; // ラスボスは形態をまとめて1つ
+      r.zukan[key] = (r.zukan[key] || 0) + 1; if (f.rare) st.rares++; if (!f.boss) bump('zako');
       if (d === 2 && Math.random() < (f.boss ? MAT.bossDrop : MAT.drop)) { r.mats = (r.mats || 0) + 1; st.mats = (st.mats || 0) + 1; setTimeout(() => { toast(`${MAT.icon} ${MAT.name}を手に入れた！`); hsay('mat'); }, 1300); }
       save(); if (isNew) { setTimeout(() => toast(`📖 図鑑に「${isLast ? LB.title : f.name}」が登録された！`), 300); setTimeout(() => hsay('zukan'), 900); }
     }
