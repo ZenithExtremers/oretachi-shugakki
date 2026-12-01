@@ -1648,9 +1648,11 @@ export function makeRPG(ctx) {
       if (win) {
         stars = 1 + (st.hp / st.maxHp >= 0.5 ? 1 : 0) + (st.miss === 0 ? 1 : 0);
         newBest = stars > (r.stars[dk] || 0);
-        coins = Math.round((boss ? 120 : 40) * (1 + lvIdx * 0.15) * D.rew * st.coinMul) * (first ? 2 : 1) + st.rares * 150; // リスのスキルで×1.5
-        exp = Math.round((boss ? 80 : 30) * D.rew * (1 + lvIdx * 0.1) * st.expMul); // 強い章ほど経験値も多め（インコのスキルで×1.5）
-        food = first ? 2 : 1;
+        // 報酬は敵の強さ（lvScale：後ろの章・後ろの回・後ろのステージほど大きい）に合わせる
+        //   経験値は強さに比例、コインは強さ^0.8（ガチャが安くなりすぎないように）、🌰知恵の実は強さ4ごとに+1
+        coins = Math.round((boss ? 120 : 40) * lvScale ** 0.8 * D.rew * st.coinMul) * (first ? 2 : 1) + st.rares * 150; // リスのスキルで×1.5
+        exp = Math.round((boss ? 80 : 30) * lvScale * D.rew * st.expMul); // インコのスキルで×1.5
+        food = (first ? 2 : 1) + Math.floor((lvScale - 1) / 4) + (boss ? 1 : 0);
         r.coins += coins; r.clear[id] = 1; if (newBest) r.stars[dk] = stars;
         const grow = (id, o, name) => { if (addExp(id, o, exp)) ups.push(`${name} Lv.${o.lv}`); };
         grow('hero', r.hero, heroName());
