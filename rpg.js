@@ -1358,6 +1358,7 @@ export function makeRPG(ctx) {
       document.querySelector('#hk-obody')?.scrollTo({ top: 0 });
       if (st.roots > 0) applyRoots();
       st.busy = false; st.qOpen = true; drawTeam(); // 問題に答える前だけ「ひらめき」が使える
+      if (window.__RPG_TEST) window.__RPG_TEST.q = st.q; // 自動バトル（バランス確認）用：正解の番号を見る
       let grav = 1; // ホライズン：同じ形態のあいだ、問題ごとに制限時間が6%ずつ縮む（最低55%）
       if (F.gravity) { if (st.gfi !== st.fi) { st.gfi = st.fi; st.gn = 0; } grav = Math.max(0.55, 1 - 0.06 * st.gn++); if (st.gn > 1) pop(`🕳️ 重力で時間 ${Math.round(grav * 100)}%`, 'miss'); }
       st.left = Math.round((st.q.real ? 90 * D.time : st.limit) * (F.short ? 0.6 : 1) * st.cut * grav) + st.bonusT; // 魔導書は短く、ノイズキングはまちがえると減る
