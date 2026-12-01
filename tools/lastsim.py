@@ -15,7 +15,7 @@ def setup(ctx):
     boss = 3 if not SUBJ.startswith('toeic') else 5
     r['subj'] = SUBJ; r['hero']['lv'] = LV; r['heroLb'] = 0; r['clear'][f'{SUBJ}-{lec}-{boss}'] = 1
     r['stars'][f'{SUBJ}-last-0#0'] = 3; r['stars'][f'{SUBJ}-last-0#1'] = 3
-    r['owned'] = {pid: {'lv': LV, 'exp': 0, 'lb': 50} for pid in PARTY}; r['party'] = PARTY; r['sound'] = 'silent'
+    r['owned'] = {pid: {'lv': LV, 'exp': 0, 'lb': LV} for pid in PARTY}; r['party'] = PARTY; r['sound'] = 'silent'
     d['owl'] = None
     pg.goto(URL + '/404.html'); pg.evaluate("s=>localStorage.setItem('oretachi:hima',s)", json.dumps(d)); pg.close()
 def run(ctx, seed):
