@@ -1258,7 +1258,9 @@ export function makeRPG(ctx) {
       qEl.innerHTML = '<div class="rp-ready"><span>READY…</span></div>';
       const F = foes[st.fi];
       const real = realAt.has(st.wave) && st.realW !== st.wave; if (real) st.realW = st.wave;
-      const bqP = F.qid ? api.questionById(F.sid, F.qid) : F.boss || real ? api.bossQuestion(subj, F.lecs ? F.lecs[rnd(F.lecs.length)] : F.lec || lec, usedQ) : null;
+      // 雑魚戦でその回の単語を全部出し切ったら、同じ回の本編の問題を出す（同じ単語をくり返さない）
+      const wordsOut = !F.qid && !F.boss && !real && !F.word && !isRev && qDeck.every((x) => usedW.has(x[0]));
+      const bqP = F.qid ? api.questionById(F.sid, F.qid) : F.boss || real || wordsOut ? api.bossQuestion(subj, F.lecs ? F.lecs[rnd(F.lecs.length)] : F.lec || lec, usedQ) : null;
       document.body.classList.toggle('rp-noscript', !!F.noScript); window.__sayRate = F.fast ? 1.2 : null; window.__sayLimit = F.fast ? 2 : null; // ノイズキング：スクリプト禁止・速い読み上げ・再生2回まで
       await wait(st.event ? 900 : 550);
       if (st.over || !document.getElementById('rp-q')) return;
