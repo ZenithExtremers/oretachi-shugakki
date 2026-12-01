@@ -1439,11 +1439,17 @@ export function makeRPG(ctx) {
       const sendBtn = isRev ? '' : `<button class="rp-btn wide mt rp-send" id="rp-send" ${inRev() ? 'disabled' : ''}>${inRev() ? '👻 復讐リストに入った' : '👻 復讐に送る'}</button>`;
       qEl.insertAdjacentHTML('beforeend', `${line}${sendBtn}<button class="rp-btn gold wide mt" id="rp-next">${label}</button>`);
       const sb = document.getElementById('rp-send');
+      let sent = null; // 2回目のタップで取り消し（送る前の状態にもどす）
       if (sb) sb.onclick = () => {
-        sb.disabled = true; sb.textContent = '👻 復讐に送った'; bgm.sfx('tap');
-        if (st.q.boss) api.sendRevenge?.(st.q.qid);
-        else { const r = R(), key = `${st.q.deck}|${st.q.word[0]}`; if (!r.wmiss[key]) r.wmiss[key] = { n: 0, d: st.q.deck, w: st.q.word, t: Date.now() }; save(); }
-        toast('👻 復讐タブに送った');
+        bgm.sfx('tap');
+        const r = R(), key = st.q.boss ? null : `${st.q.deck}|${st.q.word[0]}`;
+        if (sent) {
+          if (st.q.boss) api.unsendRevenge?.(st.q.qid, sent.prev); else { delete r.wmiss[key]; save(); }
+          sent = null; sb.classList.remove('on'); sb.textContent = '👻 復讐に送る'; toast('取り消した'); return;
+        }
+        if (st.q.boss) sent = { prev: api.sendRevenge?.(st.q.qid) };
+        else { r.wmiss[key] = { n: 0, d: st.q.deck, w: st.q.word, t: Date.now() }; save(); sent = {}; }
+        sb.classList.add('on'); sb.textContent = '👻 復讐に送った（もう一度タップで取り消し）'; toast('👻 復讐タブに送った');
       };
       const nb = document.getElementById('rp-next');
       nb.onclick = () => { nb.disabled = true; afterTurn(); };

@@ -1323,10 +1323,12 @@ body.rp-night.rp-day {
 /* ---------- 復讐に送る・復讐の答え合わせ ---------- */
 .rev-send { display: block; margin-top: 10px; width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px dashed #7c3aed; background: transparent; color: #7c3aed; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; }
 .rev-send.sent, .rev-send:disabled { opacity: .6; cursor: default; border-style: solid; }
+.rev-send.sent:not(:disabled) { opacity: 1; cursor: pointer; background: rgba(124, 58, 237, .12); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .rev-send { color: #c4b5fd; border-color: #a78bfa; } }
 :root[data-theme="dark"] .rev-send { color: #c4b5fd; border-color: #a78bfa; }
 .rp-send { background: rgba(124, 58, 237, .18) !important; border: 1px dashed #a78bfa !important; color: #e9d5ff !important; }
 .rp-send:disabled { opacity: .6; border-style: solid !important; }
+.rp-send.on { border-style: solid !important; background: rgba(124, 58, 237, .38) !important; }
 .rp-day .rp-send { color: #6d28d9 !important; background: rgba(124, 58, 237, .08) !important; }
 .rp-realtag { display: inline-block; margin-bottom: 6px; padding: 2px 10px; border-radius: 999px; background: #f59e0b; color: #1f1300; font-size: 12px; font-weight: 800; }
 .rp-revexp { margin-top: 8px; border-radius: 12px; padding: 10px 12px; background: rgba(124, 58, 237, .12); border: 1px solid rgba(167, 139, 250, .45); font-size: 14.5px; line-height: 1.6; min-width: 0; }

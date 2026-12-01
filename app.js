@@ -857,7 +857,10 @@ function lessonFinishCheck(s, l) {
 }
 
 // 自分で「復讐に送る」：正解した問題でも復習リスト（＝冒険の復讐）に入れる
-function sendRevenge(qid) { const st = stat(qid); st.r = true; st.due = 0; st.t = Date.now(); save(); }
+function sendRevenge(qid) { const st = stat(qid), prev = { r: st.r, due: st.due, t: st.t }; st.r = true; st.due = 0; st.t = Date.now(); save(); return prev; }
+// 「復讐に送る」をもう一度タップ：送る前の状態にもどす
+function unsendRevenge(qid, prev) { const st = stat(qid); for (const k of ['r', 'due', 't']) { if (prev[k] === undefined) delete st[k]; else st[k] = prev[k]; } save(); }
+const REV_PREV = new Map(); // この画面で送った問題 → 送る前の状態
 // 復讐の解説用：その回の基礎コースの説明（要点・コード例）
 function lessonDigest(s, lec) {
   const ls = (s.lessons || []).filter((l) => String(l.lecture) === String(lec));
@@ -890,7 +893,8 @@ const HIMA_API = {
   say(text, sp = 'W') { if (!window.speechSynthesis) return Promise.resolve(); stopSay(); const tok = SAY.tok; return Promise.race([speakLine(text, sp), new Promise((r) => setTimeout(r, 2000 + text.length * 150))]).then(() => tok); }, // 読み上げが終わったら resolve（終わりの合図が来ない端末のため時間でも打ち切る）
   sayGroup(gid, btn) { const g = groupById(gid); return g ? sayGroup(g, btn) : Promise.resolve(); },
   // 冒険から「復讐に送る」
-  sendRevenge(qid) { if (qid) sendRevenge(qid); },
+  sendRevenge(qid) { return qid ? sendRevenge(qid) : null; },
+  unsendRevenge(qid, prev) { if (qid && prev) unsendRevenge(qid, prev); },
   async lessonDigest(sid, lec) { return lessonDigest(await getSubject(sid), lec); },
   // 復讐：決まった1問を出す
   async questionById(sid, qid) {
@@ -1071,7 +1075,10 @@ document.addEventListener('click', async (e) => {
     case 'fsh': fieldSel.shuffle = el.checked; return;
     case 'fstart': return confirmReplace() && startField(s);
     case 'ans': return answer(s, el.dataset.q, +el.dataset.o);
-    case 'revsend': { sendRevenge(el.dataset.q); el.disabled = true; el.classList.add('sent'); el.textContent = '👻 復讐リストに送った'; toast('👻 冒険の「復讐」に送った'); return; }
+    case 'revsend': { // 2回目のタップで取り消し
+      const qid = el.dataset.q;
+      if (REV_PREV.has(qid)) { unsendRevenge(qid, REV_PREV.get(qid)); REV_PREV.delete(qid); el.classList.remove('sent'); el.textContent = '👻 復讐に送る'; toast('取り消した'); return; }
+      REV_PREV.set(qid, sendRevenge(qid)); el.classList.add('sent'); el.textContent = '👻 復讐リストに送った（もう一度タップで取り消し）'; toast('👻 冒険の「復讐」に送った'); return; }
     case 'prev': session.page--; saveSession(); return viewQuiz(s);
     case 'next': session.page++; saveSession(); window.scrollTo(0, 0); return viewQuiz(s);
     case 'palette': return openPalette(s);
