@@ -1157,8 +1157,10 @@ export function makeRPG(ctx) {
       const el = document.getElementById('rp-team'); if (!el) return;
       const fresh = []; // いま溜まったばかりの仲間：音とポップで知らせる
       el.innerHTML = t.map((x) => {
-        const g = st.gauge[x.id], full = g >= x.skill.cost;
-        if (full && !st.readyNow?.[x.id]) fresh.push(x);
+        const g = st.gauge[x.id], wait = x.skill.kind === 'hint' && !st.qOpen; // ひらめき：答えたあとは次の問題まで待つ
+        const full = g >= x.skill.cost && !wait;
+        if (g >= x.skill.cost && !st.readyNow?.[x.id]) fresh.push(x); // ゲージが溜まった瞬間だけ知らせる
+        if (wait && g >= x.skill.cost) return `<button class="rp-tm wait" data-skill="${x.id}" disabled title="${esc(x.skill.name)}">${iconHTML(x.id)}<span class="rp-gauge"><i style="width:100%"></i></span><small>次の問題で</small></button>`;
         return `<button class="rp-tm${full ? ' ready' : ''}${x.rar === 4 ? ' r4' : ''}" data-skill="${x.id}" ${full ? '' : 'disabled'} title="${esc(x.skill.name)}">${full ? '<em class="rp-tap">👆 タップ</em>' : ''}${iconHTML(x.id)}
           <span class="rp-gauge"><i style="width:${Math.min(100, (g / x.skill.cost) * 100)}%"></i></span><small>${full ? esc(x.skill.name) : esc(x.name)}</small></button>`;
       }).join('');
@@ -1295,7 +1297,7 @@ export function makeRPG(ctx) {
       }
       document.querySelector('#hk-obody')?.scrollTo({ top: 0 });
       if (st.roots > 0) applyRoots();
-      st.busy = false;
+      st.busy = false; st.qOpen = true; drawTeam(); // 問題に答える前だけ「ひらめき」が使える
       let grav = 1; // ホライズン：同じ形態のあいだ、問題ごとに制限時間が6%ずつ縮む（最低55%）
       if (F.gravity) { if (st.gfi !== st.fi) { st.gfi = st.fi; st.gn = 0; } grav = Math.max(0.55, 1 - 0.06 * st.gn++); if (st.gn > 1) pop(`🕳️ 重力で時間 ${Math.round(grav * 100)}%`, 'miss'); }
       st.left = Math.round((st.q.real ? 90 * D.time : st.limit) * (F.short ? 0.6 : 1) * st.cut * grav) + st.bonusT; // 魔導書は短く、ノイズキングはまちがえると減る
@@ -1347,7 +1349,7 @@ export function makeRPG(ctx) {
     function anim(el, cls) { if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
     async function answer(i, btn) {
       if (st.busy || st.over) return;
-      st.busy = true; clearInterval(st.timer); st.turns++; st.ans = (st.ans || 0) + 1;
+      st.busy = true; st.qOpen = false; clearInterval(st.timer); st.turns++; st.ans = (st.ans || 0) + 1; drawTeam();
       if (st.rootsQ) { st.roots = Math.max(0, st.roots - 1); setTimeout(drawBuffs, 0); } // エティモロジー：1問ぶん使った
       const ok = i === st.q.answer;
       const F = foes[st.fi];
@@ -1590,6 +1592,7 @@ export function makeRPG(ctx) {
     }
     function useSkill(id) {
       let x = t.find((m) => m.id === id); if (!x || st.gauge[id] < x.skill.cost || st.over) return;
+      if (x.skill.kind === 'hint' && !st.qOpen) { toast('ひらめきは、問題に答える前に使える'); return; }
       st.gauge[id] = 0;
       let k = x.skill;
       const self = x;
