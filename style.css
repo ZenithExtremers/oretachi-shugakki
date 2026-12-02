@@ -1769,3 +1769,33 @@ button:focus:not(:focus-visible) { outline: none; }
 .rp-revst { display: grid; gap: 8px; }
 .rp-revst .rp-btn small { display: block; font-size: 11px; font-weight: 700; opacity: .85; }
 .rp-rvexp { background: linear-gradient(180deg, #60a5fa, #2563eb) !important; color: #fff !important; }
+
+/* ★★★★の仲間カード：★★★より明らかに格上に見せる（虹のオーラ・きらめき・流れる虹のふち・LEGEND） */
+.rp-cell.r4, .rp-day .rp-cell.r4, .rp-gitem.r4, .rp-day .rp-gitem.r4 {
+  border: 3px solid transparent;
+  background:
+    radial-gradient(circle at 50% 28%, rgba(255, 255, 255, .55) 0, rgba(196, 181, 253, .55) 30%, rgba(244, 114, 182, .35) 55%, rgba(30, 27, 75, .95) 100%) padding-box,
+    linear-gradient(var(--r4a, 135deg), #f472b6, #facc15, #4ade80, #38bdf8, #a78bfa, #f472b6) border-box;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .6) inset, 0 0 18px rgba(167, 139, 250, .75), 0 0 34px rgba(244, 114, 182, .35);
+  animation: r4card 3s linear infinite; overflow: hidden;
+}
+.rp-cell.r4 b, .rp-cell.r4 em, .rp-cell.r4 small, .rp-gitem.r4 small { color: #fff !important; text-shadow: 0 1px 2px rgba(0, 0, 0, .7); }
+.rp-cell.r4 .rp-pw { color: #fde047 !important; font-weight: 900; text-shadow: 0 1px 2px rgba(0, 0, 0, .8), 0 0 6px rgba(250, 204, 21, .6); }
+.rp-cell.r4 .rp-rar, .rp-gitem.r4 .rp-rar { filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .7)) brightness(1.25); }
+.rp-cell.r4::before, .rp-gitem.r4::before { /* きらめき */
+  content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background:
+    radial-gradient(circle at 14% 20%, #fff 0 1.6px, transparent 2.4px), radial-gradient(circle at 86% 30%, #fff 0 1.3px, transparent 2px),
+    radial-gradient(circle at 20% 78%, #fde68a 0 1.4px, transparent 2.2px), radial-gradient(circle at 82% 82%, #fff 0 1.8px, transparent 2.6px),
+    linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, .45) 48%, transparent 60%);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 250% 100%;
+  animation: r4shine 2.8s ease-in-out infinite;
+}
+.rp-cell.r4::after { /* LEGEND の帯 */
+  content: 'LEGEND'; position: absolute; left: 0; right: 0; bottom: 0; font-size: 9px; font-weight: 900; letter-spacing: .14em; color: #fff;
+  background: linear-gradient(90deg, #f472b6, #facc15, #4ade80, #38bdf8, #a78bfa); padding: 1px 0; text-align: center; text-shadow: 0 1px 1px rgba(0, 0, 0, .45);
+}
+.rp-cell.r4 { padding-bottom: 16px; }
+@keyframes r4card { 0% { --r4a: 0deg; filter: hue-rotate(0deg); } 100% { --r4a: 360deg; filter: hue-rotate(0deg); } }
+@property --r4a { syntax: '<angle>'; inherits: false; initial-value: 135deg; }
+@keyframes r4shine { 0%, 30% { background-position: 0 0, 0 0, 0 0, 0 0, 130% 0; opacity: .9; } 70%, 100% { background-position: 0 0, 0 0, 0 0, 0 0, -30% 0; opacity: 1; } }
