@@ -80,10 +80,10 @@ export const CHARS = {
   bhkame: { name: 'ブラックホール・ガメ', icon: '🐢', rar: 3, subj: 'uchu', gacha: 'uchu', hp: 140, atk: 24, skill: { kind: 'reflect', pow: 0.5, cost: 3, name: '重力のこうら' } },
   // 宇宙ガチャ限定の★★★★（欠片では交換できない）
   chaos: { name: 'カオス', icon: '🌀', rar: 4, subj: null, gacha: 'uchu', gLimited: true, hp: 120, atk: 30, chaos: true, skill: { kind: 'chaos', pow: 1, cost: 3, name: '混沌の一手' }, prof: '何もかもがでたらめな混沌そのもの。HPも攻撃もバトルのたびに×0.5〜×2.0で変わる。スキルを使うと、次の問題はまちがえても攻撃されず、正解と同じように攻撃する。宇宙ガチャ限定。' },
-  cosmos: { name: 'コスモス', icon: '✨', rar: 4, subj: null, gacha: 'uchu', gLimited: true, hp: 120, atk: 28, cosmos: true, skill: { kind: 'harmony', pow: 1, cost: 4, name: '宇宙の調和' }, prof: 'カオスと対になる、秩序の化身。HPも攻撃もバトルでは仲間全員の平均になる。スキルで全員のHPを全快にし、ゲージをいちばん多い仲間にそろえる。宇宙ガチャ限定。' },
+  cosmos: { name: 'コスモス', icon: '✨', rar: 4, subj: 'uchu', gacha: 'uchu', gLimited: true, hp: 120, atk: 28, cosmos: true, skill: { kind: 'harmony', pow: 1, cost: 4, name: '宇宙の調和' }, prof: 'カオスと対になる、秩序の化身。HPも攻撃もバトルでは仲間全員の平均になる。スキルで全員のHPを全快にし、ゲージをいちばん多い仲間にそろえる。宇宙ガチャ限定。' },
   asteroid: { name: 'アステロイド・バレット', icon: '☄️', rar: 4, subj: null, gacha: 'uchu', gLimited: true, hp: 110, atk: 32, skill: { kind: 'belt', pow: 3, cost: 4, name: '小惑星帯' }, prof: '小惑星を弾にする撃ち手。スキルを使うと、次の3問は正解するたびに小惑星が敵全員に降りそそぐ。宇宙ガチャ限定。' },
   synapse: { name: 'シナプス', icon: '🧠', rar: 4, subj: null, gacha: 'aki', hp: 120, atk: 27, skill: { kind: 'memory', pow: 2, cost: 4, name: '長期記憶' }, prof: '神経と神経のつなぎ目。くり返すほど記憶が強くなる。秋学期ガチャ限定。' },
-  etymo: { name: 'エティモロジー', icon: '🌳', rar: 4, subj: null, gacha: 'toeic', hp: 120, atk: 30, skill: { kind: 'roots', pow: 4, cost: 4, name: 'ルーツをたどる' }, prof: '語源（単語の根っこ）を知る大樹。知らない単語も根っこからわかる。TOEIC ガチャ限定。' },
+  etymo: { name: 'エティモロジー', icon: '🌳', rar: 4, subj: 'toeic', subjLabel: '英語（TOEIC L・R）', bonus: { toeic: 1.3, toeicL: 1.3, other: 1 }, gacha: 'toeic', hp: 120, atk: 30, skill: { kind: 'roots', pow: 4, cost: 4, name: 'ルーツをたどる' }, prof: '語源（単語の根っこ）を知る大樹。知らない単語も根っこからわかる。TOEIC ガチャ限定。' },
   ditf: { name: 'ドア・イン・ザ・フェイス', icon: '🚪', rar: 4, subj: null, gacha: 'menkyo', hp: 120, atk: 30, skill: { kind: 'halfcharge', pow: 0.5, cost: 4, name: 'リジェクト・アンド・リバース' }, prof: '最初に無理なお願いをして断らせ、本当のお願いを通す交渉術。免許ガチャ限定。' },
   robo: { name: 'ロボ博士', icon: '🤖', rar: 3, subj: 'ccpp', hp: 100, atk: 28, skill: { kind: 'dmg', pow: 4, cost: 4, name: 'コンパイル砲' } },
   kujira: { name: 'クジラ', icon: '🐳', rar: 3, subj: 'db', hp: 130, atk: 22, skill: { kind: 'heal', pow: 0.6, cost: 4, name: 'しおふき' } },
@@ -114,6 +114,7 @@ export const CHARS = {
   ryu: { name: 'リュウ', icon: '🐉', rar: 3, subj: 'all', hp: 120, atk: 30, skill: { kind: 'dmg', pow: 5, cost: 5, name: 'りゅうのいぶき' } },
 };
 for (const [id, p] of Object.entries(CHAR_PROF)) if (CHARS[id] && !CHARS[id].prof) CHARS[id].prof = p; // 仲間の説明文
+const subjLabel = (c) => { const id = c && CHARS[c.id]?.subjLabel ? c.id : null; if (c?.subjLabel || id) return c.subjLabel || CHARS[id].subjLabel; return c.subj == null ? 'なし' : c.subj === 'all' ? 'ぜんぶ' : (SUBJ.find((x) => x[0] === c.subj) || [, c.subj])[1]; };
 
 const HERO = { name: '主人公', hp: 100, atk: 20, skill: { kind: 'hint', pow: 2, cost: 4, name: 'ひとさし指のひらめき' } };
 // Lv.50・100・150 になるたびのステータスの倍率。Lv.150 で「同じレベルのリュウ（得意ぜんぶ×1.2込み）」の1.1倍になるように3段階でそろえる
@@ -813,9 +814,9 @@ export function makeRPG(ctx) {
       let body;
       if (ally) {
         const lv = own ? r.owned[x.id].lv : 1, mm = own ? member(x.id) : { hp: x.fixHp ? x.hp : statOf(x.hp, 1), atk: statOf(x.atk, 1) };
-        body = sc ? `<div class="rp-zcbig secret">？</div><b class="rp-zcname">？？？</b><span class="rp-rar r4">★★★★</span><p>ガチャでまれに出る、伝説の仲間。出るまでひみつ。</p>`
+        body = sc ? `<div class="rp-zcbig secret">？</div><b class="rp-zcname">？？？</b><span class="rp-rar r4">★★★★</span><p>伝説の仲間。仲間になるまでひみつ。</p><p class="rp-zcwhere">📍 手に入れ方：${esc(howToGet(x.id))}</p>`
           : `<div class="rp-zcbig${own ? '' : ' sil'}">${iconHTML(x.id)}</div><b class="rp-zcname">${own ? esc(x.name) : '？？？'}</b><span class="rp-rar r${x.rar}">${RAR[x.rar]}</span>
-            ${own ? `<div class="rp-tags"><em>Lv.${lv}</em><em>HP ${mm.hp}</em><em>攻撃 ${mm.atk}</em><em>得意 ${x.subj == null ? 'なし' : x.subj === 'all' ? 'ぜんぶ' : SUBJNAME(x.subj)}</em></div>
+            ${own ? `<div class="rp-tags"><em>Lv.${lv}</em><em>HP ${mm.hp}</em><em>攻撃 ${mm.atk}</em><em>得意 ${esc(subjLabel(x))}</em></div>
             <p class="rp-zcskill"><b>スキル「${esc(x.skill.name)}」</b>${esc(SKILL_DESC[x.skill.kind](x.skill))}（正解${x.skill.cost}回でたまる）</p>${x.prof ? `<p>${esc(x.prof)}</p>` : ''}` : '<p>まだ仲間にいない。</p>'}
             <p class="rp-zcwhere">📍 手に入れ方：${esc(howToGet(x.id))}</p>`;
       } else {
@@ -979,7 +980,7 @@ export function makeRPG(ctx) {
           <div class="rp-dhead">${iconHTML(sel)}<div><b>${esc(d.name)}</b> ${d.rar ? `<span class="rp-rar r${d.rar}">${RAR[d.rar]}</span>` : '<span class="rp-rar">リーダー</span>'}
             <div class="rp-lv">Lv.${d.lv}${sel === 'hero' ? '' : `<small>/${capOf(sel)}</small>`}<span class="rp-exp"><i style="width:${o.lv >= capOf(sel) ? 100 : (o.exp / needExp(o.lv)) * 100}%"></i></span><small>${o.lv >= capOf(sel) ? '上限' : `${o.exp}/${needExp(o.lv)}`}</small></div></div>
             <button class="rp-x" data-close-detail aria-label="閉じる">✕</button></div>
-          <div class="rp-tags"><em class="pw">戦闘力 ${power(sel)}</em><em>HP ${d.hp}</em><em>攻撃 ${d.atk}</em>${o.lb ? `<em>突破+${o.lb}</em>` : ''}<em>得意 ${d.subj == null ? 'なし' : d.subj === 'all' ? 'ぜんぶ' : SUBJ.find((x) => x[0] === d.subj)[1]}</em></div>
+          <div class="rp-tags"><em class="pw">戦闘力 ${power(sel)}</em><em>HP ${d.hp}</em><em>攻撃 ${d.atk}</em>${o.lb ? `<em>突破+${o.lb}</em>` : ''}<em>得意 ${esc(subjLabel({ ...d, id: sel }))}</em></div>
           ${sel === 'hero' ? `${heroDetail(r)}
           <div class="rp-mat"><span>${MAT.icon} ${MAT.name} <b>×${r.mats || 0}</b><small>ゲキムズで敵を倒すとたまに手に入る</small></span><button class="rp-btn gold" data-mat ${r.mats ? '' : 'disabled'}>使う（上限+${MAT.plus}）</button></div>` : ''}
           ${CHARS[sel]?.prof ? `<p class="rp-prof">${esc(CHARS[sel].prof)}</p>` : ''}
@@ -1142,7 +1143,7 @@ export function makeRPG(ctx) {
     const r = R(), list = [...new Set(GACHAS.flatMap((g) => poolOf(4, g.id)))].filter((id) => !CHARS[id].gLimited); // 交換できるのは恒常の★★★★だけ
     B.innerHTML = `<div class="rp-shardx"><h3 class="rp-zsec">🔷 ★★★★と交換（欠片 ${r.shards || 0} / ${SHARD_NEED}）</h3>
       <p class="muted small">持っていない★★★★は、交換するまでひみつ。持っている★★★★を選ぶと、かぶりと同じ（上限+5・Lv+5）。</p>
-      <div class="rp-shardgrid">${list.map((id) => { const own = !!r.owned[id], sj = SUBJ.find((x) => x[0] === CHARS[id].subj); return `<button class="rp-shardc${own ? ' own' : ''}" data-pick="${id}">${own ? iconHTML(id) : '<span class="rp-face rp-qface">？</span>'}<b>${own ? esc(CHARS[id].name) : '？？？'}</b><small>${(GACHAS.find((g) => g.id === (CHARS[id].gacha || 'aki')) || { name: 'どのガチャでも' }).name}${sj ? `・得意 ${sj[1]}` : ''}</small></button>`; }).join('')}</div>
+      <div class="rp-shardgrid">${list.map((id) => { const own = !!r.owned[id], sj = SUBJ.find((x) => x[0] === CHARS[id].subj); return `<button class="rp-shardc${own ? ' own' : ''}" data-pick="${id}">${own ? iconHTML(id) : '<span class="rp-face rp-qface">？</span>'}<b>${own ? esc(CHARS[id].name) : '？？？'}</b><small>${(GACHAS.find((g) => g.id === (CHARS[id].gacha || 'aki')) || { name: 'どのガチャでも' }).name}${sj ? `・得意 ${esc(subjLabel({ ...CHARS[id], id }))}` : ''}</small></button>`; }).join('')}</div>
       <button class="rp-btn wide mt" data-back>もどる</button></div>`;
     B.onclick = (e) => {
       if (e.target.closest('[data-back]')) { openGacha(B); return; }
@@ -1424,9 +1425,11 @@ export function makeRPG(ctx) {
       bgm.sfx('tap');
       await wait(320);
       if (st.over || !document.getElementById('rp-q')) return;
+      if (st.active.some((i) => foes[i].cur <= 0)) return afterTurn(); // READY 中にスキルで倒した敵は、問題を出す前に片づける
       if (bqP) {
         const bq = await bqP;
         if (st.over || !document.getElementById('rp-q')) return;
+        if (st.active.some((i) => foes[i].cur <= 0)) return afterTurn();
         st.q = { answer: bq.answer, exp: bq.exp, n: bq.choices.length, boss: true, qid: bq.qid, choices: bq.reveal || bq.choices, reveal: bq.reveal, sid: F.sid || subj, lec: F.qid ? F.lec : F.lec || lec, real: !F.boss };
         qEl.innerHTML = `<div class="rp-bq">${st.q.real ? '<div class="rp-realtag">📝 本番形式（ボスと同じ範囲）</div>' : ''}${bq.body}<div class="q-text">${bq.q}</div>${bq.qcode}</div>
           <div class="choices">${bq.choices.map((c, i) => `<button class="choice" data-c="${i}"><span class="num">(${bq.letters ? 'ABCDE'[i] : i + 1})</span><span class="txt">${c}</span></button>`).join('')}</div>`;
@@ -1447,7 +1450,7 @@ export function makeRPG(ctx) {
       document.querySelector('#hk-obody')?.scrollTo({ top: 0 });
       if (st.roots > 0) applyRoots();
       st.busy = false; st.qOpen = true; drawTeam(); // 問題に答える前だけ「ひらめき」が使える
-      if (window.__RPG_TEST) window.__RPG_TEST.q = st.q; // 自動バトル（バランス確認）用：正解の番号を見る
+      if (window.__RPG_TEST) { window.__RPG_TEST.q = st.q; window.__RPG_TEST.st = st; window.__RPG_TEST.foes = foes; } // 自動バトル（バランス確認）用：正解の番号を見る
       let grav = 1; // ホライズン：同じ形態のあいだ、問題ごとに制限時間が6%ずつ縮む（最低55%）
       if (F.gravity) { if (st.gfi !== st.fi) { st.gfi = st.fi; st.gn = 0; } grav = Math.max(0.55, 1 - 0.06 * st.gn++); if (st.gn > 1) pop(`🕳️ 重力で時間 ${Math.round(grav * 100)}%`, 'miss'); }
       st.left = Math.round((st.q.real ? 90 * D.time : st.limit) * (F.short ? 0.6 : 1) * st.cut * grav) + st.bonusT; // 魔導書は短く、ノイズキングはまちがえると減る
@@ -1744,6 +1747,12 @@ export function makeRPG(ctx) {
       el.innerHTML = `${iconHTML(x.id)}<div><b>${esc(x.skill.name)}</b><small>${esc(x.name)} ・ ${esc(SKILL_DESC[x.skill.kind](x.skill))}</small></div>`;
       document.body.appendChild(el); setTimeout(() => el.remove(), 1600);
     }
+    // スキルで敵を倒したとき：問題を解いている途中ならすぐ次へ。答えたあと（つぎへ待ち）や READY 中なら、つぎへで片づける
+    function killCheck() {
+      if (!st.active.some((i) => foes[i].cur <= 0)) return;
+      if (!st.busy) { st.busy = true; clearInterval(st.timer); document.querySelectorAll('#rp-q [data-c]').forEach((b) => { b.disabled = true; }); setTimeout(afterTurn, 600); return; }
+      const nb = document.getElementById('rp-next'); if (nb && !nb.disabled && st.hp > 0) nb.textContent = 'たおした！ つぎへ ▶';
+    }
     function useSkill(id) {
       let x = t.find((m) => m.id === id); if (!x || st.gauge[id] < x.skill.cost || st.over) return;
       if (x.skill.kind === 'hint' && !st.qOpen) { toast('ひらめきは、問題に答える前に使える'); return; }
@@ -1761,7 +1770,7 @@ export function makeRPG(ctx) {
         bgm.sfx('skill'); const L = st.active.filter((i) => foes[i].cur > 0); let dealt = 0;
         L.forEach((i, j) => { const d0 = (atkOf(x) * k.pow) / (L.length > 1 ? L.length : 1); dealt += d0; hitEnemy(d0, j ? '' : k.name, true, i); });
         st.hp = Math.min(st.maxHp, st.hp + dealt * 0.3); pop(`+${Math.round(dealt * 0.3)}`, 'heal'); drawHp();
-        if (st.active.some((i) => foes[i].cur <= 0) && !st.busy) { st.busy = true; clearInterval(st.timer); document.querySelectorAll('#rp-q [data-c]').forEach((b) => { b.disabled = true; }); setTimeout(afterTurn, 600); }
+        killCheck();
       }
       else if (k.kind === 'memory') { st.memory = true; pop('🧠 長期記憶！', 'info'); bgm.sfx('skill'); drawBuffs(); }
       else if (k.kind === 'roots') { st.roots = k.pow; applyRoots(); pop('🌳 ルーツをたどる！', 'info'); bgm.sfx('skill'); drawBuffs(); }
@@ -1778,15 +1787,15 @@ export function makeRPG(ctx) {
         bgm.sfx('skill');
         const live = st.active.filter((i) => foes[i].cur > 0);
         if (live.length > 1) live.forEach((i) => hitEnemy((atkOf(x) * k.pow) / live.length, '割り振り', true, i)); // 敵が2体以上なら、ダメージを敵の数で割り振る
-        else hitEnemy(atkOf(x) * k.pow, k.name, true);
-        if (st.active.some((i) => foes[i].cur <= 0) && !st.busy) { st.busy = true; clearInterval(st.timer); document.querySelectorAll('#rp-q [data-c]').forEach((b) => { b.disabled = true; }); setTimeout(afterTurn, 600); } }
+        else if (live.length) hitEnemy(atkOf(x) * k.pow, k.name, true, live[0]); // 狙っている敵がもう倒れていても、生きている敵に当てる
+        killCheck(); }
       else if (k.kind === 'time') { st.bonusT += k.pow; st.left += k.pow; st.total += k.pow; pop(`+${k.pow}秒`, 'info'); bgm.sfx('skill'); }
       else if (k.kind === 'guard') { st.guard += k.pow; pop('ガード！', 'info'); bgm.sfx('skill'); drawHp(); }
       else if (k.kind === 'charge') { t.forEach((m) => { if (m.id !== x.id) st.gauge[m.id] = (st.gauge[m.id] || 0) + k.pow; }); pop('⚡ ゲージ+1', 'info'); bgm.sfx('skill'); }
       else if (k.kind === 'nuke') {
         bgm.sfx('boom'); st.active.filter((i) => foes[i].cur > 0).forEach((i, j) => hitEnemy(atkOf(x) * k.pow, j ? '' : k.name, true, i)); // 場の敵全員に、それぞれ6倍（割り振らない）
         const fl = document.querySelector('.rp-field'); if (fl) { fl.classList.remove('nuke'); void fl.offsetWidth; fl.classList.add('nuke'); }
-        if (st.active.some((i) => foes[i].cur <= 0) && !st.busy) { st.busy = true; clearInterval(st.timer); document.querySelectorAll('#rp-q [data-c]').forEach((b) => { b.disabled = true; }); setTimeout(afterTurn, 600); } }
+        killCheck(); }
       else if (k.kind === 'stardust') { // 主人公 Lv.150：全員に×7、そのかわり仲間のHPが最大値の半分へる
         bgm.sfx('boom'); st.active.filter((i) => foes[i].cur > 0).forEach((i, j) => hitEnemy(atkOf(x) * k.pow, j ? '' : '✨スターダスト', true, i));
         const fl = document.querySelector('.rp-field'); if (fl) { fl.classList.remove('nuke'); void fl.offsetWidth; fl.classList.add('nuke'); }
@@ -1797,7 +1806,7 @@ export function makeRPG(ctx) {
       else if (k.kind === 'horizon') {
         bgm.sfx('boom'); st.active.filter((i) => foes[i].cur > 0).forEach((i, j) => hitEnemy(atkOf(x) * k.pow, j ? '' : k.name, true, i));
         st.active.forEach((i) => { if (foes[i].cd != null) foes[i].cd += 1; }); drawCd();
-        if (st.active.some((i) => foes[i].cur <= 0) && !st.busy) { st.busy = true; clearInterval(st.timer); document.querySelectorAll('#rp-q [data-c]').forEach((b) => { b.disabled = true; }); setTimeout(afterTurn, 600); } }
+        killCheck(); }
       else if (k.kind === 'traffic') { st.active.forEach((i) => { if (foes[i].cd != null) foes[i].cd += k.pow; }); st.nullify = 1; drawCd(); pop('🚓 交通整理！', 'info'); bgm.sfx('skill'); drawBuffs(); }
       else if (k.kind === 'homeo') { st.homeo = k.pow; pop('💚 恒常性！', 'heal'); bgm.sfx('heal'); drawBuffs(); }
       else if (k.kind === 'inertia') { st.inertia = k.pow; pop('⚙️ 慣性！', 'info'); bgm.sfx('skill'); drawBuffs(); }
