@@ -744,14 +744,19 @@ export function makeRPG(ctx) {
   /* ---------- 図鑑：仲間図鑑と敵図鑑 ---------- */
   let zmode = 'ally', zsubj = null, zfil = 'all', zsel = null;
   // 図鑑の集めた割合の報酬（r.zrew に受け取り済みを記録）
-  const ZREW = {
-    ally: [{ p: 0.5, coins: 500, label: '🪙500' }, { p: 1, mats: 3, label: `${MAT.icon}×3` }],
-    enemy: [{ p: 0.5, coins: 300, label: '🪙300' }, { p: 1, coins: 500, ticket: 1, label: '🪙500＋🎟️' }],
+  // 図鑑の報酬は「登録した体数」で決まる（10体ごと）。キャラや敵が増えても、そのぶん報酬も増える。コンプにも別の報酬
+  const ZSTEP = 10;
+  const zrewAt = (mode, n) => { // n 体目（10の倍数）の報酬
+    const k = n / ZSTEP;
+    if (mode === 'ally') return k % 5 === 0 ? { mats: 3, label: `${MAT.icon}×3` } : { coins: 200 + 50 * k, label: `🪙${200 + 50 * k}` };
+    return k % 5 === 0 ? { coins: 300, ticket: 1, label: '🪙300＋🎟️' } : { coins: 100 + 30 * k, label: `🪙${100 + 30 * k}` };
   };
+  const ZCOMP = { ally: { mats: 3, label: `${MAT.icon}×3` }, enemy: { coins: 500, ticket: 1, label: '🪙500＋🎟️' } };
+  const zrewList = (mode, total) => [...Array(Math.floor(total / ZSTEP)).keys()].map((i) => ({ n: (i + 1) * ZSTEP, ...zrewAt(mode, (i + 1) * ZSTEP) })).concat([{ n: total, comp: true, ...ZCOMP[mode] }]);
   const allyList = () => Object.keys(CHARS).map((id) => ({ id, key: id, ...CHARS[id] }));
   function howToGet(id) {
     const c = CHARS[id];
-    if (!c.limited && c.gacha && c.gacha !== 'all') return `${c.gacha === 'toeic' ? 'TOEIC ガチャ' : c.gacha === 'menkyo' ? '免許ガチャ' : '秋学期ガチャ'}（${RAR[c.rar]}${c.rar === 4 ? '・限定' : ''}）`;
+    if (!c.limited && c.gacha && c.gacha !== 'all') return `${c.gacha === 'toeic' ? 'TOEIC ガチャ' : c.gacha === 'menkyo' ? '免許ガチャ' : c.gacha === 'uchu' ? '宇宙ガチャ' : '秋学期ガチャ'}（${RAR[c.rar]}${c.rar === 4 ? '・限定' : ''}）`;
     if (c.limited === 'last') { const sj = Object.keys(LAST).find((k) => LAST[k].reward === id); return `ラスボス「${LAST[sj].title}」を★3でクリア`; }
     if (c.limited === 'mid') { const sj = Object.keys(MID).find((k) => MID[k].reward === id); return `中間ボス「${MID[sj].title}」を★3でクリア`; }
     if (c.limited) return `${CHAPTERS.find((x) => x.id === c.limited)?.name || ''} の章の★集め（50%）`;
@@ -771,7 +776,13 @@ export function makeRPG(ctx) {
       : zfil === 'boss' ? x.kind === 'boss' : zfil === 'mid' ? x.kind === 'mid' || x.kind === 'last' : zfil === 'rare' ? x.kind === 'rare' || x.kind === 'srare' : x.kind === 'lec' || x.kind === 'common');
     const list = full.filter(pass);
     const got = full.filter(has).length, rate = full.length ? got / full.length : 0;
-    const rkey = (i) => (ally ? `ally#${i}` : `${zsubj}#${i}`);
+    const base = ally ? 'ally' : zsubj, rkey = (w) => `${base}@${w.comp ? 'comp' : w.n}`;
+    const ZL = zrewList(zmode, full.length);
+    // 前の「50%・コンプ」の受け取り記録を、体数の報酬に引きつぐ（同じぶんを2回もらわないように）
+    if (r.zrew[`${base}#0`] && !r.zrew[`${base}@mig`]) { ZL.filter((w) => !w.comp && w.n <= full.length * 0.5).forEach((w) => { r.zrew[rkey(w)] = 1; }); r.zrew[`${base}@mig`] = 1; }
+    if (r.zrew[`${base}#1`]) r.zrew[`${base}@comp`] = 1;
+    // 見せるのは、受け取れるものと、次にもらえるもの1つ
+    const zshow = ZL.filter((w) => !r.zrew[rkey(w)] && got >= w.n).concat(ZL.filter((w) => !r.zrew[rkey(w)] && got < w.n).slice(0, 1));
     const icon = (x) => (ally ? iconHTML(x.id) : `<span class="rp-zi">${x.icon}</span>`);
     const secret = (x) => ally && x.rar === 4 && !has(x); // ★★★★は出るまで影も見せない
     const cell = (x) => `<button class="rp-zk${has(x) ? '' : ' unk'}${secret(x) ? ' secret' : ''}${!ally && x.kind === 'boss' ? ' boss' : ''}${!ally && (x.kind === 'rare' || x.kind === 'srare') ? ' rare' : ''}${ally ? ' r' + x.rar : ''}" data-z="${esc(x.key)}">
@@ -787,8 +798,9 @@ export function makeRPG(ctx) {
       ${ally ? '' : `<div class="seg rp-seg rp-seg4 mt" role="group">${SUBJ.map(([k, n]) => `<button data-zs="${k}" aria-pressed="${zsubj === k}">${n}</button>`).join('')}</div>`}
       <div class="rp-zprog">
         <div class="rp-zhead"><b>${ally ? '仲間' : SUBJNAME(zsubj) + 'の敵'}</b><span>登録 <b>${got}</b> / ${full.length}（${Math.floor(rate * 100)}%）</span></div>
-        <div class="rp-zbar"><i style="width:${rate * 100}%"></i>${ZREW[zmode].map((w) => `<em style="left:${w.p * 100}%"></em>`).join('')}</div>
-        <div class="rp-zrews">${ZREW[zmode].map((w, i) => { const done = r.zrew[rkey(i)], ok = rate >= w.p; return `<button class="rp-zrw${done ? ' done' : ok ? ' ok' : ''}" data-zrw="${i}" ${done || !ok ? 'disabled' : ''}>${done ? '✓ ' : ok ? '🎁 ' : ''}${w.p === 1 ? 'コンプ' : Math.round(w.p * 100) + '%'}：${w.label}${done ? '' : ok ? '　受け取る' : ''}</button>`; }).join('')}</div>
+        <div class="rp-zbar"><i style="width:${rate * 100}%"></i>${ZL.filter((w) => !w.comp).map((w) => `<em style="left:${(w.n / full.length) * 100}%"></em>`).join('')}</div>
+        <div class="rp-zrews">${zshow.map((w) => { const ok = got >= w.n; return `<button class="rp-zrw${ok ? ' ok' : ''}" data-zrw="${w.comp ? 'comp' : w.n}" ${ok ? '' : 'disabled'}>${ok ? '🎁 ' : ''}${w.comp ? 'コンプ' : `${w.n}体`}：${w.label}${ok ? '　受け取る' : ''}</button>`; }).join('') || '<span class="muted small">報酬はぜんぶ受け取り済み</span>'}</div>
+        <p class="muted small">${ZSTEP}体ごとに報酬（${ZSTEP * 5}体ごとに豪華）。キャラや敵が増えると報酬も増える</p>
       </div>
       ${ally ? `<button class="rp-zhero" data-zhero><img src="${heroSrc()}" alt=""><span><b>${esc(heroName())}</b><small>主人公 ・ プロフィールを見る</small></span><i>›</i></button>` : ''}
       <div class="rp-zfil">${FIL.map(([k, n]) => `<button data-zf="${k}" aria-pressed="${zfil === k}">${n}</button>`).join('')}</div>
@@ -839,8 +851,8 @@ export function makeRPG(ctx) {
       if (b.dataset.zs) { zsubj = b.dataset.zs; return renderZukan(m); }
       if (b.dataset.zf) { zfil = b.dataset.zf; return renderZukan(m); }
       if (b.dataset.zrw != null) {
-        const i = +b.dataset.zrw, w = ZREW[zmode][i]; if (r.zrew[rkey(i)] || rate < w.p) return;
-        r.zrew[rkey(i)] = 1; if (w.coins) r.coins += w.coins; if (w.mats) r.mats = (r.mats || 0) + w.mats; if (w.ticket) r.tickets = (r.tickets || 0) + w.ticket;
+        const w = ZL.find((x) => (x.comp ? 'comp' : String(x.n)) === b.dataset.zrw); if (!w || r.zrew[rkey(w)] || got < w.n) return;
+        r.zrew[rkey(w)] = 1; if (w.coins) r.coins += w.coins; if (w.mats) r.mats = (r.mats || 0) + w.mats; if (w.ticket) r.tickets = (r.tickets || 0) + w.ticket;
         save(); bgm.sfx('rare'); toast(`📖 図鑑の報酬：${w.label} をゲット！`); return renderZukan(m);
       }
       openCard(b.dataset.z);
@@ -1145,7 +1157,7 @@ export function makeRPG(ctx) {
   function openGacha(B) {
     let showRates = false;
     const draw = (res) => {
-      const r = R(), left = PITY - pityOf(), G = GACHAS.find((x) => x.id === gk), feat = G.pickup || poolOf(3).slice(0, 3);
+      const r = R(), left = PITY - pityOf(), G = GACHAS.find((x) => x.id === gk), feat = poolOf(3).slice(0, 3);
       B.innerHTML = `
         <div class="seg rp-seg rp-gtabs" role="group">${GACHAS.map((x) => `<button data-gk="${x.id}" aria-pressed="${gk === x.id}">${x.name.replace(' ガチャ', '').replace('ガチャ', '')}</button>`).join('')}</div>
         <div class="rp-gbanner g-${gk}"><div class="rp-gbt"><b>${G.name}</b><small>${G.sub} ・ ★★★★ 2%・★★★ 4%　10連は★★以上1体確定</small></div>
