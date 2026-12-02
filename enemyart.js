@@ -1630,3 +1630,106 @@ Object.assign(ENEMY_ART, {
   'uchu|宇宙酔いぐるぐる': sprite('uchuyoi', `${twinkle()}<path d="M30 108 q4 -30 30 -34 q26 4 30 34z" fill="#f1f5f9" stroke="${OL}" stroke-width="3"/>${orb(60, 50, 28, '#e0f2fe', '')}<circle cx="60" cy="52" r="20" fill="#bbf7d0" stroke="${OL}" stroke-width="2"/><g fill="none" stroke="${OL}" stroke-width="2"><path d="M48 50 a4 4 0 1 1 4 4 a6 6 0 1 1 -6 -6"/><path d="M68 50 a4 4 0 1 1 4 4 a6 6 0 1 1 -6 -6"/></g><path d="M52 64 q4 -4 8 0 t8 0" stroke="${OL}" stroke-width="2" fill="none"/>`),
   'uchu|金の宇宙服': gold('goldsuit', `<path d="M30 110 q2 -34 30 -38 q28 4 30 38z" fill="url(#eg-goldsuit)" stroke="${OL}" stroke-width="3"/><rect x="50" y="84" width="20" height="14" rx="3" fill="#92400e" stroke="${OL}" stroke-width="2"/>${orb(60, 48, 26, 'url(#eg-goldsuit)')}<rect x="42" y="38" width="36" height="24" rx="10" fill="#1e3a8a" stroke="${OL}" stroke-width="2.5"/><g transform="translate(0 -6)">${smug(56, 7).replace(/stroke="#1f2937"/g, 'stroke="#fde68a"')}</g>`),
 });
+
+// ----- C/C++：第9回（参照・スコープ・オーバーロード・テンプレート）・第10回（クラス） -----
+const box = (x, y, w, h, c, r = 6) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}" stroke="${OL}" stroke-width="3"/>`;
+const mono = (x, y, t, size = 10, col = OL) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="monospace" font-size="${size}" font-weight="900" fill="${col}">${t}</text>`;
+Object.assign(ENEMY_ART, {
+  // 値渡しの影：本体と、うしろにうすいコピーの影。交換されるのは影だけ
+  'ccpp|値渡しの影': sprite('c9copy', `
+<g opacity=".45"><ellipse cx="80" cy="66" rx="24" ry="28" fill="#94a3b8" stroke="${OL}" stroke-width="2.5" stroke-dasharray="5 4"/>${mono(80, 92, 'copy', 8, '#334155')}</g>
+<ellipse cx="50" cy="72" rx="26" ry="30" fill="#64748b" stroke="${OL}" stroke-width="3"/>
+<path d="M28 60 q-12 -4 -14 -16 M72 60 q8 -10 18 -10" stroke="${OL}" stroke-width="2.5" fill="none"/>
+<g transform="translate(-10 8)">${evil(56, 8, '#e2e8f0')}</g>${mono(50, 96, 'a', 12, '#f8fafc')}`),
+  // シグネチャかぶり：同じ顔・同じ名札の2枚の仮面。戻り値の型だけちがう
+  'ccpp|シグネチャかぶり': sprite('c9sig', `
+<g transform="rotate(-10 40 62)"><path d="M18 40 q22 -10 44 0 q2 34 -22 48 q-24 -14 -22 -48z" fill="#f472b6" stroke="${OL}" stroke-width="3"/>${mono(40, 32, 'int', 9)}</g>
+<g transform="rotate(10 80 62)"><path d="M58 40 q22 -10 44 0 q2 34 -22 48 q-24 -14 -22 -48z" fill="#a78bfa" stroke="${OL}" stroke-width="3"/>${mono(80, 32, 'double', 9)}</g>
+<g transform="rotate(-10 40 62)"><path d="M26 54 q5 -4 10 1 q-5 4 -10 -1z M54 54 q-5 -4 -10 1 q5 4 10 -1z" fill="#fde047" stroke="${OL}" stroke-width="2"/><circle cx="31" cy="54" r="1.5" fill="${OL}"/><circle cx="49" cy="54" r="1.5" fill="${OL}"/></g>
+<g transform="rotate(10 80 62)"><path d="M66 54 q5 -4 10 1 q-5 4 -10 -1z M94 54 q-5 -4 -10 1 q5 4 10 -1z" fill="#fde047" stroke="${OL}" stroke-width="2"/><circle cx="71" cy="54" r="1.5" fill="${OL}"/><circle cx="89" cy="54" r="1.5" fill="${OL}"/></g>
+<path d="M32 74 q8 6 16 0 M72 74 q8 6 16 0" stroke="${OL}" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+${mono(60, 108, 'sum(int,int)', 9, '#be185d')}`),
+  // セミコロン抜けクラス：レンガの壁（class）の右下に ; が抜けた穴
+  'ccpp|セミコロン抜けクラス': sprite('c10semi', `
+<g stroke="${OL}" stroke-width="2.5">${[0, 1, 2, 3].map((r) => [0, 1, 2].map((c) => `<rect x="${20 + c * 27 + (r % 2 ? 13 : 0)}" y="${36 + r * 16}" width="27" height="16" fill="${(r + c) % 2 ? '#f97316' : '#fb923c'}"/>`).join('')).join('')}</g>
+<rect x="84" y="84" width="22" height="18" fill="#1f2937" stroke="${OL}" stroke-width="2"/>${mono(95, 98, ';', 14, '#ef4444')}
+${mono(50, 30, 'class {', 11, '#9a3412')}${evil(56, 11, '#fef08a')}${grin(70, 10)}`),
+  // privateのぞき：鍵穴から片目でのぞく小さな泥棒
+  'ccpp|privateのぞき': sprite('c10peek', `
+${box(26, 30, 60, 74, '#475569', 8)}<circle cx="56" cy="58" r="9" fill="#0f172a"/><path d="M50 62 h12 l-3 18 h-6z" fill="#0f172a"/>
+${mono(56, 98, 'private', 9, '#cbd5e1')}
+<circle cx="94" cy="60" r="18" fill="#fcd34d" stroke="${OL}" stroke-width="3"/><path d="M76 56 q18 -8 36 0 v6 h-36z" fill="#111827"/>
+<circle cx="88" cy="58" r="3" fill="#fff" stroke="${OL}" stroke-width="1.5"/><circle cx="88" cy="58" r="1.4" fill="${OL}"/>
+<path d="M86 70 q6 3 10 -1" stroke="${OL}" stroke-width="2" fill="none" stroke-linecap="round"/>`),
+  // 多重定義の双子（ボス）：同じ名前を背負った双子の魔物が、リンクの鎖で引っぱり合う
+  'ccpp|多重定義の双子': sprite('c9odr', `
+<path d="M40 64 h40" stroke="#94a3b8" stroke-width="6" stroke-dasharray="8 4"/>
+${[34, 86].map((x, i) => `<g><path d="M${x - 20} 108 q-2 -46 ${20} -54 q22 8 20 54z" fill="${i ? '#7c3aed' : '#dc2626'}" stroke="${OL}" stroke-width="3"/>
+<path d="M${x - 14} 40 l-6 -16 l14 10 M${x + 14} 40 l6 -16 l-14 10" fill="#fde047" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="${x}" cy="46" r="16" fill="${i ? '#a78bfa' : '#f87171'}" stroke="${OL}" stroke-width="3"/>
+<path d="M${x - 10} 43 q4 -3 8 1 q-4 3 -8 -1z M${x + 10} 43 q-4 -3 -8 1 q4 3 8 -1z" fill="#fef08a" stroke="${OL}" stroke-width="1.6"/>
+<path d="M${x - 7} 53 l3 3 l3 -3 l3 3 l3 -3" stroke="${OL}" stroke-width="2" fill="none"/>
+${mono(x, 86, 'int x;', 8, '#fff')}</g>`).join('')}
+<circle cx="60" cy="64" r="8" fill="#ef4444" stroke="${OL}" stroke-width="2"/>${mono(60, 68, '!', 11, '#fff')}`, { aura: '#a855f7' }),
+  // カプセル破りの魔王（ボス）：割れたカプセルからはみ出す角の魔王。手には残高のコイン
+  'ccpp|カプセル破りの魔王': sprite('c10boss', `
+<path d="M24 84 q0 -28 36 -28 q36 0 36 28 v14 q0 10 -10 10 h-52 q-10 0 -10 -10z" fill="#e5e7eb" stroke="${OL}" stroke-width="3"/>
+<path d="M24 84 l12 -6 l8 8 l10 -10 l10 10 l10 -8 l12 6" fill="none" stroke="${OL}" stroke-width="2.5"/>
+<path d="M30 56 q-2 -40 30 -42 q32 2 30 42z" fill="#7f1d1d" stroke="${OL}" stroke-width="3"/>
+<path d="M36 28 l-12 -18 l20 10 M84 28 l12 -18 l-20 10" fill="#fbbf24" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>
+${evil(40, 11, '#fde047')}${grin(50, 12)}
+<g transform="translate(98 74)"><circle r="12" fill="#facc15" stroke="${OL}" stroke-width="2.5"/>${mono(0, 4, '¥', 12, '#92400e')}</g>
+<path d="M86 70 q6 -2 10 0" stroke="${OL}" stroke-width="3"/>${mono(60, 98, 'private', 10, '#dc2626')}`, { aura: '#ef4444' }),
+  // ----- ステージ専用（第9回） -----
+  'ccpp|参照つけ忘れ': sprite('c9noref', `
+<path d="M20 70 q0 -18 18 -18 h14" fill="none" stroke="${OL}" stroke-width="12" stroke-linecap="round"/><path d="M20 70 q0 -18 18 -18 h14" fill="none" stroke="#38bdf8" stroke-width="7" stroke-linecap="round"/>
+<path d="M100 70 q0 18 -18 18 h-14" fill="none" stroke="${OL}" stroke-width="12" stroke-linecap="round"/><path d="M100 70 q0 18 -18 18 h-14" fill="none" stroke="#38bdf8" stroke-width="7" stroke-linecap="round"/>
+<circle cx="60" cy="70" r="18" fill="#0ea5e9" stroke="${OL}" stroke-width="3"/>${evil(66, 7, '#fff')}
+${mono(60, 36, 'int x', 12, '#0369a1')}<path d="M80 26 l8 8 M88 26 l-8 8" stroke="#ef4444" stroke-width="3"/>${mono(84, 46, '&', 10, '#ef4444')}`),
+  'ccpp|const破り': sprite('c9const', `
+<path d="M60 22 l34 12 v26 q0 30 -34 44 q-34 -14 -34 -44 v-26z" fill="#22c55e" stroke="${OL}" stroke-width="3"/>
+<path d="M60 22 l-6 30 l10 10 l-8 22" stroke="${OL}" stroke-width="3" fill="none"/>${mono(60, 98, 'const', 10, '#14532d')}
+${evil(56, 14, '#fef08a')}${grin(70, 10)}`),
+  'ccpp|金の参照': gold('c9goldref', `
+<ellipse cx="60" cy="62" rx="26" ry="34" fill="url(#eg-c9goldref)" stroke="${OL}" stroke-width="3"/><ellipse cx="60" cy="62" rx="18" ry="25" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
+<rect x="54" y="96" width="12" height="14" fill="#b45309" stroke="${OL}" stroke-width="2"/>${smug(56, 6)}${mono(60, 84, 'int&', 9, '#92400e')}`),
+  'ccpp|隠蔽ゴースト': sprite('c9hide', `
+<path d="M34 100 q-6 -56 26 -62 q32 6 26 62 l-7 -8 l-6 9 l-7 -9 l-6 9 l-7 -9 l-6 9z" fill="#ddd6fe" fill-opacity=".85" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/>
+<g opacity=".5">${mono(92, 36, 'x', 14, '#6d28d9')}</g>${mono(60, 86, 'x', 16, '#4c1d95')}
+${evil(58, 9, '#a78bfa')}<path d="M18 30 q6 -6 12 0" stroke="${OL}" stroke-width="2" fill="none"/>${mono(26, 24, '::', 10, '#7c3aed')}`),
+  'ccpp|テンプレート迷い': sprite('c9tmpl', `
+<path d="M40 20 q40 20 0 40 q-40 20 0 40 M80 20 q-40 20 0 40 q40 20 0 40" fill="none" stroke="${OL}" stroke-width="7"/>
+<path d="M40 20 q40 20 0 40 q-40 20 0 40" fill="none" stroke="#f472b6" stroke-width="4"/><path d="M80 20 q-40 20 0 40 q40 20 0 40" fill="none" stroke="#38bdf8" stroke-width="4"/>
+<circle cx="60" cy="60" r="15" fill="#fde68a" stroke="${OL}" stroke-width="3"/>${evil(58, 5, '#fff')}
+${mono(22, 64, 'int', 9, '#be185d')}${mono(100, 64, 'double', 8, '#0369a1')}${mono(60, 114, '?', 12, '#ef4444')}`),
+  'ccpp|金のテンプレート': gold('c9goldtmpl', `
+<path d="M24 92 l36 -62 l36 62z" fill="url(#eg-c9goldtmpl)" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/>
+<path d="M38 84 h44" stroke="#92400e" stroke-width="2"/>${mono(60, 80, '&lt;Type&gt;', 9, '#78350f')}${smug(62, 7)}`),
+  // ----- ステージ専用（第10回） -----
+  'ccpp|コンストラクタ忘れ': sprite('c10ctor', `
+<path d="M24 104 v-48 h20 v-14 h32 v14 h20 v48z" fill="#facc15" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/>
+<path d="M90 18 v26 M90 18 h-30" stroke="${OL}" stroke-width="3"/><path d="M60 18 v10" stroke="${OL}" stroke-width="2"/><rect x="54" y="28" width="12" height="8" fill="#f97316" stroke="${OL}" stroke-width="2"/>
+<g fill="#1f2937">${[[34, 66], [52, 66], [70, 66], [86, 66]].map(([x, y]) => `<rect x="${x - 4}" y="${y}" width="8" height="8"/>`).join('')}</g>
+${evil(84, 12, '#fff')}${mono(60, 54, 'Account()', 8, '#78350f')}`),
+  'ccpp|ドット迷子': sprite('c10dot', `
+${[[30, 40], [86, 34], [94, 88], [24, 90]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#1f2937"/>`).join('')}
+<circle cx="60" cy="66" r="26" fill="#334155" stroke="${OL}" stroke-width="3"/><circle cx="52" cy="58" r="6" fill="#64748b"/>
+${evil(64, 9, '#fde047')}<path d="M52 78 q8 -4 16 0" stroke="#e2e8f0" stroke-width="2" fill="none"/>${mono(60, 112, 'suzuki ? name', 8, '#475569')}`),
+  'ccpp|金のインスタンス': gold('c10goldobj', `
+<path d="M22 50 l38 -22 l38 22z" fill="url(#eg-c10goldobj)" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/>
+<rect x="26" y="50" width="68" height="8" fill="#f59e0b" stroke="${OL}" stroke-width="2.5"/>
+<g stroke="${OL}" stroke-width="2.5" fill="url(#eg-c10goldobj)"><rect x="32" y="58" width="10" height="36"/><rect x="55" y="58" width="10" height="36"/><rect x="78" y="58" width="10" height="36"/></g>
+<rect x="22" y="94" width="76" height="10" fill="#d97706" stroke="${OL}" stroke-width="2.5"/><circle cx="60" cy="42" r="0"/>${smug(76, 7)}`),
+  'ccpp|アロー逆走': sprite('c10arrow', `
+<path d="M96 60 h-56 l12 -14 M40 60 l12 14" fill="none" stroke="${OL}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M96 60 h-56 l12 -14 M40 60 l12 14" fill="none" stroke="#ef4444" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="88" cy="60" r="16" fill="#f87171" stroke="${OL}" stroke-width="3"/><path d="M80 56 q4 -3 7 1 M96 56 q-4 -3 -7 1" stroke="${OL}" stroke-width="2" fill="none"/><circle cx="84" cy="58" r="1.6" fill="${OL}"/><circle cx="92" cy="58" r="1.6" fill="${OL}"/>
+<path d="M82 66 q6 4 12 0" stroke="${OL}" stroke-width="2" fill="none"/>${mono(60, 98, 'p-&gt;', 12, '#b91c1c')}`),
+  'ccpp|ヘッダusing': sprite('c10hdr', `
+<path d="M30 26 h50 l14 14 v68 h-64z" fill="#fef3c7" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/><path d="M80 26 v14 h14" fill="#fde68a" stroke="${OL}" stroke-width="2.5"/>
+${mono(56, 44, '.h', 11, '#92400e')}<path d="M40 86 q-4 14 -14 18 M60 92 q0 10 -6 16 M78 88 q6 10 16 12" stroke="#a855f7" stroke-width="5" fill="none" stroke-linecap="round"/>
+${mono(62, 84, 'using std', 8, '#7e22ce')}${evil(62, 10, '#fde047')}`),
+  'ccpp|金のカプセル': gold('c10goldcap', `
+<g transform="rotate(-30 60 62)"><path d="M28 62 a16 16 0 0 1 16 -16 h16 v32 h-16 a16 16 0 0 1 -16 -16z" fill="url(#eg-c10goldcap)" stroke="${OL}" stroke-width="3"/>
+<path d="M60 46 h16 a16 16 0 0 1 0 32 h-16z" fill="#fff7ed" stroke="${OL}" stroke-width="3"/></g>${smug(58, 8)}`),
+});

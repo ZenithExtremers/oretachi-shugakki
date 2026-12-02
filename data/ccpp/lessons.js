@@ -539,4 +539,153 @@ strncat(d, "123", 1);       // d は "ABC1"`, numbers: false },
       { q: '"ABC" に `strncat(s, "123", 5)` すると？', choices: ['"ABC123"', '"ABC12300"', '"ABC12"', '"123"'], answer: 0, exp: '"123" は3文字しかない。' },
     ],
   },
+  // ---------- 第9回 ----------
+  {
+    id: 'ccpp-L28', lecture: 9, title: '参照渡しと const',
+    blocks: [
+      '引数はふつう**値渡し**（コピーを渡す）なので、関数の中で変えても元の変数は変わらない。元の変数を変えたいときは、C++ では**参照**、C ではポインタを使う。',
+      { code: code`
+int x = 1;
+int& a = x;      // a は x の別名（参照）。宣言時に必ず初期化
+a = 5;           // x も 5 になる
+
+void swap_cpp(int& x, int& y);   // 参照渡し → swap_cpp(a, b);
+void swap_c(int* x, int* y);     // ポインタ渡し → swap_c(&a, &b);`, numbers: false },
+      { table: { cols: ['意図', 'C++ スタイル', 'C スタイル'], rows: [
+        ['入力専用', 'int（値）, const string&', 'int（値）, const char*'],
+        ['出力・入出力', 'int&, string&', 'int*, char*'],
+      ] } },
+      { note: '`const int* p` は「指す先の値」を変えられない（p 自体は付け替えられる）。`const string& msg` はコピーを避けつつ、変更しないことを保証する。' },
+    ],
+    questions: [
+      { q: '参照について正しいものは？', choices: ['宣言時に必ず初期化する', 'あとで別の変数に付け替えられる', 'C 言語でも使える', '& はアドレス演算子'], answer: 0, exp: '一度初期化すると、その変数に生涯結び付けられる。' },
+      { q: '`const int* p = &a;` のあと、エラーになるのは？', choices: ['*p = 15;', 'p = &b;', 'cout << *p;', 'int c = *p;'], answer: 0, exp: 'p を通して指す先の値は変更できない。' },
+      { q: 'ポインタ渡しの swap_c を呼ぶ書き方は？', choices: ['swap_c(&a, &b);', 'swap_c(a, b);', 'swap_c(*a, *b);', 'swap_c(int& a, int& b);'], answer: 0, exp: 'アドレスを渡す。' },
+    ],
+  },
+  {
+    id: 'ccpp-L29', lecture: 9, title: 'スコープと記憶域期間',
+    blocks: [
+      '**スコープ**は名前が使える範囲。関数の外で宣言＝**ファイルスコープ**（グローバル変数）、{ } の中で宣言＝**ブロックスコープ**（ローカル変数）。',
+      '内側に同じ名前があると外側は**隠蔽**される。`::x` と書くとグローバルの x を指定できる（スコープ解決演算子）。',
+      { table: { cols: ['', '作られる', '消える', '初期化しないと'], rows: [
+        ['自動記憶域期間（ふつうのローカル変数）', 'ブロックに入るたび', 'ブロックを抜けるとき', '不定'],
+        ['静的記憶域期間（グローバル・static）', 'プログラム開始前', 'プログラム終了時', '0'],
+      ] } },
+      { code: code`
+void func()
+{
+    static int sx = 0;   // 1回だけ作られ、値が残る
+    int ax = 0;          // 呼び出しのたびに 0 から
+    sx++; ax++;
+    cout << sx << " " << ax << '\n';   // 1 1 → 2 1 → 3 1 …
+}`, numbers: false },
+    ],
+    questions: [
+      { q: 'func() を4回呼んだとき、4回目の表示は？', choices: ['4 1', '4 4', '1 1', '1 4'], answer: 0, exp: 'sx は値が残り、ax は毎回 0 から。' },
+      { q: 'ローカル変数に隠されたグローバル変数 x を使うには？', choices: ['::x', 'x::', 'global x', '&x'], answer: 0, exp: 'スコープ解決演算子 ::。' },
+      { q: '初期化しない static 変数の値は？', choices: ['0', '不定', '1', 'エラー'], answer: 0, exp: '静的記憶域期間の変数は0で初期化される。' },
+    ],
+  },
+  {
+    id: 'ccpp-L30', lecture: 9, title: 'オーバーロード・inline・テンプレート',
+    blocks: [
+      '**オーバーロード**：引数の個数や型が違えば、同じ名前の関数を複数作れる（C++ のみ）。区別に使う**シグネチャ**は引数の個数と型。**戻り値の型は含まれない**。',
+      '**inline 関数**：関数本体を呼び出し元に展開してもらう「提案」。短くてよく呼ばれる関数向き。main は inline にできない。',
+      '**関数テンプレート**：型を Type で置き換えたひな形。呼び出しの型に合わせてコンパイラが関数を作る（**具現化**）。',
+      { code: code`
+template <class Type>
+Type average(Type a, Type b) { return (a + b) / 2; }
+
+average(3, 6);            // int 版 → 4
+average(3.0, 6.0);        // double 版 → 4.5
+average(3, 6.0);          // エラー（int か double か決まらない）
+average<double>(3, 6.0);  // 明示的に double 版 → 4.5`, numbers: false },
+    ],
+    questions: [
+      { q: 'オーバーロードできないのは？', choices: ['戻り値の型だけが違う', '引数の個数が違う', '引数の型が違う', '引数の型の順番が違う'], answer: 0, exp: '戻り値の型はシグネチャに含まれない。' },
+      { q: '`average<int>(3, 6.0)` の値は？', choices: ['4', '4.5', '5', 'エラー'], answer: 0, exp: '6.0 が int に変換され、9 / 2 = 4。' },
+      { q: 'inline について正しいのは？', choices: ['コンパイラへの提案で、無視されることもある', '必ず展開される', 'main にも付けられる', '長い関数ほど効果がある'], answer: 0, exp: '強制ではない。' },
+    ],
+  },
+  {
+    id: 'ccpp-L31', lecture: 9, title: '分割コンパイル・ヘッダ・名前空間',
+    blocks: [
+      '大きなプログラムは複数のソースファイルに分け、まとめてコンパイル・リンクする。',
+      { code: 'g++ kazuate.cpp game.cpp io.cpp -o kazuate', lang: 'text', numbers: false },
+      { table: { cols: ['', '宣言（使う側）', '定義（全体で1か所）'], rows: [
+        ['関数', 'double power(double x, int n);', 'double power(double x, int n) { … }'],
+        ['変数', 'extern int max_no;', 'int max_no = 9;'],
+      ] } },
+      '関数の外の名前はふつう**外部結合**（他のファイルから使える）。`static` を付けると**内部結合**（そのファイルの中だけ）。同じ定義が2つあるとリンクエラー（ODR）。',
+      '宣言は**ヘッダファイル**にまとめて `#include "kazuate.h"` で読み込む。多重インクルードは `#ifndef KAZUATE_H / #define KAZUATE_H / #endif`（インクルードガード）で防ぐ。',
+      { code: code`
+namespace Japanese { void hello() { cout << "こんにちは！\n"; } }
+Japanese::hello();          // 名前空間名::メンバ名
+using Japanese::hello;      // using 宣言（1つだけ導入）
+using namespace std;        // using 指令（全部導入。std 以外では避ける）`, numbers: false },
+    ],
+    questions: [
+      { q: '他のファイルで定義された変数を使う宣言は？', choices: ['extern int max_no;', 'int max_no;', 'static int max_no;', 'int max_no = 9;'], answer: 0, exp: 'extern を付けないと定義になる。' },
+      { q: 'ファイルの中だけで使えるグローバル変数にするには？', choices: ['static を付ける', 'extern を付ける', 'const を付ける', 'inline を付ける'], answer: 0, exp: 'static で内部結合。' },
+      { q: '自作のヘッダを読み込む書き方は？', choices: ['#include "kazuate.h"', '#include <kazuate.h>', 'using kazuate.h;', 'import kazuate;'], answer: 0, exp: '" " は同じディレクトリから探す。' },
+    ],
+  },
+  // ---------- 第10回 ----------
+  {
+    id: 'ccpp-L32', lecture: 10, title: 'クラスとオブジェクト',
+    blocks: [
+      'ばらばらの変数（suzuki_name, suzuki_balance …）を1つにまとめるのが**クラス**。クラスは設計図、そこから作った実体が**オブジェクト（インスタンス）**。',
+      { code: code`
+class Account {
+private:                       // 外から直接さわれない
+    string full_name;
+    long crnt_balance;         // データメンバ（状態）
+public:
+    Account(string name, long amnt) {   // コンストラクタ
+        full_name = name; crnt_balance = amnt;
+    }
+    long balance() { return crnt_balance; }          // ゲッター
+    void deposit(long amnt) { crnt_balance += amnt; } // メンバ関数（振る舞い）
+};                             // ← セミコロン必須
+
+Account suzuki("鈴木龍一", 1000);   // 生成と同時に初期化
+suzuki.deposit(100);                 // ドット演算子でメンバを使う`, numbers: false },
+      { list: [
+        '**private**：クラスの中（メンバ関数）からだけ使える。**public**：外からも使える。',
+        '**コンストラクタ**：クラス名と同じ名前、戻り値の型なし。生成時に自動で呼ばれる。',
+        'データを隠して関数を窓口にすることを**カプセル化**という。',
+      ] },
+    ],
+    questions: [
+      { q: 'クラスの外から `suzuki.crnt_balance = 0;` と書くと？', choices: ['コンパイルエラー', '残高が0になる', '警告だけ', '何も起きない'], answer: 0, exp: 'private メンバには外からアクセスできない。' },
+      { q: 'コンストラクタの戻り値の型は？', choices: ['ない', 'void', 'int', 'クラス名'], answer: 0, exp: 'void も書かない。' },
+      { q: 'private なデータの値を読み取る関数を何という？', choices: ['ゲッター', 'セッター', 'コンストラクタ', 'テンプレート'], answer: 0, exp: 'ゲッターとセッターをまとめてアクセサという。' },
+    ],
+  },
+  {
+    id: 'ccpp-L33', lecture: 10, title: 'デフォルトコンストラクタ・:: と ->',
+    blocks: [
+      'コンストラクタを1つも書かないと、コンパイラが**デフォルトコンストラクタ** `Account() { }` を自動で作る。1つでも書くと作られないので、`Account a;` はエラーになる。',
+      'メンバ関数はクラスの外でも定義できる。そのときは `クラス名::関数名` と書く。',
+      { code: code`
+void Account::deposit(long amnt)   // クラスの外での定義
+{
+    crnt_balance += amnt;
+}
+
+Account* p = &suzuki;
+p->balance();        // (*p).balance() と同じ（アロー演算子）`, numbers: false },
+      { list: [
+        'クラスの中で実装したメンバ関数は自動で **inline**。外で実装したものは inline ではない。',
+        '**ヘッダ（.h）**：クラスの宣言と inline の関数。ヘッダでは `using namespace std;` を使わず `std::string` と書く。',
+        '**ソース（.cpp）**：それ以外の関数の実装。`g++ Main.cpp Account.cpp -o Main` のようにまとめてコンパイルする。',
+      ] },
+    ],
+    questions: [
+      { q: 'ポインタ p が指すオブジェクトの name() を呼ぶのは？', choices: ['p->name()', 'p.name()', 'p::name()', '&p.name()'], answer: 0, exp: 'p->name() は (*p).name() と同じ。' },
+      { q: 'クラスの外で deposit を定義するときの書き方は？', choices: ['void Account::deposit(long amnt)', 'void deposit(long amnt)', 'void Account.deposit(long amnt)', 'Account void deposit(long amnt)'], answer: 0, exp: 'スコープ解決演算子 :: でクラスを示す。' },
+      { q: 'ヘッダファイルで避けるべきものは？', choices: ['using namespace std;', 'インクルードガード', 'クラスの宣言', 'std::string'], answer: 0, exp: 'インクルードしたファイルすべてに漏れる。' },
+    ],
+  },
 ];

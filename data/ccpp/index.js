@@ -8,6 +8,8 @@ import l4 from './l4.js';
 import l5 from './l5.js';
 import l6 from './l6.js';
 import l8 from './l8.js';
+import l9 from './l9.js';
+import l10 from './l10.js';
 import lessons from './lessons.js';
 
 export default {
@@ -23,6 +25,8 @@ export default {
     5: '第5回 関数・再帰・ビット演算',
     6: '第6回 ポインタ・new/delete',
     8: '第8回 文字列とポインタ',
+    9: '第9回 参照・スコープ・オーバーロード・テンプレート',
+    10: '第10回 クラス入門',
   },
   types: {
     cloze: '文章の空欄補充',
@@ -52,5 +56,5 @@ export default {
     ],
   },
   lessons,
-  groups: [...l1, ...l2, ...l3, ...l4, ...l5, ...l6, ...l8, ...midterm2026],
+  groups: [...l1, ...l2, ...l3, ...l4, ...l5, ...l6, ...l8, ...l9, ...l10, ...midterm2026],
 };
