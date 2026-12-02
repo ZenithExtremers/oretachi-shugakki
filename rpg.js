@@ -420,7 +420,7 @@ export function makeRPG(ctx) {
       bgm.sfx('tap'); gtab = b.dataset.gtab; renderQuestTab(m);
     };
     // 編成は戦闘力の右のボタンから開く（下のタブには置かない）
-    m.addEventListener('click', (e) => { if (e.target.closest('[data-party]')) { e.stopPropagation(); bgm.sfx('tap'); gtab = 'party'; renderQuestTab(m); } }, true);
+    if (!m._partyH) { m._partyH = true; m.addEventListener('click', (e) => { if (e.target.closest('[data-party]')) { e.stopPropagation(); bgm.sfx('tap'); gtab = 'party'; renderQuestTab($m); } }, true); } // 1回だけつける（前は描きなおすたびに増えて音が何重にも鳴っていた）
     const pg = m.querySelector('#rp-page');
     window.scrollTo(0, 0);
     if (gtab === 'map') (mapView === 'chapters' ? renderChapters(pg) : renderMap(pg));
@@ -460,7 +460,8 @@ export function makeRPG(ctx) {
     save(); ctx.renderTop?.(); bgm.sfx(rw.char ? 'rare' : 'win');
     toast(`★の報酬：${got.join('・')} をゲット！`);
   }
-  const heroTitle = () => { const t = R().titles || []; return t.includes(ALL_TITLE) ? ALL_TITLE : t[t.length - 1] || ''; };
+  const heroTitles = () => { const r = R(), t = r.titles || [], sel = (r.titleSel || []).filter((x) => t.includes(x)); return sel.length ? sel : t.length ? [t.includes(ALL_TITLE) ? ALL_TITLE : t[t.length - 1]] : []; }; // 選んだ称号（3個まで）。選んでいなければ最新の1つ
+  const heroTitle = () => heroTitles()[0] || '';
   // 章のバナーのふち：★30%で銀、60%で金、100%で虹
   const frameOf = (cid) => { const [g, t] = chStars(cid), x = t ? g / t : 0; return x >= 1 ? ' rainbow' : x >= 0.6 ? ' gold' : x >= 0.3 ? ' silver' : ''; };
   // 章の一覧：大きなバナーを縦に並べる。タップでその章のステージ選択へ
@@ -469,7 +470,7 @@ export function makeRPG(ctx) {
     m.innerHTML = `
       <div class="rp-chead">
         <img class="rp-heroimg" src="${heroSrc()}" alt="" data-rp="talk">
-        <div class="rp-herotxt">${heroTitle() ? `<span class="rp-title">${esc(heroTitle())}</span>` : ''}<button class="rp-name" data-rp="rename"><b>${esc(heroName())}</b><span>✏️</span></button>
+        <div class="rp-herotxt">${heroTitles().length ? `<span class="rp-titles">${heroTitles().map((x) => `<span class="rp-title">${esc(x)}</span>`).join('')}</span>` : ''}<button class="rp-name" data-rp="rename"><b>${esc(heroName())}</b><span>✏️</span></button>
           <div class="rp-lv">Lv.${r.hero.lv}<span class="rp-exp"><i style="width:${(r.hero.exp / needExp(r.hero.lv)) * 100}%"></i></span></div></div>
         <div class="rp-hudright"><span class="rp-coin">🪙 ${r.coins}</span><span class="rp-powrow"><button class="rp-btn rp-partyb" data-party>👥 編成</button><span class="rp-pow">戦闘力 <b>${teamPower(r.subj).toLocaleString()}</b></span></span></div>
       </div>
@@ -789,6 +790,7 @@ export function makeRPG(ctx) {
         <div class="rp-zbar"><i style="width:${rate * 100}%"></i>${ZREW[zmode].map((w) => `<em style="left:${w.p * 100}%"></em>`).join('')}</div>
         <div class="rp-zrews">${ZREW[zmode].map((w, i) => { const done = r.zrew[rkey(i)], ok = rate >= w.p; return `<button class="rp-zrw${done ? ' done' : ok ? ' ok' : ''}" data-zrw="${i}" ${done || !ok ? 'disabled' : ''}>${done ? '✓ ' : ok ? '🎁 ' : ''}${w.p === 1 ? 'コンプ' : Math.round(w.p * 100) + '%'}：${w.label}${done ? '' : ok ? '　受け取る' : ''}</button>`; }).join('')}</div>
       </div>
+      ${ally ? `<button class="rp-zhero" data-zhero><img src="${heroSrc()}" alt=""><span><b>${esc(heroName())}</b><small>主人公 ・ プロフィールを見る</small></span><i>›</i></button>` : ''}
       <div class="rp-zfil">${FIL.map(([k, n]) => `<button data-zf="${k}" aria-pressed="${zfil === k}">${n}</button>`).join('')}</div>
       ${groups.filter(([, xs]) => xs.length).map(([h, xs]) => `${h ? `<h3 class="rp-zsec">${esc(h)}<small>${xs.filter(has).length}/${xs.length}</small></h3>` : '<div class="mt"></div>'}<div class="rp-zgrid">${xs.map(cell).join('')}</div>`).join('') || '<p class="rp-tip">この種類はいない</p>'}
       <p class="rp-tip">${ally ? 'タップで詳しく。まだ仲間にいないキャラは影だけ見える（★★★★は出るまでひみつ）。' : 'たおした敵が登録される。タップで詳しく。'}</p>`;
@@ -822,6 +824,15 @@ export function makeRPG(ctx) {
       };
     }
     m.onclick = (e) => {
+      if (e.target.closest('[data-zhero]')) { // 主人公のプロフィール（編成の画面から移した）
+        bgm.sfx('tap'); const r2 = R(), sh = document.createElement('div'); sh.className = 'rp-sheet';
+        sh.innerHTML = `<div class="rp-sheet-in"><div class="rp-sheet-h"><b>主人公　${esc(heroName())}</b><button class="rp-x" data-sx aria-label="閉じる">✕</button></div>
+          <div class="rp-zhp"><img src="${heroSrc()}" alt=""><span>Lv.${r2.hero.lv}${heroTitles().length ? `<br>${heroTitles().map((x) => `<span class="rp-title">${esc(x)}</span>`).join('')}` : ''}</span></div>
+          <p class="rp-prof">${esc(HERO_PROFILE)}</p><dl class="rp-prof2">${HERO_PROF2.map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
+          <h3 class="rp-zsec">スキル</h3><div class="rp-hskills">${HERO_SKILLS.map((k) => { const got = r2.hero.lv >= k.lv; return `<div class="rp-hsk"><b>${got ? esc(k.name) : '？？？'}</b><small>${got ? SKILL_DESC[k.kind](k) : `Lv.${k.lv} で覚える`}</small></div>`; }).join('')}</div></div>`;
+        m.appendChild(sh); sh.onclick = (ev) => { ev.stopPropagation(); if (ev.target === sh || ev.target.closest('[data-sx]')) sh.remove(); };
+        return;
+      }
       const b = e.target.closest('[data-zm],[data-zs],[data-zf],[data-zrw],[data-z]'); if (!b) return;
       e.stopPropagation(); bgm.sfx('tap');
       if (b.dataset.zm) { zmode = b.dataset.zm; zfil = 'all'; return renderZukan(m); }
@@ -889,8 +900,17 @@ export function makeRPG(ctx) {
       <img class="rp-heroimg big" src="${heroSrc()}" alt="">
       <input class="hk-input rp-nameinput" id="rp-nin" maxlength="10" value="${esc(heroName())}" style="min-height:0">
       <p class="muted small">10文字まで</p>
+      <div class="rp-tsel"><b>🏅 称号（3個まで）</b>${(R().titles || []).length ? `<div class="rp-tchips">${R().titles.map((x) => `<button class="rp-tchip${(R().titleSel || []).includes(x) ? ' on' : ''}" data-tt="${esc(x)}">${esc(x)}</button>`).join('')}</div>` : '<p class="muted small">まだ称号がない。章の★集め・ラスボスなどで手に入る</p>'}</div>
       <button class="btn wide" id="rp-nok">決定</button></div>`;
     const inp = document.getElementById('rp-nin');
+    body().querySelector('.rp-tsel').onclick = (e) => { // 称号を選ぶ（タップで付け外し、3個まで）
+      const b = e.target.closest('[data-tt]'); if (!b) return;
+      const r = R(), t = b.dataset.tt; r.titleSel = (r.titleSel || []).filter((x) => (r.titles || []).includes(x));
+      if (r.titleSel.includes(t)) r.titleSel = r.titleSel.filter((x) => x !== t);
+      else if (r.titleSel.length >= 3) { toast('称号は3個まで。先にどれかを外してね'); return; }
+      else r.titleSel.push(t);
+      save(); bgm.sfx('tap'); b.classList.toggle('on', r.titleSel.includes(t));
+    };
     const ok = () => { const v = inp.value.trim().slice(0, 10); if (!v) { toast('名前を入れてね'); return; } R().heroName = v; save(); toast(`${v}「${pick(HLINE.rename)}」`); closeOv(); };
     document.getElementById('rp-nok').onclick = ok;
     inp.onkeydown = (e) => { if (e.key === 'Enter') ok(); };
@@ -899,8 +919,18 @@ export function makeRPG(ctx) {
   /* ---------- パーティ編成（上に編成枠、下に仲間のマス目。タップで詳しく・知恵の実をあげる） ---------- */
   const FEED_EXP = 20; // 🌰1つで経験値20
   function feedTo(id, o, n) { return addExp(id, o, FEED_EXP * n); }
+  const PRESET_MAX = 5; // 保存できる編成の数
   function openParty(B) {
-    let sel = null, sort = 'pw';
+    let sel = null, sort = 'pw', editing = null, delArm = null, showSk = false, showSkin = false;
+    // 主人公：今のスキル・スキンだけ見せて、横の「変更」で選ぶ（プロフィールは図鑑へ）
+    const heroDetail = (r) => {
+      const cur = HERO_SKILLS[r.heroSkill || 0] || HERO_SKILLS[0], skin = HERO_SKINS[r.heroSkin || 0] || HERO_SKINS[0];
+      return `<div class="rp-cur"><span><em>スキル</em><b>${esc(cur.name)}</b><small>${SKILL_DESC[cur.kind](cur)}</small></span><button class="rp-btn" data-showsk>${showSk ? '閉じる' : 'スキル変更'}</button></div>
+          ${showSk ? `<div class="rp-hskills">${HERO_SKILLS.map((k, i) => { const got = r.hero.lv >= k.lv, on = (r.heroSkill || 0) === i; return `<button class="rp-hsk${on ? ' on' : ''}" data-hsk="${i}" ${got ? '' : 'disabled'}><b>${got ? esc(k.name) : '？？？'}</b><small>${got ? SKILL_DESC[k.kind](k) : `Lv.${k.lv} で覚える`}</small>${on ? '<i>装備中</i>' : ''}</button>`; }).join('')}</div>` : ''}
+          <div class="rp-cur"><img src="${heroSrc()}" alt=""><span><em>スキン</em><b>${esc(skin.name)}</b></span><button class="rp-btn" data-showskin>${showSkin ? '閉じる' : 'スキン変更'}</button></div>
+          ${showSkin ? `<div class="rp-skins"><div>${HERO_SKINS.map((k, i) => { if (!k.src) return `<button class="rp-skin" disabled><span class="rp-skinq">？</span><small>Lv.${k.lv}で解放（準備中）</small></button>`; const got = r.hero.lv >= k.lv, on = (r.heroSkin || 0) === i; return `<button class="rp-skin${on ? ' on' : ''}" data-skin="${i}" ${got ? '' : 'disabled'}><img src="${k.src}" alt="" class="${got ? '' : 'sil'}"><small>${got ? esc(k.name) : `Lv.${k.lv}で解放`}</small>${on ? '<i>着用中</i>' : ''}</button>`; }).join('')}</div></div>` : ''}
+          <p class="muted small">プロフィールは図鑑（仲間図鑑のいちばん上の主人公）で見られる</p>`;
+    };
     const draw = () => {
       const r = R(), t = team();
       const ownedIds = Object.keys(CHARS).filter((id) => r.owned[id]);
@@ -918,6 +948,13 @@ export function makeRPG(ctx) {
               : '<span class="rp-slot empty"><span class="rp-face empty">＋</span><small>空き</small></span>').join('')}
           </div>
           <button class="rp-btn gold wide rp-auto" data-auto>⚡ 自動編成（戦闘力順）</button>
+          <div class="rp-presets"><b>📁 保存した編成</b>
+            ${(r.presets || []).map((p, i) => editing === i
+              ? `<div class="rp-pset"><input class="hk-input rp-psname" id="rp-psn" maxlength="12" value="${esc(p.name)}"><button class="rp-btn gold" data-psok="${i}">OK</button></div>`
+              : `<div class="rp-pset"><button class="rp-psload" data-psload="${i}"><b>${esc(p.name)}</b><span>${p.party.filter((id) => r.owned[id]).map((id) => iconHTML(id)).join('')}</span></button><button class="rp-psbtn" data-psren="${i}" aria-label="名前を変える">✏️</button><button class="rp-psbtn${delArm === i ? ' arm' : ''}" data-psdel="${i}" aria-label="消す">${delArm === i ? 'もう一度で削除' : '🗑'}</button></div>`).join('')}
+            ${editing === 'new' ? `<div class="rp-pset"><input class="hk-input rp-psname" id="rp-psn" maxlength="12" placeholder="編成の名前（12文字まで）" value="編成${(r.presets || []).length + 1}"><button class="rp-btn gold" data-psok="new">保存</button></div>`
+              : (r.presets || []).length < PRESET_MAX ? `<button class="rp-btn wide" data-psnew>＋ 今の編成を保存（${(r.presets || []).length}/${PRESET_MAX}）</button>` : `<p class="muted small">保存は${PRESET_MAX}個まで</p>`}
+          </div>
         </div>
         <div class="rp-gridhead rp-full"><b>仲間 ${ownedIds.length}/${Object.keys(CHARS).length}</b>
           <span class="rp-sort"><button data-sort="pw" aria-pressed="${sort === 'pw'}">戦闘力順</button><button data-sort="rar" aria-pressed="${sort === 'rar'}">★順</button><button data-sort="lv" aria-pressed="${sort === 'lv'}">Lv順</button></span></div>
@@ -931,9 +968,7 @@ export function makeRPG(ctx) {
             <div class="rp-lv">Lv.${d.lv}${sel === 'hero' ? '' : `<small>/${capOf(sel)}</small>`}<span class="rp-exp"><i style="width:${o.lv >= capOf(sel) ? 100 : (o.exp / needExp(o.lv)) * 100}%"></i></span><small>${o.lv >= capOf(sel) ? '上限' : `${o.exp}/${needExp(o.lv)}`}</small></div></div>
             <button class="rp-x" data-close-detail aria-label="閉じる">✕</button></div>
           <div class="rp-tags"><em class="pw">戦闘力 ${power(sel)}</em><em>HP ${d.hp}</em><em>攻撃 ${d.atk}</em>${o.lb ? `<em>突破+${o.lb}</em>` : ''}<em>得意 ${d.subj == null ? 'なし' : d.subj === 'all' ? 'ぜんぶ' : SUBJ.find((x) => x[0] === d.subj)[1]}</em></div>
-          ${sel === 'hero' ? `<p class="rp-prof">${esc(HERO_PROFILE)}</p><dl class="rp-prof2">${HERO_PROF2.map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
-          <div class="rp-hskills">${HERO_SKILLS.map((k, i) => { const got = r.hero.lv >= k.lv, on = (r.heroSkill || 0) === i; return `<button class="rp-hsk${on ? ' on' : ''}" data-hsk="${i}" ${got ? '' : 'disabled'}><b>${got ? esc(k.name) : '？？？'}</b><small>${got ? SKILL_DESC[k.kind](k) : `Lv.${k.lv} で覚える`}</small>${on ? '<i>装備中</i>' : ''}</button>`; }).join('')}</div>
-          <div class="rp-skins"><b>👔 スキン</b><div>${HERO_SKINS.map((k, i) => { if (!k.src) return `<button class="rp-skin" disabled><span class="rp-skinq">？</span><small>Lv.${k.lv}で解放（準備中）</small></button>`; const got = r.hero.lv >= k.lv, on = (r.heroSkin || 0) === i; return `<button class="rp-skin${on ? ' on' : ''}" data-skin="${i}" ${got ? '' : 'disabled'}><img src="${k.src}" alt="" class="${got ? '' : 'sil'}"><small>${got ? esc(k.name) : `Lv.${k.lv}で解放`}</small>${on ? '<i>着用中</i>' : ''}</button>`; }).join('')}</div></div>
+          ${sel === 'hero' ? `${heroDetail(r)}
           <div class="rp-mat"><span>${MAT.icon} ${MAT.name} <b>×${r.mats || 0}</b><small>ゲキムズで敵を倒すとたまに手に入る</small></span><button class="rp-btn gold" data-mat ${r.mats ? '' : 'disabled'}>使う（上限+${MAT.plus}）</button></div>` : ''}
           ${CHARS[sel]?.prof ? `<p class="rp-prof">${esc(CHARS[sel].prof)}</p>` : ''}
           ${CHARS[sel]?.limited ? `<div class="rp-mat"><span>${MAT.icon} ${MAT.name} <b>×${r.mats || 0}</b><small>ガチャに出ない仲間は、${MAT.icon}で上限開放</small></span><button class="rp-btn gold" data-mat ${r.mats ? '' : 'disabled'}>使う（上限+${MAT.plus}）</button></div>` : ''}
@@ -948,6 +983,21 @@ export function makeRPG(ctx) {
     B.onclick = (e) => {
       const r = R();
       const sb = e.target.closest('[data-sort]'); if (sb) { sort = sb.dataset.sort; draw(); return; }
+      if (e.target.closest('[data-showsk]')) { showSk = !showSk; bgm.sfx('tap'); draw(); return; }
+      if (e.target.closest('[data-showskin]')) { showSkin = !showSkin; bgm.sfx('tap'); draw(); return; }
+      // 保存した編成
+      if (e.target.closest('[data-psnew]')) { editing = 'new'; delArm = null; draw(); document.getElementById('rp-psn')?.select(); return; }
+      const pok = e.target.closest('[data-psok]');
+      if (pok) {
+        const name = (document.getElementById('rp-psn')?.value || '').trim().slice(0, 12) || '編成'; r.presets = r.presets || [];
+        if (pok.dataset.psok === 'new') { r.presets.push({ name, party: [...r.party] }); toast(`📁「${name}」に保存した`); } else { r.presets[+pok.dataset.psok].name = name; toast('名前を変えた'); }
+        editing = null; save(); bgm.sfx('skill'); draw(); return;
+      }
+      const pl = e.target.closest('[data-psload]');
+      if (pl) { const p = r.presets[+pl.dataset.psload]; r.party = p.party.filter((id) => r.owned[id]).slice(0, 3); delArm = null; save(); bgm.sfx('skill'); toast(`📁「${p.name}」の編成にした`); draw(); return; }
+      const pr = e.target.closest('[data-psren]'); if (pr) { editing = +pr.dataset.psren; delArm = null; draw(); document.getElementById('rp-psn')?.select(); return; }
+      const pd = e.target.closest('[data-psdel]');
+      if (pd) { const k = +pd.dataset.psdel; if (delArm === k) { const nm = r.presets[k].name; r.presets.splice(k, 1); delArm = null; save(); toast(`「${nm}」を消した`); } else delArm = k; bgm.sfx('tap'); draw(); return; }
       const hk = e.target.closest('[data-hsk]'); if (hk && !hk.disabled) { r.heroSkill = +hk.dataset.hsk; save(); bgm.sfx('skill'); toast(`スキル「${HERO_SKILLS[r.heroSkill].name}」を装備した！`); draw(); return; }
       const skb = e.target.closest('[data-skin]');
       if (skb && !skb.disabled) { r.heroSkin = +skb.dataset.skin; save(); bgm.sfx('skill'); toast(`👔 ${HERO_SKINS[r.heroSkin].name} に着替えた！`); draw(); ctx.refreshHero?.(); return; }
