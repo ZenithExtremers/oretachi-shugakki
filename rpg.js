@@ -242,14 +242,14 @@ const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0
 const dayKey = () => ymd(new Date());
 const weekKey = () => { const d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return ymd(d); }; // 月曜はじまり
 // 図鑑：科目ごとの全部の敵 [{key,name,icon,desc,kind,lec}]
-function allEnemies(subj) {
+function allEnemies(subj, showHidden = true) {
   const E = ENEMIES[subj], out = [];
   for (const [k, b] of Object.entries(E.boss)) out.push({ kind: 'boss', lec: k, name: b[0], icon: b[1], desc: b[2] });
   for (const [k, zs] of Object.entries(E.lec)) for (const z of zs) out.push({ kind: 'lec', lec: k, name: z[0], icon: z[1], desc: z[2] });
   for (const [k, sts] of Object.entries(STAGE[subj] || {})) sts.forEach((tri, si) => tri.forEach((z, zi) => out.push({ kind: zi === 2 ? 'srare' : 'lec', lec: k, stage: si + 1, name: z[0], icon: z[1], desc: z[2] })));
   for (const z of E.common) out.push({ kind: 'common', name: z[0], icon: z[1], desc: z[2] });
   out.push({ kind: 'rare', name: E.rare[0], icon: E.rare[1], desc: E.rare[2] });
-  for (const f of midFoes(subj)) if (!f.rush) out.push({ kind: 'mid', name: f.name, icon: f.icon, desc: f.desc });
+  if (!MID[subj]?.hidden || showHidden) for (const f of midFoes(subj)) if (!f.rush) out.push({ kind: 'mid', name: f.name, icon: f.icon, desc: f.desc });
   if (LAST[subj]) out.push({ kind: 'last', name: LAST[subj].title, icon: LAST_ART[LAST[subj].art], desc: LAST[subj].desc });
   return out.map((x) => ({ ...x, key: `${subj}|${x.name}` }));
 }
@@ -457,6 +457,10 @@ export function makeRPG(ctx) {
   // 章の★：[集めた数, 全部の数]
   const rewKey = (cid, d) => (d ? `${cid}#${d}` : cid); // ノーマルは前からのキーのまま
   const rewOf = (rw, d) => (!d ? rw : { ...rw, coins: rw.coins ? Math.round(rw.coins * DIFF[d].rew) : 0, title: false, mat: rw.title ? 3 : rw.mat, label: rw.title ? '💎結晶×3' : rw.coins ? `🪙${Math.round(rw.coins * DIFF[d].rew)}` : rw.label });
+  // 隠しボスは、現れるまで存在ごとかくす（マップ・図鑑・仲間一覧に出さない）
+  function hiddenKnown(sj) { const M = MID[sj]; if (!M?.hidden) return true; const r = R(); return !!r.owned[M.reward] || !!r.zukan?.[`${sj}|${M.foes[M.foes.length - 1].name}`] || chStars(sj)[0] >= M.need; }
+  const secretChar = (id) => { const sj = Object.keys(MID).find((k) => MID[k].hidden && MID[k].reward === id); return !!sj && !hiddenKnown(sj); };
+  const visibleChars = () => Object.keys(CHARS).filter((id) => !secretChar(id));
   function chStars(cid, d = null) { // d を指定するとその難易度だけ
     const r = R(), lecs = Object.keys(lectures[cid] || {});
     let got = 0;
@@ -531,7 +535,7 @@ export function makeRPG(ctx) {
       rows.push({ kind: 'sign', no: mt[1], title: mt[2], ci });
       nodesOf(r.subj).forEach((n) => { const id = `${r.subj}-${k}-${n}`; rows.push({ kind: 'node', k, n, ci, open: isOpen(r.subj, k, n, ci) && (mapDiff === 0 || (r.stars[`${id}#${mapDiff - 1}`] || 0) > 0), done: (r.stars[`${id}#${mapDiff}`] || 0) > 0 }); });
       if (LAST[r.subj] && ci === chapters.length - 1) { const id = `${r.subj}-last-0`; rows.push({ kind: 'last', k: 'last', n: 0, ci, open: !!r.clear[`${r.subj}-${k}-${bossOf(r.subj)}`] && (mapDiff === 0 || (r.stars[`${id}#${mapDiff - 1}`] || 0) > 0), done: (r.stars[`${id}#${mapDiff}`] || 0) > 0 }); }
-      if (MID[r.subj]?.after === String(k)) { const id = `${r.subj}-mid-0`; rows.push({ kind: 'mid', k: 'mid', n: 0, ci, open: (MID[r.subj].hidden ? chStars(r.subj)[0] >= MID[r.subj].need : !!r.clear[`${r.subj}-${k}-${bossOf(r.subj)}`]) && (mapDiff === 0 || (r.stars[`${id}#${mapDiff - 1}`] || 0) > 0), done: (r.stars[`${id}#${mapDiff}`] || 0) > 0 }); }
+      if (MID[r.subj]?.after === String(k) && hiddenKnown(r.subj)) { const id = `${r.subj}-mid-0`; rows.push({ kind: 'mid', k: 'mid', n: 0, ci, open: (MID[r.subj].hidden ? chStars(r.subj)[0] >= MID[r.subj].need : !!r.clear[`${r.subj}-${k}-${bossOf(r.subj)}`]) && (mapDiff === 0 || (r.stars[`${id}#${mapDiff - 1}`] || 0) > 0), done: (r.stars[`${id}#${mapDiff}`] || 0) > 0 }); }
     });
     const nodes = rows.filter((x) => x.kind === 'node');
     const here = nodes.find((x) => x.open && !x.done) || nodes[nodes.length - 1];
@@ -774,7 +778,7 @@ export function makeRPG(ctx) {
   };
   const ZCOMP = { ally: { mats: 3, label: `${MAT.icon}×3` }, enemy: { coins: 500, ticket: 1, label: '🪙500＋🎟️' } };
   const zrewList = (mode, total) => [...Array(Math.floor(total / ZSTEP)).keys()].map((i) => ({ n: (i + 1) * ZSTEP, ...zrewAt(mode, (i + 1) * ZSTEP) })).concat([{ n: total, comp: true, ...ZCOMP[mode] }]);
-  const allyList = () => Object.keys(CHARS).map((id) => ({ id, key: id, ...CHARS[id] }));
+  const allyList = () => visibleChars().map((id) => ({ id, key: id, ...CHARS[id] }));
   function howToGet(id) {
     const c = CHARS[id];
     if (!c.limited && c.gacha && c.gacha !== 'all') return `${c.gacha === 'toeic' ? 'TOEIC ガチャ' : c.gacha === 'menkyo' ? '免許ガチャ' : c.gacha === 'uchu' ? '宇宙ガチャ' : '秋学期ガチャ'}（${RAR[c.rar]}${c.rar === 4 ? '・限定' : ''}）`;
@@ -791,7 +795,7 @@ export function makeRPG(ctx) {
     const FIL = ally
       ? [['all', 'すべて'], ['4', '★★★★'], ['3', '★★★'], ['2', '★★'], ['1', '★'], ['lim', '限定']]
       : [['all', 'すべて'], ['boss', 'ボス'], ['mid', '中間・ラスボス'], ['rare', 'レア'], ['zako', '雑魚']];
-    const full = ally ? allyList() : allEnemies(zsubj);
+    const full = ally ? allyList() : allEnemies(zsubj, hiddenKnown(zsubj));
     const has = (x) => (ally ? !!r.owned[x.id] : !!r.zukan[x.key]);
     const pass = (x) => zfil === 'all' || (ally ? (zfil === 'lim' ? !!x.limited : String(x.rar) === zfil)
       : zfil === 'boss' ? x.kind === 'boss' : zfil === 'mid' ? x.kind === 'mid' || x.kind === 'last' : zfil === 'rare' ? x.kind === 'rare' || x.kind === 'srare' : x.kind === 'lec' || x.kind === 'common');
@@ -968,7 +972,7 @@ export function makeRPG(ctx) {
       const r = R(), t = team();
       const ownedIds = Object.keys(CHARS).filter((id) => r.owned[id]);
       const sorted = [...ownedIds].sort((a, b) => (sort === 'pw' ? power(b) - power(a) : sort === 'lv' ? r.owned[b].lv - r.owned[a].lv : CHARS[b].rar - CHARS[a].rar || r.owned[b].lv - r.owned[a].lv));
-      const unknown = Object.keys(CHARS).length - ownedIds.length;
+      const unknown = visibleChars().length - ownedIds.length;
       const d = sel ? member(sel) : null;
       const o = sel === 'hero' ? r.hero : sel ? r.owned[sel] : null;
       B.innerHTML = `
@@ -989,7 +993,7 @@ export function makeRPG(ctx) {
               : (r.presets || []).length < PRESET_MAX ? `<button class="rp-btn wide" data-psnew>＋ 今の編成を保存（${(r.presets || []).length}/${PRESET_MAX}）</button>` : `<p class="muted small">保存は${PRESET_MAX}個まで</p>`}
           </div>
         </div>
-        <div class="rp-gridhead rp-full"><b>仲間 ${ownedIds.length}/${Object.keys(CHARS).length}</b>
+        <div class="rp-gridhead rp-full"><b>仲間 ${ownedIds.length}/${visibleChars().length}</b>
           <span class="rp-sort"><button data-sort="pw" aria-pressed="${sort === 'pw'}">戦闘力順</button><button data-sort="rar" aria-pressed="${sort === 'rar'}">★順</button><button data-sort="lv" aria-pressed="${sort === 'lv'}">Lv順</button></span></div>
         <div class="rp-grid rp-full">
           ${sorted.map((id) => `<button class="rp-cell r${CHARS[id].rar}${r.party.includes(id) ? ' inp' : ''}${sel === id ? ' sel' : ''}" data-pick="${id}">${iconHTML(id)}<span class="rp-rar">${RAR[CHARS[id].rar]}</span><em>Lv.${r.owned[id].lv}</em><span class="rp-pw">⚔${power(id)}</span>${r.party.includes(id) ? '<i>編成中</i>' : ''}</button>`).join('')}
