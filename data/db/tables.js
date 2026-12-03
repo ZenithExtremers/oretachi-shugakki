@@ -65,3 +65,14 @@ export const shain = t('shain', ['number', 'name', 'busyo_id', 'jyoshi_id', 'kin
   ['S004', '江藤', 3, null, 24],
   ['S005', '小野', 3, 'S004', 24],
 ]);
+
+// ---- 第09回 テーブルの作成・支援機能（演習問題の「機材」をもとにした小さな表） ----
+export const categories9 = t('categories', ['category_id', 'category_name'], [[1, '電子部品'], [2, '工具'], [3, '基板']]);
+export const projects9 = t('projects', ['project_id', 'project_name'], [[1, 'ロボット'], [2, 'ドローン']]);
+export const equipment9 = t('equipment', ['equipment_id', 'equipment_name', 'category_id', 'price', 'stock', 'project_id'], [
+  [1, 'センサー X1', 1, 1200, 5, 1],
+  [2, 'ねじセット', 2, 80, 60, null],
+  [3, 'モーター M2', 1, 1500, 2, 2],
+  [4, 'ドライバー', 2, 700, 12, 1],
+  [5, 'ねじ止め剤', 2, 300, 8, null],
+]);

@@ -217,3 +217,34 @@ export function stateMachine(d) {
   }
   return wrap(d.w, d.h, body);
 }
+
+// アクティビティ図（第09回）
+// lanes：パーティション [{ x, w, name }]（上に名前の帯）。acts：アクション [{ x, y, w, label }]（高さ34の角丸）
+// objs：オブジェクトノード（四角）。dec：ひし形 [{ x, y }]（中心）。bars：フォーク/ジョイン [{ x, y, w, h }]
+// starts / finals：開始ノード・終了ノード（中心）。edges：[{ pts, label, lx, ly, anchor }]（最後の線に矢印）
+export function activity(d) {
+  let body = '';
+  for (const l of d.lanes || []) {
+    body += `<rect x="${l.x}" y="4" width="${l.w}" height="${d.h - 8}" fill="none" stroke="#111" stroke-width="1.2"/>`;
+    body += line(l.x, 34, l.x + l.w, 34);
+    body += text(l.x + l.w / 2, 25, l.name, { weight: 700 });
+  }
+  for (const e of d.edges) {
+    const p = e.pts;
+    for (let i = 0; i < p.length - 1; i++) body += line(p[i][0], p[i][1], p[i + 1][0], p[i + 1][1], i === p.length - 2 ? { end: 'u-open' } : {});
+    if (e.label) body += text(e.lx, e.ly, e.label, { size: 12, anchor: e.anchor });
+  }
+  for (const s of d.starts || []) body += `<circle cx="${s.x}" cy="${s.y}" r="10" fill="#111"/>`;
+  for (const f of d.finals || []) body += `<circle cx="${f.x}" cy="${f.y}" r="12" fill="#fff" stroke="#111" stroke-width="1.5"/><circle cx="${f.x}" cy="${f.y}" r="7" fill="#111"/>`;
+  for (const g of d.dec || []) body += `<path d="M${g.x} ${g.y - 14} L${g.x + 18} ${g.y} L${g.x} ${g.y + 14} L${g.x - 18} ${g.y} Z" fill="#fff" stroke="#111" stroke-width="1.3"/>`;
+  for (const b of d.bars || []) body += `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" fill="#111"/>`;
+  for (const a of d.acts || []) {
+    body += `<rect x="${a.x}" y="${a.y}" width="${a.w}" height="34" rx="12" fill="#fff" stroke="#111" stroke-width="1.3"/>`;
+    body += text(a.x + a.w / 2, a.y + 22, a.label, { size: 13 });
+  }
+  for (const o of d.objs || []) {
+    body += `<rect x="${o.x}" y="${o.y}" width="${o.w}" height="34" fill="#fff" stroke="#111" stroke-width="1.3"/>`;
+    body += text(o.x + o.w / 2, o.y + 22, o.label, { size: 13 });
+  }
+  return wrap(d.w, d.h, body);
+}

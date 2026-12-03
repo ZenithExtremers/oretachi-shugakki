@@ -584,7 +584,7 @@ function renderPassage(text, pre = false) {
   return `<div class="passage${pre ? ' pre' : ''}">${esc(text).replace(/［[^］]+］/g, (m) => `<span class="blank">${m}</span>`)}</div>`;
 }
 function choiceHTML(q, mono, txt) {
-  if (q.tableChoices || q.group?.tableChoices) return miniTable(txt);
+  if (q.tableChoices ?? q.group?.tableChoices) return miniTable(txt);
   if (mono) txt = cur && cur.yen ? txt.replace(/\\/g, '¥') : txt;
   if (mono) return txt.includes('\n') ? `<pre>${esc(txt)}</pre>` : `<code>${esc(txt)}</code>`;
   return esc(txt).replace(/\(改行\)/g, '<span class="nl">(改行)</span>');

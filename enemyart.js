@@ -1733,3 +1733,83 @@ ${mono(62, 84, 'using std', 8, '#7e22ce')}${evil(62, 10, '#fde047')}`),
 <g transform="rotate(-30 60 62)"><path d="M28 62 a16 16 0 0 1 16 -16 h16 v32 h-16 a16 16 0 0 1 -16 -16z" fill="url(#eg-c10goldcap)" stroke="${OL}" stroke-width="3"/>
 <path d="M60 46 h16 a16 16 0 0 1 0 32 h-16z" fill="#fff7ed" stroke="${OL}" stroke-width="3"/></g>${smug(58, 8)}`),
 });
+
+// ----- データベース 第9回（テーブルの作成・支援機能）・ソフトウェア設計 第9回（アクティビティ図） -----
+const grid = (x, y, cols, rows, cw, ch, fill = '#fff') => `<g stroke="${OL}" stroke-width="2">${Array.from({ length: rows }, (_, r) => Array.from({ length: cols }, (_, c) => `<rect x="${x + c * cw}" y="${y + r * ch}" width="${cw}" height="${ch}" fill="${r === 0 ? '#cbd5e1' : fill}"/>`).join('')).join('')}</g>`;
+const dia = (x, y, s, c) => `<path d="M${x} ${y - s} L${x + s * 1.3} ${y} L${x} ${y + s} L${x - s * 1.3} ${y}Z" fill="${c}" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/>`;
+Object.assign(ENEMY_ART, {
+  // 制約やぶり：鎖を引きちぎる表
+  'db|制約やぶり': sprite('d9break', `${grid(28, 40, 3, 4, 22, 14)}
+<path d="M16 60 q-8 6 -2 14 M104 60 q8 6 2 14" stroke="#94a3b8" stroke-width="6" fill="none" stroke-linecap="round"/>
+<circle cx="14" cy="80" r="6" fill="none" stroke="#64748b" stroke-width="4"/><circle cx="106" cy="80" r="6" fill="none" stroke="#64748b" stroke-width="4"/>
+${evil(60, 9, '#fde047')}${grin(74, 10)}${mono(60, 36, 'NOT NULL', 9, '#dc2626')}<path d="M34 30 l52 0" stroke="#dc2626" stroke-width="2.5"/>`),
+  // 親なし外部キー：ちぎれたひもの先に迷子の鍵
+  'db|親なし外部キー': sprite('d9orphan', `
+<path d="M20 30 q20 30 40 20 q14 -8 22 10" stroke="${OL}" stroke-width="5" fill="none"/><path d="M20 30 q20 30 40 20 q14 -8 22 10" stroke="#fbbf24" stroke-width="2.5" fill="none" stroke-dasharray="5 4"/>
+<circle cx="82" cy="74" r="18" fill="#f59e0b" stroke="${OL}" stroke-width="3"/><circle cx="82" cy="74" r="6" fill="#fff" stroke="${OL}" stroke-width="2"/>
+<path d="M68 86 l-24 22 M52 100 l6 6 M46 94 l6 6" stroke="${OL}" stroke-width="5" stroke-linecap="round"/>
+<g transform="translate(18 2)">${evil(64, 6, '#fff')}</g>${mono(40, 104, 'FK=99', 9, '#b45309')}`),
+  // ドロップテーブル大王（ボス）：導火線つきの爆弾の体に、王冠と表
+  'db|ドロップテーブル大王': sprite('d9boss', `
+<circle cx="60" cy="70" r="36" fill="#1f2937" stroke="${OL}" stroke-width="3"/><path d="M84 40 q10 -14 22 -12" stroke="#a16207" stroke-width="4" fill="none"/>
+<circle cx="106" cy="28" r="6" fill="#f97316"/><circle cx="106" cy="28" r="3" fill="#fde047"/>
+<path d="M34 34 l6 -16 l10 10 l10 -14 l10 14 l10 -10 l6 16z" fill="#facc15" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>
+${evil(62, 12, '#ef4444')}${grin(76, 14)}${mono(60, 98, 'DROP', 11, '#f87171')}`, { aura: '#ef4444' }),
+  // ステージ
+  'db|ダブリUNIQUE': sprite('d9uniq', `
+${[38, 82].map((x) => `<g><ellipse cx="${x}" cy="72" rx="20" ry="26" fill="#a5b4fc" stroke="${OL}" stroke-width="3"/>${mono(x, 92, 'a@x', 9, '#312e81')}</g>`).join('')}
+<g transform="translate(-22 4)">${evil(60, 6, '#fff')}</g><g transform="translate(22 4)">${evil(60, 6, '#fff')}</g>${mono(60, 36, '=', 18, '#4f46e5')}`),
+  'db|NULL押し売り': sprite('d9null', `
+<path d="M38 40 h44 l-4 64 h-36z" fill="#e0f2fe" fill-opacity=".8" stroke="${OL}" stroke-width="3"/><rect x="34" y="30" width="52" height="12" rx="3" fill="#94a3b8" stroke="${OL}" stroke-width="2.5"/>
+${mono(60, 84, 'NULL', 11, '#0369a1')}${evil(64, 9, '#0ea5e9')}`),
+  'db|金の主キー': gold('d9goldkey', `
+<circle cx="44" cy="60" r="20" fill="url(#eg-d9goldkey)" stroke="${OL}" stroke-width="3"/><circle cx="44" cy="60" r="7" fill="#fffbeb" stroke="${OL}" stroke-width="2"/>
+<path d="M64 60 h40 v10 M90 60 v8" stroke="${OL}" stroke-width="7" stroke-linecap="round"/><path d="M64 60 h40 v10 M90 60 v8" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>${smug(84, 6)}`),
+  'db|カスケード崩し': sprite('d9cascade', `
+${grid(20, 24, 2, 2, 20, 12)}${grid(50, 52, 2, 2, 20, 12)}${grid(80, 80, 1, 2, 20, 12)}
+<path d="M14 100 q16 -12 30 0 q16 12 30 0 q16 -12 32 0" stroke="#0ea5e9" stroke-width="6" fill="none" stroke-linecap="round"/>
+${evil(46, 7, '#fff').replace(/translate/g, 'translate')}${mono(60, 116, 'CASCADE', 9, '#0369a1')}`),
+  'db|オルター迷子': sprite('d9alter', `
+<circle cx="60" cy="64" r="34" fill="#fde68a" stroke="${OL}" stroke-width="3"/><circle cx="60" cy="64" r="26" fill="#fff" stroke="${OL}" stroke-width="2"/>
+<path d="M60 64 l14 -20 l-8 22z" fill="#ef4444" stroke="${OL}" stroke-width="1.5"/><path d="M60 64 l-14 20 l8 -22z" fill="#94a3b8" stroke="${OL}" stroke-width="1.5"/>
+${mono(60, 46, 'ADD', 8, '#92400e')}${mono(60, 92, 'DROP', 8, '#92400e')}<g transform="translate(0 -2)">${evil(66, 5, '#fff')}</g>`),
+  'db|金の制約': gold('d9goldrule', `
+<rect x="18" y="50" width="84" height="22" rx="3" fill="url(#eg-d9goldrule)" stroke="${OL}" stroke-width="3" transform="rotate(-12 60 61)"/>
+<g stroke="#92400e" stroke-width="2" transform="rotate(-12 60 61)">${[28, 38, 48, 58, 68, 78, 88].map((x, i) => `<line x1="${x}" y1="50" x2="${x}" y2="${i % 2 ? 58 : 62}"/>`).join('')}</g>${smug(66, 8)}`),
+  // ----- 設計 第9回 -----
+  'sd|ガードもれ': sprite('s9guard', `
+${dia(60, 54, 22, '#c4b5fd')}<path d="M32 54 h-14 v40 M88 54 h14 v40" stroke="${OL}" stroke-width="3" fill="none"/>
+${mono(22, 108, '>', 12, '#6d28d9')}${mono(98, 108, '<', 12, '#6d28d9')}
+<path d="M60 76 v24" stroke="#ef4444" stroke-width="3" stroke-dasharray="4 3"/><circle cx="60" cy="106" r="6" fill="#ef4444"/>${mono(60, 110, '=', 9, '#fff')}${evil(56, 8, '#fde047')}`),
+  'sd|マージまちがい': sprite('s9merge', `
+<rect x="18" y="26" width="30" height="16" rx="7" fill="#fef3c7" stroke="${OL}" stroke-width="2.5"/><rect x="72" y="26" width="30" height="16" rx="7" fill="#fef3c7" stroke="${OL}" stroke-width="2.5"/>
+<path d="M33 42 v14 l17 12 M87 42 v14 l-17 12" stroke="${OL}" stroke-width="3" fill="none"/>
+${dia(60, 76, 16, '#f9a8d4')}${evil(78, 6, '#fff')}<path d="M60 92 v14" stroke="${OL}" stroke-width="3"/>${mono(60, 118, '?', 12, '#be185d')}`),
+  'sd|フォーク・ジョイン双頭竜': sprite('s9boss', `
+<rect x="20" y="56" width="80" height="9" fill="#111827"/><rect x="20" y="96" width="80" height="9" fill="#111827"/>
+<path d="M40 104 q-4 -30 0 -40 M80 104 q4 -30 0 -40" stroke="#16a34a" stroke-width="14" fill="none" stroke-linecap="round"/>
+${[34, 86].map((x, i) => `<g><path d="M${x} 56 q${i ? 8 : -8} -22 0 -34" stroke="#16a34a" stroke-width="12" fill="none" stroke-linecap="round"/>
+<ellipse cx="${x}" cy="22" rx="16" ry="12" fill="#22c55e" stroke="${OL}" stroke-width="3"/><path d="M${x - 10} 12 l-4 -10 M${x + 10} 12 l4 -10" stroke="#fde047" stroke-width="4" stroke-linecap="round"/>
+<path d="M${x - 8} 20 q3 -3 6 1 M${x + 8} 20 q-3 -3 -6 1" stroke="${OL}" stroke-width="2" fill="#fde047"/><path d="M${x - 6} 28 l3 2 l3 -2 l3 2" stroke="${OL}" stroke-width="1.8" fill="none"/></g>`).join('')}
+${mono(60, 118, 'fork / join', 9, '#14532d')}`, { aura: '#22c55e' }),
+  'sd|名詞アクション': sprite('s9noun', `
+<rect x="18" y="42" width="84" height="40" rx="18" fill="#fee2e2" stroke="${OL}" stroke-width="3"/>${mono(60, 68, '在庫', 15, '#991b1b')}
+<path d="M86 34 l10 -10 M90 38 l12 -4" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>${evil(58, 9, '#fff').replace(/58/g, '58')}${mono(60, 100, '〜する?', 9, '#b91c1c')}`),
+  'sd|開始ノード逆流': sprite('s9back', `
+<circle cx="60" cy="42" r="18" fill="#111827"/>${evil(42, 6, '#fde047')}
+<path d="M100 104 q2 -50 -20 -58" stroke="${OL}" stroke-width="5" fill="none"/><path d="M100 104 q2 -50 -20 -58" stroke="#f97316" stroke-width="2.5" fill="none"/>
+<path d="M88 40 l-8 6 l10 6" stroke="#f97316" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M78 70 l16 16 M94 70 l-16 16" stroke="#ef4444" stroke-width="3"/>`),
+  'sd|金のアクション': gold('s9goldact', `
+<rect x="16" y="42" width="88" height="40" rx="18" fill="url(#eg-s9goldact)" stroke="${OL}" stroke-width="3"/>${mono(60, 98, '〜する', 10, '#92400e')}${smug(60, 8)}`),
+  'sd|パーティション迷子': sprite('s9lane', `
+<rect x="10" y="22" width="100" height="88" fill="#fff" stroke="${OL}" stroke-width="2.5"/><path d="M43 22 v88 M76 22 v88 M10 36 h100" stroke="${OL}" stroke-width="2"/>
+${mono(26, 33, 'A', 9)}${mono(60, 33, 'B', 9)}${mono(93, 33, 'C', 9)}
+<rect x="30" y="58" width="60" height="26" rx="12" fill="#a7f3d0" stroke="${OL}" stroke-width="2.5"/>${evil(70, 5, '#fff')}${mono(60, 102, '?', 12, '#059669')}`),
+  'sd|抽象度ちぐはぐ': sprite('s9mix', `
+<rect x="16" y="30" width="54" height="40" rx="10" fill="#fde68a" stroke="${OL}" stroke-width="3"/><rect x="58" y="62" width="22" height="12" rx="5" fill="#93c5fd" stroke="${OL}" stroke-width="2"/>
+<rect x="84" y="62" width="22" height="12" rx="5" fill="#93c5fd" stroke="${OL}" stroke-width="2"/><rect x="70" y="80" width="22" height="12" rx="5" fill="#93c5fd" stroke="${OL}" stroke-width="2"/>
+${evil(46, 8, '#fff').replace(/cx="60"/g, 'cx="43"')}${mono(44, 104, '大', 12, '#92400e')}${mono(86, 106, '小', 9, '#1d4ed8')}`),
+  'sd|金のジョイン': gold('s9goldjoin', `
+<path d="M34 24 v38 M60 24 v38 M86 24 v38" stroke="${OL}" stroke-width="3"/><rect x="18" y="62" width="84" height="12" fill="url(#eg-s9goldjoin)" stroke="${OL}" stroke-width="3"/>
+<path d="M60 74 v24" stroke="${OL}" stroke-width="3"/>${smug(40, 6)}`),
+});

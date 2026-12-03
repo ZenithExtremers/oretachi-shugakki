@@ -63,7 +63,7 @@ for (const meta of subjects) {
       const ch = q.choices || g.sharedChoices;
       if (!ch || (subj.choicesIn ? !subj.choicesIn.includes(ch.length) : ch.length !== (subj.choices || 5))) err(w, `選択肢が${subj.choicesIn ? subj.choicesIn.join('か') : subj.choices || 5}つでない`);
       else if (new Set(ch.map((c) => (q.tableChoices || g.tableChoices ? norm(c) : c))).size !== ch.length) err(w, '選択肢に同じものがある');
-      const qsql = q.sql || ((q.lang || g.lang) === 'sql' && (q.tableChoices || g.tableChoices) ? q.code : null);
+      const qsql = q.sql || ((q.lang || g.lang) === 'sql' && (q.tableChoices ?? g.tableChoices) ? q.code : null);
       if (qsql && g.tables) {
         const got = checkSQL(w, g.tables, qsql, ch[q.answer]);
         if (got !== undefined) ch.forEach((c, i) => { if (i !== q.answer && norm(c) === norm(got)) err(w, `不正解の選択肢(${i})も実際の結果と同じ`); });

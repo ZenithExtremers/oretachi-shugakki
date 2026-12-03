@@ -1,6 +1,7 @@
 // ソフトウェア設計（sd）
 import groups from './groups.js';
 import l8 from './l8.js';
+import l9 from './l9.js';
 import lessons from './lessons.js';
 
 export default {
@@ -14,6 +15,7 @@ export default {
     6: '第06回 シーケンス図',
     7: '第07回 コミュニケーション図',
     8: '第08回 ステートマシン図',
+    9: '第09回 アクティビティ図',
   },
   types: {
     cloze: '文章の空欄補充',
@@ -31,5 +33,5 @@ export default {
     ],
   },
   lessons,
-  groups: [...groups, ...l8],
+  groups: [...groups, ...l8, ...l9],
 };

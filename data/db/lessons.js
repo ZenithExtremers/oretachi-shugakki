@@ -299,4 +299,66 @@ SELECT a.name, b.name AS jyoshi
       { q: 'JOIN の後に副問合せを書くときに必要なのは？', choices: ['別名', 'ORDER BY', 'DISTINCT', '何もいらない'], answer: 0, exp: 'AS 別名を付ける。' },
     ],
   },
+  // ---------- 第09回 ----------
+  {
+    id: 'db-L18', lecture: 9, title: 'SQL命令の種類と CREATE TABLE',
+    blocks: [
+      { table: { cols: ['種類', '役割', '命令'], rows: [
+        ['DDL（データ定義）', 'テーブルなどの構造を作る・変える・消す', 'CREATE TABLE・ALTER TABLE・DROP TABLE'],
+        ['DML（データ操作）', 'データを操作する', 'SELECT・INSERT・UPDATE・DELETE'],
+        ['DCL（データ制御）', 'アクセス権限を管理する', 'GRANT・REVOKE'],
+        ['TCL（トランザクション制御）', '処理のまとまりを制御する', 'COMMIT・ROLLBACK'],
+      ] } },
+      { code: code`
+CREATE TABLE products (
+   product_id INT PRIMARY KEY,
+   product_name VARCHAR(100) NOT NULL,
+   price INT DEFAULT 100,
+   created_at DATETIME
+);`, numbers: false },
+      { table: { cols: ['制約', '意味'], rows: [
+        ['PRIMARY KEY', '一意 ＆ NOT NULL。行の識別子'],
+        ['UNIQUE', '重複禁止（NULL は可）'],
+        ['NOT NULL', 'NULL 禁止（必須入力）'],
+        ['CHECK (条件式)', '条件を満たすデータだけ許可'],
+        ['DEFAULT 値', '省略したときに自動で入る値'],
+      ] } },
+    ],
+    questions: [
+      { q: 'GRANT・REVOKE はどの種類？', choices: ['DCL', 'DDL', 'DML', 'TCL'], answer: 0, exp: 'アクセス権限の管理。' },
+      { q: 'UNIQUE の列に NULL は入る？', choices: ['入る（何行でも）', '入らない', '1行だけ入る', '0 に変わる'], answer: 0, exp: 'NULL は重複とみなされない。' },
+      { q: 'DEFAULT のない列を INSERT で省略すると？', choices: ['NULL', '0', '空文字', 'エラー'], answer: 0, exp: 'NOT NULL の列ならエラー。' },
+    ],
+  },
+  {
+    id: 'db-L19', lecture: 9, title: '外部キー・DROP・ALTER',
+    blocks: [
+      '**外部キー（FOREIGN KEY）**：子テーブルの値が、親テーブルに存在する値だけであることを保証する（**参照整合性**）。',
+      { code: code`
+CREATE TABLE employees (
+   emp_id INT PRIMARY KEY,
+   dept_id INT,
+   FOREIGN KEY (dept_id)
+      REFERENCES departments(dept_id)
+      ON UPDATE CASCADE
+      ON DELETE SET NULL
+);`, numbers: false },
+      { table: { cols: ['動作', '親を変更・削除したとき'], rows: [
+        ['CASCADE', '子にも伝わる（一緒に変わる・消える）'],
+        ['SET NULL', '子の外部キーを NULL にする'],
+        ['RESTRICT（初期値）', '子がある限り禁止（エラー）'],
+        ['NO ACTION', 'RESTRICT とほぼ同じ'],
+      ] } },
+      { list: [
+        '**DROP TABLE 名前;**：構造もデータも完全に削除。元に戻せない。親子があるときは**子から先に**消す。',
+        '**ALTER TABLE 名前 ADD 列 型 [制約];**：列を追加。**DROP COLUMN 列;**：列を削除。',
+        '**ALTER TABLE 名前 ADD CONSTRAINT 制約名 内容;**：あとから制約を追加。',
+      ] },
+    ],
+    questions: [
+      { q: '親の行を削除したら子の外部キーを NULL にするのは？', choices: ['ON DELETE SET NULL', 'ON DELETE CASCADE', 'ON DELETE RESTRICT', 'NOT NULL'], answer: 0, exp: 'CASCADE だと子の行も消える。' },
+      { q: '存在しない部署 ID で社員を INSERT すると？', choices: ['エラー', '部署が自動で作られる', 'NULL になる', '問題なく入る'], answer: 0, exp: '参照整合性に違反する。' },
+      { q: '親子のテーブルを DROP する順は？', choices: ['子 → 親', '親 → 子', 'どちらでも'], answer: 0, exp: '参照されている親は先に消せないことがある。' },
+    ],
+  },
 ];
