@@ -579,7 +579,7 @@ export function makeRPG(ctx) {
           if (x.kind === 'last') { const L = LAST[r.subj], sv = starsOf(`${r.subj}-last-0`)[mapDiff]; return `<button class="rp-midspot rp-lastspot${x.done ? ' done' : ''}" style="top:${top}px" data-rp="last" ${x.open ? '' : 'disabled'}>
             <span class="c">${x.open ? LAST_ART[L.art] : '🔒'}</span><b>👑 ラスボス</b><small>${esc(L.title)}${x.done ? ` <i class="rp-stars">${starTxt(sv)}</i>` : ''}</small></button>`; }
           if (x.kind === 'mid') { const M = MID[r.subj], sv = starsOf(`${r.subj}-mid-0`)[mapDiff]; return `<button class="rp-midspot${x.done ? ' done' : ''}" style="top:${top}px" data-rp="mid" ${x.open ? '' : 'disabled'}>
-            <span class="c">${x.open ? MID_ART[M.foes[M.foes.length - 1].art] : M.hidden ? '❔' : '🔒'}</span><b>${M.hidden ? '隠しボス' : '中間ボス'}</b><small>${M.hidden && !x.open ? `★を${M.need}こ集めると…（${chStars(r.subj)[0]}/${M.need}）` : esc(M.title)}${x.done ? ` <i class="rp-stars">${starTxt(sv)}</i>` : ''}</small></button>`; }
+            <span class="c">${x.open ? MID_ART[M.foes[M.foes.length - 1].art] : M.hidden ? '❔' : '🔒'}</span><b>${M.hidden ? (x.open ? '隠しボス' : '？？？') : '中間ボス'}</b><small>${M.hidden && !x.open ? '？？？' : esc(M.title)}${x.done ? ` <i class="rp-stars">${starTxt(sv)}</i>` : ''}</small></button>`; }
           const isHere = x === here;
           const boss = x.n === bossOf(r.subj);
           const sv = starsOf(`${r.subj}-${x.k}-${x.n}`)[mapDiff];
@@ -779,7 +779,7 @@ export function makeRPG(ctx) {
     const c = CHARS[id];
     if (!c.limited && c.gacha && c.gacha !== 'all') return `${c.gacha === 'toeic' ? 'TOEIC ガチャ' : c.gacha === 'menkyo' ? '免許ガチャ' : c.gacha === 'uchu' ? '宇宙ガチャ' : '秋学期ガチャ'}（${RAR[c.rar]}${c.rar === 4 ? '・限定' : ''}）`;
     if (c.limited === 'last') { const sj = Object.keys(LAST).find((k) => LAST[k].reward === id); return `ラスボス「${LAST[sj].title}」を★3でクリア`; }
-    if (c.limited === 'mid') { const sj = Object.keys(MID).find((k) => MID[k].reward === id); return MID[sj].hidden ? `隠しボス「${MID[sj].title}」を★3でクリア（${CHAPTERS.find((x) => x.id === sj)?.name}の★を${MID[sj].need}こ集めると現れる）` : `中間ボス「${MID[sj].title}」を★3でクリア`; }
+    if (c.limited === 'mid') { const sj = Object.keys(MID).find((k) => MID[k].reward === id); return MID[sj].hidden ? `${CHAPTERS.find((x) => x.id === sj)?.name}のどこかにいる隠しボスを★3でクリア（出し方はひみつ）` : `中間ボス「${MID[sj].title}」を★3でクリア`; }
     if (c.limited) return `${CHAPTERS.find((x) => x.id === c.limited)?.name || ''} の章の★集め（50%）`;
     return c.rar === 4 ? 'どのガチャでもまれに出る（★★★★）' : `秋学期ガチャ（${RAR[c.rar]}）`;
   }
