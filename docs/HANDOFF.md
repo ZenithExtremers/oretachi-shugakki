@@ -28,7 +28,7 @@
 - 第9・10回の資料（v4.23.2）は教科書のような文章形式。複数ファイルのプログラム（kazuate・Account.h）は実行チェックなしの「動作の説明」の問題にした
 - DB の SQL は tools/verify.mjs が MariaDB で実行して確かめる（apt で mariadb-server を入れて mysqld_safe で起動）。DDL を含む問題は q.sql に DROP TABLE IF EXISTS を付けた実行用 SQL を入れる。q.tableChoices: false で、出力グループ内でも文章の選択肢にできる
 - 設計のアクティビティ図は data/uml.js の activity()
-- 太陽系（taiyo, v4.24.0）：data/taiyo（4択240問）。冒険は第8章で nsOf=3（1回3ステージ＋ボス、★は1難易度96・合計288）。ラスボス LAST.taiyo（灼熱王ソル、仕掛け flare＝まちがえ続けるほど反撃×1.3→最大×2.2、正解でリセット）。隠しボスは MID.taiyo（hidden: true, need: 248＝冥王星の公転年数、3難易度の★の合計で出現、hpM/atkM で強さ）。報酬 sol（スキル solar）・pluto（スキル charon）・★集め hoshimeguri（スキル pinball）
+- 太陽系（taiyo, v4.24.0）：data/taiyo（4択240問）。冒険は第8章で nsOf=3（1回3ステージ＋ボス、★は1難易度96・合計288）。ラスボス LAST.taiyo（灼熱王ソル、仕掛け flare＝まちがえ続けるほど反撃×1.3→最大×2.2、正解でリセット）。隠しボスは MID.taiyo（hidden: true, need: 248＝冥王星の公転年数、3難易度の★の合計で出現、hpM/atkM で強さ）。報酬 sol（スキル solar）・pluto（スキル charon）・★集め hoshimeguri（スキル pinball）。方針：隠しボスの冥王星は太陽（ラスボス）より弱いままにする（「太陽様にかなうわけがない」）
 - docs/IDEAS.md：あとでやる案・保留リスト・バランスの基準
 
 ## 宇宙知識（v4.17.0 で追加）
