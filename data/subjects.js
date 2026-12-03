@@ -65,4 +65,13 @@ export default [
     color: '#4338ca',
     module: './uchu/index.js',
   },
+  {
+    id: 'taiyo',
+    name: '太陽系',
+    short: '太陽系',
+    mark: '太陽',
+    sub: '水星から海王星・太陽系の果てまで ・ 4択',
+    color: '#ea580c',
+    module: './taiyo/index.js',
+  },
 ];

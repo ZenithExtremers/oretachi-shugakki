@@ -1072,3 +1072,61 @@ ${eyes(58)}<path d="M54 70 q6 5 12 0" stroke="${OL}" stroke-width="2.5" fill="no
 <rect x="44" y="52" width="32" height="8" rx="4" fill="#fb923c" stroke="${OL}" stroke-width="2"/><path d="M54 66 q6 3 12 0" stroke="${OL}" stroke-width="2" fill="none"/>
 <g transform="translate(84 80) rotate(-30)"><rect x="-4" y="-18" width="10" height="30" rx="3" fill="url(#gd-asteroid)" stroke="${OL}" stroke-width="2"/></g>`),
 });
+
+// ===== 太陽系の章（v4.24）=====
+// ⑤ ラスボス「灼熱王ソル」：燃えるコロナの冠、黒点の目、プロミネンスの腕
+const sol = lframe('s', '#fff7ad', '#c2410c', `
+<g fill="#fde047" opacity=".9">${Array.from({ length: 16 }, (_, i) => { const a = (i / 16) * Math.PI * 2, r1 = 50, r2 = i % 2 ? 70 : 78; return `<path d="M${80 + Math.cos(a - 0.12) * r1} ${82 + Math.sin(a - 0.12) * r1} L${80 + Math.cos(a) * r2} ${82 + Math.sin(a) * r2} L${80 + Math.cos(a + 0.12) * r1} ${82 + Math.sin(a + 0.12) * r1}z"/>`; }).join('')}</g>
+<circle cx="80" cy="82" r="50" fill="#f97316" stroke="#7c2d12" stroke-width="3"/>
+<circle cx="80" cy="82" r="40" fill="#fb923c" opacity=".8"/>
+<path d="M30 112 q-14 -30 6 -46 q10 20 2 34" fill="none" stroke="#ef4444" stroke-width="6" stroke-linecap="round"/><path d="M130 112 q14 -30 -6 -46 q-10 20 -2 34" fill="none" stroke="#ef4444" stroke-width="6" stroke-linecap="round"/>
+<circle cx="64" cy="78" r="9" fill="#1c1917"/><circle cx="96" cy="78" r="9" fill="#1c1917"/><circle cx="66" cy="76" r="3" fill="#fde047"/><circle cx="98" cy="76" r="3" fill="#fde047"/>
+<path d="M52 66 l18 6 M108 66 l-18 6" stroke="#7c2d12" stroke-width="4" stroke-linecap="round"/>
+<path d="M62 98 q18 12 36 0 q-18 6 -36 0z" fill="#7f1d1d" stroke="#7c2d12" stroke-width="2"/>
+${lcrown(80, 34, 0.85, 's')}`);
+// ⑤' 仲間になったソル：やわらかい金の光、にっこり
+const solAlly = lframe('sa', '#fffbeb', '#f59e0b', `
+<g fill="#fef08a">${Array.from({ length: 12 }, (_, i) => { const a = (i / 12) * Math.PI * 2; return `<circle cx="${80 + Math.cos(a) * 64}" cy="${82 + Math.sin(a) * 64}" r="7"/>`; }).join('')}</g>
+<circle cx="80" cy="82" r="50" fill="#fbbf24" stroke="#b45309" stroke-width="3"/>
+<path d="M60 76 q6 -7 12 0 M88 76 q6 -7 12 0" stroke="#78350f" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<ellipse cx="56" cy="92" rx="7" ry="4" fill="#fb7185" opacity=".5"/><ellipse cx="104" cy="92" rx="7" ry="4" fill="#fb7185" opacity=".5"/>
+<path d="M66 96 q14 12 28 0" stroke="#78350f" stroke-width="3" fill="none" stroke-linecap="round"/>`);
+// 冥界の王プルート（仲間の姿）：ハートの紋章の小さな氷の王
+const plutoAlly = lframe('pa', '#e0e7ff', '#334155', `
+<g fill="#fff">${[[24, 34], [136, 30], [30, 126], [128, 120], [70, 20]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.8"/>`).join('')}</g>
+<circle cx="120" cy="48" r="16" fill="#94a3b8" stroke="#1e293b" stroke-width="2.5"/>
+<circle cx="76" cy="88" r="44" fill="#d6c3a5" stroke="#1e293b" stroke-width="3"/>
+<path d="M62 92 q-10 -14 2 -20 q8 -2 12 6 q4 -8 12 -6 q12 6 2 20 q-8 10 -14 16 q-6 -6 -14 -16z" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+<path d="M54 74 q6 -6 12 0 M86 74 q6 -6 12 0" stroke="#1e293b" stroke-width="3" fill="none" stroke-linecap="round"/>
+${lcrown(76, 40, 0.7, 'pa')}`);
+Object.assign(LAST_ART, { sol });
+Object.assign(CHAR_ART, { sol: solAlly, pluto: plutoAlly,
+  // ほしめぐり号（章の★集めの仲間 ★★★）：スイングバイで惑星をめぐる、まるい探査機
+  hoshimeguri: wrap('hoshimeguri', '#fed7aa', '#c2410c', `
+<path d="M10 92 q50 -60 100 -40" stroke="#fde68a" stroke-width="3" fill="none" stroke-dasharray="5 5"/>
+<circle cx="96" cy="30" r="9" fill="#60a5fa" stroke="${OL}" stroke-width="2.5"/><circle cx="20" cy="94" r="7" fill="#f97316" stroke="${OL}" stroke-width="2.5"/>
+<rect x="14" y="56" width="22" height="14" fill="#1d4ed8" stroke="${OL}" stroke-width="2.5"/><rect x="84" y="56" width="22" height="14" fill="#1d4ed8" stroke="${OL}" stroke-width="2.5"/>
+<circle cx="60" cy="64" r="26" fill="url(#gd-hoshimeguri)" stroke="${OL}" stroke-width="3"/><path d="M60 38 v-12" stroke="${OL}" stroke-width="3"/><circle cx="60" cy="24" r="4" fill="#ef4444" stroke="${OL}" stroke-width="2"/>
+<circle cx="60" cy="62" r="13" fill="#e0f2fe" stroke="${OL}" stroke-width="2.5"/><circle cx="55" cy="61" r="2.6" fill="${OL}"/><circle cx="65" cy="61" r="2.6" fill="${OL}"/><path d="M56 67 q4 3 8 0" stroke="${OL}" stroke-width="2" fill="none" stroke-linecap="round"/>`),
+});
+// 隠しボス「冥界の王プルート」の連戦：衛星ニクス・ヒドラ・カロン → 冥王星
+Object.assign(MID_ART, {
+  nix: wrap('nix', '#c7d2fe', '#1e1b4b', `
+<circle cx="60" cy="64" r="28" fill="#475569" stroke="${OL}" stroke-width="3"/><path d="M38 52 q22 -10 44 0" fill="#1e1b4b" opacity=".6"/>
+${eyes(60, '#a5b4fc')}<path d="M52 74 q8 4 16 0" stroke="${OL}" stroke-width="2.5" fill="none"/>
+<g fill="#e0e7ff">${[[18, 24], [100, 20], [104, 94]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2"/>`).join('')}</g>`),
+  hydra: wrap('hydra', '#bbf7d0', '#14532d', `
+${[[30, 40], [60, 28], [90, 40]].map(([x, y]) => `<path d="M60 100 q${(x - 60) * 0.4} -30 ${x - 60} ${y - 100}" stroke="#15803d" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="11" fill="#22c55e" stroke="${OL}" stroke-width="2.5"/><path d="M${x - 6} ${y - 2} l4 2 M${x + 6} ${y - 2} l-4 2" stroke="${OL}" stroke-width="2.5" stroke-linecap="round"/><path d="M${x - 4} ${y + 5} l2 2 l2 -2 l2 2 l2 -2" stroke="${OL}" stroke-width="1.5" fill="none"/>`).join('')}
+<ellipse cx="60" cy="104" rx="26" ry="10" fill="#166534" stroke="${OL}" stroke-width="3"/>`),
+  charon: wrap('charon', '#e2e8f0', '#334155', `
+<path d="M14 92 q20 -8 40 0 q20 8 40 0 q8 -2 14 0" stroke="#64748b" stroke-width="5" fill="none"/>
+<path d="M30 86 h60 l-8 12 h-44z" fill="#57534e" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/>
+<path d="M46 86 q-4 -40 14 -46 q18 6 14 46z" fill="#1e293b" stroke="${OL}" stroke-width="3"/><circle cx="60" cy="50" r="12" fill="#94a3b8" stroke="${OL}" stroke-width="2.5"/>
+<path d="M54 50 l4 1 M66 50 l-4 1" stroke="#fde047" stroke-width="3" stroke-linecap="round"/><path d="M84 30 l-10 60" stroke="#a16207" stroke-width="4"/>`),
+  pluto: wrap('pluto', '#e0e7ff', '#0f172a', `
+<g fill="#fff">${[[16, 22], [104, 18], [108, 100], [12, 96]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.8"/>`).join('')}</g>
+<circle cx="60" cy="66" r="36" fill="#d6c3a5" stroke="${OL}" stroke-width="3"/>
+<path d="M46 72 q-9 -12 2 -17 q7 -2 11 5 q4 -7 11 -5 q11 5 2 17 q-7 9 -13 14 q-6 -5 -13 -14z" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+<path d="M36 52 q24 -12 48 0" fill="none" stroke="#78716c" stroke-width="2"/>
+${eyes(56, '#7c3aed')}<path d="M24 34 l-4 -14 l12 8 l6 -12 l6 12 l12 -8 l-4 14z" fill="url(#gd-pluto)" stroke="${OL}" stroke-width="2" stroke-linejoin="round" transform="translate(16 0)"/>`),
+});
