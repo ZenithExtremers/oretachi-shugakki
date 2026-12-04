@@ -117,7 +117,10 @@ export const CHARS = {
   ryu: { name: 'リュウ', icon: '🐉', rar: 3, subj: 'all', hp: 120, atk: 30, skill: { kind: 'dmg', pow: 5, cost: 5, name: 'りゅうのいぶき' } },
 };
 for (const [id, p] of Object.entries(CHAR_PROF)) if (CHARS[id] && !CHARS[id].prof) CHARS[id].prof = p; // 仲間の説明文
-const subjLabel = (c) => { const id = c && CHARS[c.id]?.subjLabel ? c.id : null; if (c?.subjLabel || id) return c.subjLabel || CHARS[id].subjLabel; return c.subj == null ? 'なし' : c.subj === 'all' ? 'ぜんぶ' : (SUBJ.find((x) => x[0] === c.subj) || [, c.subj])[1]; };
+// 宇宙知識と太陽系は同じ「宇宙」カテゴリ：どちらが得意な仲間も、両方の章で得意（×1.3）になる
+const SPACE = new Set(['uchu', 'taiyo']);
+const subjHit = (a, b) => a === b || (SPACE.has(a) && SPACE.has(b));
+const subjLabel = (c) => { const id = c && CHARS[c.id]?.subjLabel ? c.id : null; if (c?.subjLabel || id) return c.subjLabel || CHARS[id].subjLabel; return c.subj == null ? 'なし' : c.subj === 'all' ? 'ぜんぶ' : SPACE.has(c.subj) ? '宇宙（宇宙知識・太陽系）' : (SUBJ.find((x) => x[0] === c.subj) || [, c.subj])[1]; };
 
 const HERO = { name: '主人公', hp: 100, atk: 20, skill: { kind: 'hint', pow: 2, cost: 4, name: 'ひとさし指のひらめき' } };
 // Lv.50・100・150 になるたびのステータスの倍率。Lv.150 で「同じレベルのリュウ（得意ぜんぶ×1.2込み）」の1.1倍になるように3段階でそろえる
@@ -413,7 +416,7 @@ export function makeRPG(ctx) {
   const SKW = { dmg: 25, heal: 120, time: 5, guard: 18, hint: 50, healguard: 160, charge: 90, nuke: 32, stardust: 30, native: 45, speedread: 40, traffic: 45, horizon: 40, chaos: 70, harmony: 160, belt: 40, coin: 6, reflect: 40, drain: 32, memory: 45, roots: 40, halfcharge: 75, weaken: 12, dot: 30, revive: 55, expup: 8, shield: 30, rollback: 50, copy: 40, poly: 35, triple: 30, homeo: 45, inertia: 40, solar: 70, charon: 40, pinball: 45 };
   function power(id, subj = R().subj) {
     const m = member(id), k = m.skill;
-    const bonus = m.bonus ? m.bonus[subj] ?? m.bonus.other : m.subj === subj ? 1.3 : m.subj === 'all' ? 1.2 : 1;
+    const bonus = m.bonus ? m.bonus[subj] ?? m.bonus.other : subjHit(m.subj, subj) ? 1.3 : m.subj === 'all' ? 1.2 : 1;
     const sk = (k.kind === 'hint' ? SKW.hint : SKW[k.kind] * k.pow) * (3 / k.cost) * (1 + (m.lv - 1) * 0.05);
     return Math.round(m.hp / 2 + m.atk * 5 * bonus + sk);
   }
@@ -1285,7 +1288,7 @@ export function makeRPG(ctx) {
     bgm.play(boss ? 'boss' : 'battle');
 
     const LB2 = isRev || isMid || isLast ? 1 : lecBonus(subj, String(lec)); // 本編の成果ボーナス
-    const atkOf = (x) => LB2 * x.atk * (x.bonus ? x.bonus[subj] ?? x.bonus.other : x.subj === subj ? 1.3 : x.subj === 'all' ? 1.2 : 1); // 得意科目 ×1.3（ノイズキングは章ごとの倍率）
+    const atkOf = (x) => LB2 * x.atk * (x.bonus ? x.bonus[subj] ?? x.bonus.other : subjHit(x.subj, subj) ? 1.3 : x.subj === 'all' ? 1.2 : 1); // 得意科目 ×1.3（ノイズキングは章ごとの倍率）
     const partyAtk = () => t.reduce((a, x) => a + atkOf(x), 0);
 
     const left = () => st.active.filter((i) => foes[i].cur > 0).length + st.waves.slice(st.wave + 1).reduce((a, w) => a + w.length, 0);
