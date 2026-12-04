@@ -1,5 +1,5 @@
 // ソフトウェア設計の問題で使う UML 図（講義の例題・確認クイズをもとに作図）
-import { usecase, classDiagram, sequence, communication, stateMachine, activity } from '../uml.js';
+import { usecase, classDiagram, sequence, communication, stateMachine, activity, packageDiagram } from '../uml.js';
 
 // 図書館システムのユースケース図
 export const ucLibrary = usecase({
@@ -294,5 +294,67 @@ export const adOrder = activity({
     { pts: [[395, 409], [395, 450], [482, 450]] },
     { pts: [[617, 409], [617, 450], [518, 450]] },
     { pts: [[500, 464], [500, 483]] },
+  ],
+});
+
+// パッケージ図：図書館システムを4つのパッケージに分けた例（第10回の冒頭の図をもとに作図）
+export const pdLib = packageDiagram({
+  w: 680, h: 370,
+  pkgs: [
+    { x: 10, y: 20, w: 150, h: 200, name: 'ui', classes: [{ x: 25, y: 70, w: 120, label: '貸出画面' }, { x: 25, y: 140, w: 120, label: '返却画面' }] },
+    { x: 230, y: 20, w: 160, h: 200, name: 'service', classes: [{ x: 245, y: 70, w: 130, label: '貸出管理' }, { x: 245, y: 140, w: 130, label: '返却管理' }] },
+    { x: 470, y: 20, w: 200, h: 200, name: 'domain', classes: [{ x: 485, y: 60, w: 170, label: '会員' }, { x: 485, y: 110, w: 170, label: '本' }, { x: 485, y: 160, w: 170, label: '貸出記録' }] },
+    { x: 230, y: 260, w: 160, h: 80, name: 'notice', classes: [{ x: 245, y: 290, w: 130, label: '延滞通知' }] },
+  ],
+  deps: [
+    { pts: [[160, 130], [230, 130]] },
+    { pts: [[390, 130], [470, 130]] },
+    { pts: [[390, 310], [570, 310], [570, 238]] },
+  ],
+});
+
+// パッケージ図：依存関係と影響範囲を読む練習（第10回 確認クイズ①をもとに作図）
+export const pdQuiz = packageDiagram({
+  w: 600, h: 250,
+  pkgs: [
+    { x: 10, y: 30, w: 100, h: 50, name: 'app' }, { x: 150, y: 30, w: 100, h: 50, name: 'ui' },
+    { x: 290, y: 30, w: 110, h: 50, name: 'service' }, { x: 470, y: 30, w: 110, h: 50, name: 'domain' },
+    { x: 380, y: 170, w: 100, h: 50, name: 'util' },
+  ],
+  deps: [
+    { pts: [[110, 73], [150, 73]] }, { pts: [[250, 73], [290, 73]] }, { pts: [[400, 73], [470, 73]] },
+    { pts: [[345, 98], [405, 170]] }, { pts: [[525, 98], [455, 170]] },
+  ],
+});
+
+// パッケージ図：双方向の依存（第10回 例題の Before）
+export const pdBefore = packageDiagram({
+  w: 680, h: 230,
+  pkgs: [
+    { x: 10, y: 20, w: 200, h: 150, name: 'ui', classes: [{ x: 25, y: 60, w: 170, label: '貸出画面' }, { x: 25, y: 115, w: 170, label: '貸出フォーム' }] },
+    { x: 300, y: 20, w: 150, h: 150, name: 'service', classes: [{ x: 315, y: 85, w: 120, label: '貸出管理' }] },
+    { x: 520, y: 20, w: 150, h: 170, name: 'domain', classes: [{ x: 535, y: 55, w: 120, label: '会員' }, { x: 535, y: 105, w: 120, label: '本' }, { x: 535, y: 155, w: 120, label: '貸出記録' }] },
+  ],
+  deps: [
+    { pts: [[210, 70], [300, 70]] },
+    { pts: [[300, 150], [210, 150]] },
+    { pts: [[450, 100], [520, 100]] },
+  ],
+});
+
+// パッケージ図：貸出フォームを form に切り出したあと（第10回 例題の After）
+export const pdAfter = packageDiagram({
+  w: 680, h: 320,
+  pkgs: [
+    { x: 10, y: 20, w: 200, h: 110, name: 'ui', classes: [{ x: 25, y: 70, w: 170, label: '貸出画面' }] },
+    { x: 300, y: 20, w: 150, h: 110, name: 'service', classes: [{ x: 315, y: 70, w: 120, label: '貸出管理' }] },
+    { x: 520, y: 20, w: 150, h: 170, name: 'domain', classes: [{ x: 535, y: 55, w: 120, label: '会員' }, { x: 535, y: 105, w: 120, label: '本' }, { x: 535, y: 155, w: 120, label: '貸出記録' }] },
+    { x: 150, y: 210, w: 200, h: 80, name: 'form', classes: [{ x: 165, y: 245, w: 170, label: '貸出フォーム' }] },
+  ],
+  deps: [
+    { pts: [[210, 85], [300, 85]] },
+    { pts: [[60, 148], [60, 265], [150, 265]] },
+    { pts: [[375, 148], [320, 228]] },
+    { pts: [[450, 85], [520, 85]] },
   ],
 });

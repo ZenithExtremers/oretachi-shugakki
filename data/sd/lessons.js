@@ -1,5 +1,5 @@
 // ソフトウェア設計 基礎コース（レッスン形式）
-import { ucLibrary, cdCompany, cdAccount, cdOrder, odClass, sqSearch, cmLend, smBook, adTicket, adReturn } from './diagrams.js';
+import { ucLibrary, cdCompany, cdAccount, cdOrder, odClass, sqSearch, cmLend, smBook, adTicket, adReturn, pdLib, pdBefore, pdAfter } from './diagrams.js';
 
 export default [
   {
@@ -277,6 +277,41 @@ export default [
       { q: '上の図で延滞料を記録するのは？', choices: ['システム', '司書', '会員'], answer: 0, exp: 'システムのパーティションにある。' },
       { q: '「1000円以上」のガードの対は？', choices: ['[1000円未満]', '[1000円より少ない]', '[1000円以下]'], answer: 0, exp: '以上／未満で全ケースを網羅。' },
       { q: 'やり直しの矢印の戻り先は？', choices: ['マージ', '開始ノード', '終了ノード'], answer: 0, exp: '開始ノードには戻さない。' },
+    ],
+  },
+  // ---------- 第10回 ----------
+  {
+    id: 'sd-L17', lecture: 10, title: 'パッケージ図を読む',
+    blocks: [
+      'クラスなどを**まとまり（パッケージ）**に分け、まとまり同士の**依存関係**を描く図。クラス図の上に描く「地図」で、**変更の影響範囲**を見積もるのに使う。',
+      { svg: pdLib },
+      { table: { cols: ['記号', '読み方'], rows: [
+        ['タブ付きの箱', 'パッケージ。中の要素は domain::本 のように書ける'],
+        ['破線＋開いた矢印 A → B', '① 向きに読む：A は B を使う'],
+        ['（同じ矢印を逆向きに）', '② B が変わると A が影響を受ける可能性がある'],
+      ] } },
+      { note: '影響範囲は、変更するパッケージから矢印を**逆向き**にたどる。たどって元に戻れる（双方向・循環）なら要注意。' },
+    ],
+    questions: [
+      { q: '上の図で domain を変えると影響しうるのは？', choices: ['service・notice・ui', 'service だけ', 'どこにも影響しない'], answer: 0, exp: '逆向きにたどる。' },
+      { q: '依存関係の線は？', choices: ['破線＋開いた矢印', '実線＋白い三角', '二重線'], answer: 0, exp: '実線は使わない。' },
+      { q: 'domain の Order クラスの書き方は？', choices: ['domain::Order', 'Order::domain', 'Order.domain'], answer: 0, exp: 'パッケージ名が先。' },
+    ],
+  },
+  {
+    id: 'sd-L18', lecture: 10, title: '双方向の依存をなくす',
+    blocks: [
+      'クラス A が B を使うなら、**A のパッケージ → B のパッケージ**。誘導可能性が双方向なら、パッケージの依存も双方向になる。',
+      { svg: pdBefore },
+      '双方向・循環は、一部の変更の影響が広く及ぶ**変更に弱い**構造。解消のしかたは2つ。',
+      { list: ['**統合**：使い合うクラスを1つのパッケージに集める。ただしパッケージが大きくなり、再利用しにくい。', '**切り出し**：原因のクラスを新しいパッケージへ移す（下の図は貸出フォームを form へ）。'] },
+      { svg: pdAfter },
+      '描く5ステップ：**① クラス図を用意 → ② 役割でグループに分ける → ③ 依存を引く → ④ 双方向・循環を探す → ⑤ 統合か切り出しで解消**',
+    ],
+    questions: [
+      { q: '上の Before の問題点は？', choices: ['ui と service が双方向', 'domain が使われていない', 'パッケージが少ない'], answer: 0, exp: '貸出管理が ui の貸出フォームを読んでいた。' },
+      { q: '原因のクラスを新しいパッケージへ移す方法は？', choices: ['切り出し', '統合', '継承'], answer: 0, exp: '貸出フォームを form へ。' },
+      { q: '統合の弱点は？', choices: ['パッケージが大きくなる', '依存が増える', '図が描けない'], answer: 0, exp: '再利用や把握が難しくなる。' },
     ],
   },
 ];

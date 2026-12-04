@@ -248,3 +248,24 @@ export function activity(d) {
   }
   return wrap(d.w, d.h, body);
 }
+
+// パッケージ図（第10回）
+// pkgs：[{ x, y, w, h, name, classes: [{ x, y, w, label }] }]（y はタブの上端、h は本体の高さ）
+// deps：依存関係 [{ pts }]（破線＋開いた矢印）。assoc：クラスの関連 [{ pts }]（実線＋開いた矢印）
+export function packageDiagram(d) {
+  let body = '';
+  for (const p of d.pkgs) {
+    const tw = Math.max(64, p.name.length * 9 + 20);
+    body += `<rect x="${p.x}" y="${p.y}" width="${tw}" height="18" fill="#fff" stroke="#111" stroke-width="1.3"/>`;
+    body += `<rect x="${p.x}" y="${p.y + 18}" width="${p.w}" height="${p.h}" fill="#fff" stroke="#111" stroke-width="1.3"/>`;
+    body += text(p.x + tw / 2, p.y + 14, p.name, { size: 13, weight: 700 });
+    for (const c of p.classes || []) {
+      body += `<rect x="${c.x}" y="${c.y}" width="${c.w}" height="30" fill="#fff" stroke="#111" stroke-width="1.2"/>`;
+      body += text(c.x + c.w / 2, c.y + 20, c.label, { size: 13 });
+    }
+  }
+  const poly = (pts, o) => pts.slice(0, -1).map((p, i) => line(p[0], p[1], pts[i + 1][0], pts[i + 1][1], { ...o, end: i === pts.length - 2 ? 'u-open' : undefined })).join('');
+  for (const e of d.deps || []) body += poly(e.pts, { dash: true });
+  for (const e of d.assoc || []) body += poly(e.pts, {});
+  return wrap(d.w, d.h, body);
+}

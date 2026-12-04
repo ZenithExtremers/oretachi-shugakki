@@ -2,6 +2,7 @@
 import groups from './groups.js';
 import l8 from './l8.js';
 import l9 from './l9.js';
+import l10 from './l10.js';
 import lessons from './lessons.js';
 
 export default {
@@ -17,6 +18,7 @@ export default {
     7: '第07回 副問合せ',
     8: '第08回 テーブルの結合',
     9: '第09回 テーブルの作成・支援機能',
+    10: '第10回 テーブルの設計と正規化',
   },
   types: {
     cloze: '文章の空欄補充',
@@ -35,5 +37,5 @@ export default {
     ],
   },
   lessons,
-  groups: [...groups, ...l8, ...l9],
+  groups: [...groups, ...l8, ...l9, ...l10],
 };

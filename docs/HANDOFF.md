@@ -1,6 +1,6 @@
 # 引き継ぎメモ（新しいチャットで最初に読む）
 
-最終更新：2026-12-02（v4.24.3）
+最終更新：2026-12-02（v4.24.4）
 
 ## 基本
 - リポジトリ：ZenithExtremers/oretachi-shugakki、作業ブランチ `ccr-166814dd-wt64cg`（ここにだけ push）
@@ -11,7 +11,7 @@
 - 返事は日本語で短く
 - 新機能や見た目を変えるときは、先に選択式で質問する（質問の中身は選択肢の説明に書く。質問の前に書いた文章はユーザーに見えない）。素材の追加だけなら質問なし
 - docs/IDEAS.md のメモにある案は「アプデして」と言われてから実装
-- 変更のたびに：data/patchnotes.js の先頭に追加（先頭のバージョンがアプリのバージョン）、sw.js の CACHE を1つ上げる（今は oretachi-v123）、390px 幅で Playwright 確認、コミットして push
+- 変更のたびに：data/patchnotes.js の先頭に追加（先頭のバージョンがアプリのバージョン）、sw.js の CACHE を1つ上げる（今は oretachi-v124）、390px 幅で Playwright 確認、コミットして push
 - バージョン：左＝大きな節目、真ん中＝機能の追加、右＝小さな修正
 - ユーザーの個人情報は使わない。キャラ・ロゴ・歌詞など既存作品のものは使わず、すべてオリジナル
 - 強さの調整の基準：全員 Lv.50（★1・★2 は上限）、得意なし、正答率 80〜90%、ゲキムズ。結果を伝えるときは主人公 Lv・仲間 Lv・正答率・難易度を必ず書く。Lv.150 の主人公に合わせて敵を強くしない
@@ -24,10 +24,10 @@
 - enemies.js・enemies-stage.js：敵のデータ
 - data/<科目>/：問題・基礎コース。data/subjects.js に試験日（C/C++ 1/15・DB 1/6・設計 1/7）
 - history.js・history-map.js・data/history/：歴史ゲーム
-- C/C++ の講義は第1〜6・8・9・10回（第7回の資料はまだない）。DB は第2〜9回（第1回なし）、設計は第1・2・4〜9回（第3回は見学のため講義なし）。回を足すときは：問題 l<回>.js＋index.js の lectures/groups、基礎コース lessons.js、単語帳 hima-words.js（＋RIVALS）、敵 enemies.js（lec 2体・boss）と enemies-stage.js（2ステージ×3体）、enemyart.js の絵
+- C/C++ の講義は第1〜6・8・9・10回（第7回の資料はまだない）。DB は第2〜10回（第1回はガイダンス・環境構築で問題なし）、設計は第1・2・4〜10回（第3回は見学のため講義なし）。C/C++ の第7回は資料なし。回を足すときは：問題 l<回>.js＋index.js の lectures/groups、基礎コース lessons.js、単語帳 hima-words.js（＋RIVALS）、敵 enemies.js（lec 2体・boss）と enemies-stage.js（2ステージ×3体）、enemyart.js の絵
 - 第9・10回の資料（v4.23.2）は教科書のような文章形式。複数ファイルのプログラム（kazuate・Account.h）は実行チェックなしの「動作の説明」の問題にした
 - DB の SQL は tools/verify.mjs が MariaDB で実行して確かめる（apt で mariadb-server を入れて mysqld_safe で起動）。DDL を含む問題は q.sql に DROP TABLE IF EXISTS を付けた実行用 SQL を入れる。q.tableChoices: false で、出力グループ内でも文章の選択肢にできる
-- 設計のアクティビティ図は data/uml.js の activity()
+- 設計のアクティビティ図は data/uml.js の activity()、パッケージ図は packageDiagram()
 - 太陽系（taiyo, v4.24.0）：data/taiyo（4択240問）。冒険は第8章で nsOf=3（1回3ステージ＋ボス、★は1難易度96・合計288）。ラスボス LAST.taiyo（灼熱王ソル、仕掛け flare＝まちがえ続けるほど反撃×1.3→最大×2.2、正解でリセット）。隠しボスは MID.taiyo（hidden: true, need: 248＝冥王星の公転年数、3難易度の★の合計で出現、hpM/atkM で強さ）。報酬 sol（スキル solar）・pluto（スキル charon）・★集め hoshimeguri（スキル pinball）。隠しボスは現れるまで存在ごとかくす（hiddenKnown：★248到達・遭遇済み・仲間入りのどれか。それまでマップの枠・敵図鑑・仲間図鑑・仲間数に出さない。更新情報にも書かない）。得意科目は SPACE（uchu・taiyo）をひとまとめにして判定（subjHit）。方針：隠しボスの冥王星は太陽（ラスボス）より弱いままにする（「太陽様にかなうわけがない」）
 - docs/IDEAS.md：あとでやる案・保留リスト・バランスの基準
 
