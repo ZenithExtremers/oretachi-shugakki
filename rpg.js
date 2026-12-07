@@ -293,6 +293,10 @@ const CHAPTERS = [
   { id: 'doku', name: '毒と兵器', sub: '禁忌の兵器庫', color: '#7e22ce', extra: true },
 ];
 const MAIN_CH = CHAPTERS.filter((c) => !c.extra), EXTRA_CH = CHAPTERS.filter((c) => c.extra);
+// エクストラ章のゲキムズ：本編クリア後のさらに先（推奨 Lv.150〜ラスボス Lv.200）。敵の強さを×EX_GEKI、推奨レベルを表示
+const EX_GEKI = 1.9;
+const exRec = (subj, d, ci, last = false) => (CHAPTERS.find((c) => c.id === subj)?.extra && d === 2 ? (last ? 200 : 150 + Math.round((ci * 50) / 7 / 5) * 5) : 0);
+const recHTML = (lv) => (lv ? `<p class="rp-rec">推奨 <b>Lv.${lv}</b></p>` : '');
 const chNo = (id) => { const c = CHAPTERS.find((x) => x.id === id); if (!c) return ''; return c.extra ? `EX${EXTRA_CH.indexOf(c) + 1}` : `第${MAIN_CH.indexOf(c) + 1}章`; };
 // 章の★集めの報酬（★はノーマル・ハード・ゲキムズで別々に数え、難易度ごとに報酬がある。p はその難易度の全部の★に対する割合）
 // ハード・ゲキムズはコインが×1.8・×3、称号のかわりに💎。章限定の仲間がかぶったら💎×3
@@ -502,6 +506,8 @@ export function makeRPG(ctx) {
   const rewKey = (cid, d) => (d ? `${cid}#${d}` : cid); // ノーマルは前からのキーのまま
   const rewOf = (rw, d) => (!d ? rw : { ...rw, coins: rw.coins ? Math.round(rw.coins * DIFF[d].rew) : 0, title: false, mat: rw.title ? 3 : rw.mat, label: rw.title ? '💎結晶×3' : rw.coins ? `🪙${Math.round(rw.coins * DIFF[d].rew)}` : rw.label });
   // 隠しボスは、現れるまで存在ごとかくす（マップ・図鑑・仲間一覧に出さない）
+  // 報酬の仲間は主人公と同じレベルで仲間になる（上限が足りないぶんは上限開放を付けておく）
+  function joinAt(id) { const lv = Math.max(1, Math.min(LV_MAX, R().hero.lv)), base = RCAP[CHARS[id].rar] || 50; return { lv, exp: 0, lb: Math.max(0, lv - base) }; }
   function hiddenKnown(sj) { const M = MID[sj]; if (!M?.hidden) return true; const r = R(); return !!r.owned[M.reward] || !!r.zukan?.[`${sj}|${M.foes[M.foes.length - 1].name}`] || chStars(sj)[0] >= M.need; }
   const secretChar = (id) => { const sj = Object.keys(MID).find((k) => MID[k].hidden && MID[k].reward === id); return !!sj && !hiddenKnown(sj); };
   const visibleChars = () => Object.keys(CHARS).filter((id) => !secretChar(id));
@@ -524,7 +530,7 @@ export function makeRPG(ctx) {
     if (rw.food) { addFood(rw.food); got.push(`🌰${rw.food}`); }
     if (rw.ticket) { r.tickets = (r.tickets || 0) + rw.ticket; got.push('🎟️ガチャチケット'); }
     if (rw.mat) { r.mats = (r.mats || 0) + rw.mat; got.push(`${MAT.icon}${MAT.name}`); }
-    if (rw.char) { const id = Object.keys(CHARS).find((x) => CHARS[x].limited === cid); if (id && r.owned[id]) { r.mats = (r.mats || 0) + 3; got.push(`${CHARS[id].name}はもういるので ${MAT.icon}×3`); } else if (id) { r.owned[id] = { lv: Math.max(1, Math.min(RCAP[CHARS[id].rar] || 50, Math.floor(r.hero.lv / 2))), exp: 0 }; if (r.party.length < 3) r.party.push(id); got.push(`★★★${CHARS[id].name}（Lv.${r.owned[id].lv}）`); } } // 主人公のレベルの半分で仲間になる
+    if (rw.char) { const id = Object.keys(CHARS).find((x) => CHARS[x].limited === cid); if (id && r.owned[id]) { r.mats = (r.mats || 0) + 3; got.push(`${CHARS[id].name}はもういるので ${MAT.icon}×3`); } else if (id) { r.owned[id] = joinAt(id); if (r.party.length < 3) r.party.push(id); got.push(`★★★${CHARS[id].name}（Lv.${r.owned[id].lv}）`); } } // 主人公と同じレベルで仲間になる
     if (rw.title) { r.titles = [...new Set([...(r.titles || []), CH_TITLE[cid]])]; if (MAIN_CH.every((c) => r.titles.includes(CH_TITLE[c.id])) && !r.titles.includes(ALL_TITLE)) r.titles.push(ALL_TITLE); /* 秋学期の覇者は本編の章だけで決まる */ got.push(`称号「${CH_TITLE[cid]}」`); }
     save(); ctx.renderTop?.(); bgm.sfx(rw.char ? 'rare' : 'win');
     toast(`★の報酬：${got.join('・')} をゲット！`);
@@ -692,6 +698,7 @@ export function makeRPG(ctx) {
         <div class="rp-sfoes">${foes.slice(0, boss ? 1 : 8).map((f) => `<span class="${seen(f[0]) ? '' : 'unk'}">${seen(f[0]) ? f[1] : '？'}</span>`).join('')}${boss ? '' : '<span class="rare">🌟?</span>'}</div>
         <div class="rp-sbest">この難易度の記録 <i class="rp-stars">${starTxt(st[d])}</i>${d ? `　報酬×${DIFF[d].rew}` : ''}</div>
         ${(() => { const rn = r.runs?.[`${id}#${d}`] || 0; return rn ? `<div class="rp-runs">🔁 ${rn}回クリア済み：次の報酬×${Math.round(Math.max(0.3, 1 - 0.1 * rn) * 100)}%</div>` : ''; })()}
+        ${recHTML(exRec(subj, d, Object.keys(lectures[subj]).indexOf(String(k))))}
         <p class="rp-starrule">★1 クリア　★2 HPを半分以上残す　★3 ノーミス</p>
         <p class="rp-ssay">${esc(heroName())}「${esc(pick(boss ? HLINE.stageBoss : HLINE.stage))}」</p>
         <button class="rp-btn gold big wide" data-go>出撃！</button></div>`;
@@ -715,6 +722,7 @@ export function makeRPG(ctx) {
         <div class="rp-sfoes mid">${fs.map((f) => `<span class="${seen(f.name) || f.rush ? '' : 'unk'}">${seen(f.name) || f.rush ? f.icon : '？'}</span>`).join('')}</div>
         <div class="rp-sbest">この難易度の記録 <i class="rp-stars">${starTxt(st[d])}</i></div>
         <p class="rp-midrw">${r.owned[M.reward] ? `✓ ${esc(rw.name)} は仲間になっている` : `★3でクリアすると <b>${RAR[rw.rar]}${esc(rw.name)}</b> が仲間になる`}</p>
+        ${recHTML(exRec(subj, d, Object.keys(lectures[subj]).indexOf(M.after)))}
         <p class="rp-starrule">問題は範囲の回の本番形式。★1 クリア　★2 HP半分以上　★3 ノーミス</p>
         <button class="rp-btn gold big wide" data-go>出撃！</button></div>`;
     m.appendChild(sh);
@@ -734,6 +742,7 @@ export function makeRPG(ctx) {
         <p class="rp-midt">${esc(L.title)}（3形態）</p>
         <ol class="rp-phases">${L.phases.map((ph) => `<li><b>${esc(ph.name)}</b><small>${esc(ph.tip)}</small></li>`).join('')}</ol>
         <div class="rp-sbest">この難易度の記録 <i class="rp-stars">${starTxt(st[d])}</i></div>
+        ${recHTML(exRec(subj, d, 7, true))}
         <p class="rp-midrw">${r.lastWin?.[subj] ? '' : `はじめて倒すと 称号「${esc(L.crown)}」と ${MAT.icon}×3<br>`}${r.owned[L.reward] ? `✓ ${esc(rw.name)} は仲間になっている` : `★3でクリアすると <b>★★★★${esc(rw.name)}</b> が仲間になる`}</p>
         <button class="rp-btn gold big wide" data-go>出撃！</button></div>`;
     m.appendChild(sh);
@@ -1283,7 +1292,7 @@ export function makeRPG(ctx) {
     // 敵の強さ：章（C/C++ → DB → 設計 → TOEIC）が進むごとに3回ぶん強く（2章の最初＝1章の中盤くらい）＋その章の中の回
     const chx = CHAPTERS.find((c) => c.id === subj);
     const lvIdx = isRev ? ci : chx?.extra ? 32 + ci * 1.5 : ci + Math.max(0, MAIN_CH.indexOf(chx)) * 3; // 後ろの章ほど強い。エクストラ章は本編クリア後（主人公・仲間 Lv.100）向け：第1回から本編のラスボス級、回ごとに少しずつ強く（ラスボスはゲキムズ・Lv.100・正答率90%で章の仲間3人なら4/5勝、宇宙の編成では0/5勝）
-    const lvScale = 1 + lvIdx * 0.4 + (isLast ? 0.5 : (n - 1) * (0.3 / nsOf(subj))); // ボスはどの章も +0.3、雑魚ステージは少しずつ強く
+    const lvScale = (1 + lvIdx * 0.4 + (isLast ? 0.5 : (n - 1) * (0.3 / nsOf(subj)))) * (chx?.extra && d === 2 && !isRev ? EX_GEKI : 1); // ボスはどの章も +0.3、雑魚ステージは少しずつ強く
     // 雑魚：そのステージ専用の2体を中心に、その回の雑魚・どこにでも出る雑魚から選ぶ。たまにレア（ステージ専用のレアが多め）
     const SG = STAGE[subj]?.[lec] || [];
     // 1ウェーブに出る敵の数：ノーマル1体、ハード2体、ゲキムズ3体。雑魚ステージは3ウェーブ（ボス戦はボス＋手下の1ウェーブ）
@@ -2006,8 +2015,8 @@ export function makeRPG(ctx) {
         addFood(food);
         bump('stage'); if (boss) bump('boss'); if (stars === 3) bump('star3'); if (d) bump('hard');
         if (isLast && !r.lastWin?.[subj]) { r.lastWin = { ...(r.lastWin || {}), [subj]: 1 }; r.titles = [...new Set([...(r.titles || []), LB.crown])]; r.mats = (r.mats || 0) + 3; st.lastFirst = true; } // はじめて倒した：称号と💎×3
-        if (isLast && stars === 3 && !r.owned[LB.reward]) { const id = LB.reward; r.owned[id] = { lv: Math.max(1, Math.min(RCAP[CHARS[id].rar] || 50, Math.floor(r.hero.lv / 2))), exp: 0 }; if (r.party.length < 3) r.party.push(id); st.joined = id; }
-        if (isMid && stars === 3 && !r.owned[MID[subj].reward]) { const id = MID[subj].reward; r.owned[id] = { lv: Math.max(1, Math.min(RCAP[CHARS[id].rar] || 50, Math.floor(r.hero.lv / 2))), exp: 0 }; /* 主人公のレベルの半分で仲間に */ if (r.party.length < 3) r.party.push(id); st.joined = id; }
+        if (isLast && stars === 3 && !r.owned[LB.reward]) { const id = LB.reward; r.owned[id] = joinAt(id); if (r.party.length < 3) r.party.push(id); st.joined = id; }
+        if (isMid && stars === 3 && !r.owned[MID[subj].reward]) { const id = MID[subj].reward; r.owned[id] = joinAt(id); /* 主人公と同じレベルで仲間に */ if (r.party.length < 3) r.party.push(id); st.joined = id; }
       }
       save();
       const nextD = win && d < 2 && first ? DIFF[d + 1] : null;
