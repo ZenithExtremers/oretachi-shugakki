@@ -1130,3 +1130,76 @@ ${[[30, 40], [60, 28], [90, 40]].map(([x, y]) => `<path d="M60 100 q${(x - 60) *
 <path d="M36 52 q24 -12 48 0" fill="none" stroke="#78716c" stroke-width="2"/>
 ${eyes(56, '#7c3aed')}<path d="M24 34 l-4 -14 l12 8 l6 -12 l6 12 l12 -8 l-4 14z" fill="url(#gd-pluto)" stroke="${OL}" stroke-width="2" stroke-linejoin="round" transform="translate(16 0)"/>`),
 });
+
+// ===== 恐竜・古生物の章（エクストラ章 v4.26）=====
+// ⑥ ラスボス「隕石王チクシュルーブ」：燃える岩の顔、炎の尾、地球のふち
+const chicx = lframe('k', '#fde68a', '#7c2d12', `
+<path d="M150 6 L92 70 L112 74 L60 120 L104 58 L84 56 Z" fill="#f97316" opacity=".55"/>
+<path d="M156 0 L100 64 M146 0 L94 56 M160 16 L108 74" stroke="#fde047" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+<path d="M0 150 q80 -40 160 0 v10 h-160z" fill="#1d4ed8" stroke="${LK}" stroke-width="3"/><path d="M20 146 q20 -10 34 -6 q10 4 24 -2" stroke="#16a34a" stroke-width="6" fill="none"/>
+<path d="M44 90 q-6 -30 22 -40 q30 -10 48 10 q16 22 0 44 q-18 22 -48 14 q-20 -6 -22 -28z" fill="#57534e" stroke="${LK}" stroke-width="3"/>
+<g fill="#44403c">${[[60, 62, 6], [98, 66, 5], [70, 104, 5], [104, 96, 4]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>
+<path d="M44 92 q30 22 72 -2" stroke="#f97316" stroke-width="5" fill="none" opacity=".8"/>
+<path d="M62 78 l14 4 M104 78 l-14 4" stroke="#fde047" stroke-width="4" stroke-linecap="round"/><circle cx="70" cy="86" r="4" fill="#fde047"/><circle cx="96" cy="86" r="4" fill="#fde047"/>
+<path d="M70 100 q14 8 28 0 q-14 4 -28 0z" fill="#7f1d1d" stroke="${LK}" stroke-width="2"/>
+${lcrown(82, 44, 0.75, 'k')}`);
+// ⑥' 仲間になる★★★★「暴君ティラノ」：大きな頭、小さな2本指の腕、金の王冠
+const tyrannoAlly = lframe('ty', '#d9f99d', '#365314', `
+<path d="M10 150 q70 -16 150 0 v10 h-150z" fill="#3f6212"/>
+<path d="M18 112 q-10 -6 -14 -20 q20 10 44 8" fill="#4d7c0f" stroke="${LK}" stroke-width="3"/>
+<ellipse cx="64" cy="108" rx="34" ry="24" fill="#65a30d" stroke="${LK}" stroke-width="3"/>
+<path d="M54 128 l-4 22 h14 M76 128 l4 22 h14" stroke="${LK}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M54 128 l-4 22 h14 M76 128 l4 22 h14" stroke="#4d7c0f" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M84 98 q4 -40 36 -44 h18 q10 0 10 12 v12 q0 8 -8 8 h-26 q-10 0 -14 14z" fill="#65a30d" stroke="${LK}" stroke-width="3" stroke-linejoin="round"/>
+<path d="M112 82 h34 M116 82 l3 6 l3 -6 l3 6 l3 -6 l3 6 l3 -6 l3 6 l3 -6" stroke="#fff" stroke-width="2" fill="none"/>
+<path d="M92 104 q8 2 10 10 M96 110 l6 4 M98 114 l4 6" stroke="${LK}" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M120 62 l12 3" stroke="${LK}" stroke-width="3.5" stroke-linecap="round"/><circle cx="128" cy="68" r="3.5" fill="#fde047" stroke="${LK}" stroke-width="1.5"/>
+<path d="M44 102 q10 -8 22 -6 M40 116 q12 -6 24 -2" stroke="#3f6212" stroke-width="3" fill="none"/>
+${lcrown(124, 46, 0.6, 'ty')}`);
+Object.assign(LAST_ART, { chicx });
+Object.assign(CHAR_ART, { tyranno: tyrannoAlly,
+  // 三本角トリケラ（章の★集めの仲間 ★★★）：大きなフリルと3本の角
+  torikera: wrap('torikera', '#d9f99d', '#3f6212', `
+<path d="M18 86 q-4 -50 42 -62 q46 12 42 62 q-20 -10 -42 -10 q-22 0 -42 10z" fill="#ca8a04" stroke="${OL}" stroke-width="3"/>
+<g fill="#fde68a" stroke="${OL}" stroke-width="2">${[[24, 52], [36, 34], [60, 26], [84, 34], [96, 52]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4"/>`).join('')}</g>
+<path d="M30 112 q-2 -40 30 -44 q32 4 30 44z" fill="#65a30d" stroke="${OL}" stroke-width="3"/>
+<ellipse cx="60" cy="74" rx="24" ry="22" fill="#84cc16" stroke="${OL}" stroke-width="3"/>
+<path d="M44 58 l-10 -26 l16 20z M76 58 l10 -26 l-16 20z" fill="url(#gd-torikera)" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M54 84 l6 -16 l6 16z" fill="url(#gd-torikera)" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>
+${eyes(68)}<path d="M50 92 q10 6 20 0" stroke="${OL}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`),
+  // 装甲魚ダンクル（中間ボスの報酬 ★★★）：骨のよろいの頭と刃のあご
+  dunkle: wrap('dunkle', '#bae6fd', '#0c4a6e', `
+<path d="M6 30 q20 8 30 0 M84 18 q14 6 26 0" stroke="#e0f2fe" stroke-width="2" fill="none" opacity=".6"/>
+<path d="M104 64 l14 -18 v40z" fill="#475569" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="72" cy="66" rx="34" ry="22" fill="#64748b" stroke="${OL}" stroke-width="3"/>
+<path d="M14 62 q2 -30 40 -32 q14 0 18 10 v52 q-6 10 -20 8 q-36 -4 -38 -38z" fill="url(#gd-dunkle)" stroke="${OL}" stroke-width="3"/>
+<path d="M30 40 l8 16 M52 34 v20 M18 64 h30" stroke="#92400e" stroke-width="2.5"/>
+<path d="M16 70 q16 6 34 2 l-4 10 l-6 -6 l-6 8 l-4 -8 l-6 6z" fill="#fff" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="42" cy="50" r="6" fill="#fef08a" stroke="${OL}" stroke-width="2"/><circle cx="43" cy="50" r="2.4" fill="${OL}"/><path d="M34 42 l14 4" stroke="${OL}" stroke-width="3" stroke-linecap="round"/>`),
+});
+// 中間ボス「古代の海の王たち」：アノマロカリス → ダンクルオステウス → 大絶滅グレート・ダイイング
+Object.assign(MID_ART, {
+  anomalo: wrap('anomalo', '#fecaca', '#7f1d1d', `
+<path d="M4 40 q30 -10 112 6" stroke="#e0f2fe" stroke-width="1.5" fill="none" opacity=".4"/>
+<g fill="#f87171" stroke="${OL}" stroke-width="2">${[0, 1, 2, 3, 4].map((i) => `<path d="M${40 + i * 12} 64 q6 -16 12 0 q-6 16 -12 0z"/>`).join('')}</g>
+<ellipse cx="66" cy="66" rx="34" ry="14" fill="#dc2626" stroke="${OL}" stroke-width="3"/>
+<path d="M100 66 l14 -12 v24z" fill="#f87171" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M34 62 q-16 -4 -20 14 q4 12 14 8" stroke="${OL}" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M34 62 q-16 -4 -20 14 q4 12 14 8" stroke="#fca5a5" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M34 72 q-12 4 -12 20 q8 8 16 0" stroke="${OL}" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M34 72 q-12 4 -12 20 q8 8 16 0" stroke="#fca5a5" stroke-width="5" fill="none" stroke-linecap="round"/>
+<g stroke="${OL}" stroke-width="2">${[[18, 66], [16, 74], [24, 90], [30, 94]].map(([x, y]) => `<path d="M${x} ${y} l-6 2"/>`).join('')}</g>
+<circle cx="44" cy="54" r="7" fill="#1f2937" stroke="${OL}" stroke-width="2"/><circle cx="46" cy="52" r="2" fill="#fde047"/><path d="M38 46 l12 4" stroke="${OL}" stroke-width="3" stroke-linecap="round"/>`),
+  dunkleo: wrap('dunkleo', '#cbd5e1', '#0f172a', `
+<path d="M104 64 l14 -20 v44z" fill="#334155" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="74" cy="66" rx="34" ry="22" fill="#475569" stroke="${OL}" stroke-width="3"/>
+<path d="M12 60 q2 -32 42 -34 q16 0 20 12 v56 q-8 10 -22 8 q-38 -6 -40 -42z" fill="#78716c" stroke="${OL}" stroke-width="3"/>
+<path d="M28 34 l10 18 M52 30 v24 M16 62 h32" stroke="#44403c" stroke-width="3"/>
+<path d="M12 68 q18 8 38 2 l-4 14 l-7 -8 l-7 10 l-5 -10 l-7 8z" fill="#f8fafc" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="42" cy="46" r="7" fill="#ef4444" stroke="${OL}" stroke-width="2"/><circle cx="43" cy="46" r="2.6" fill="${OL}"/><path d="M32 38 l16 5" stroke="${OL}" stroke-width="3.5" stroke-linecap="round"/>`),
+  dying: wrap('dying', '#fca5a5', '#1c1917', `
+<path d="M0 96 q20 -18 40 -6 q16 -22 40 -8 q20 -18 40 0 v38 h-120z" fill="#7f1d1d"/>
+<path d="M20 96 l8 -22 l6 14 l8 -26 l8 30 M74 94 l6 -18 l8 16 l6 -24 l8 26" fill="#f97316" stroke="#fde047" stroke-width="2"/>
+<path d="M32 70 q-8 -40 28 -48 q36 8 28 48 q-6 14 -28 14 q-22 0 -28 -14z" fill="#292524" stroke="${OL}" stroke-width="3"/>
+<g fill="#a8a29e" stroke="${OL}" stroke-width="1.5"><path d="M40 82 l4 10 l4 -10z M52 84 l4 10 l4 -10z M64 84 l4 10 l4 -10z M76 82 l-4 10 l-4 -10z"/></g>
+<path d="M40 50 q8 -6 16 2 q-8 6 -16 -2z M80 50 q-8 -6 -16 2 q8 6 16 -2z" fill="#ef4444" stroke="${OL}" stroke-width="2"/>
+<path d="M46 66 q14 8 28 0" stroke="#ef4444" stroke-width="3" fill="none"/>
+<g fill="#d6d3d1" opacity=".7">${[[18, 30], [100, 24], [88, 12], [26, 14]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5"/>`).join('')}</g>`),
+});

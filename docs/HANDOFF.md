@@ -1,6 +1,6 @@
 # 引き継ぎメモ（新しいチャットで最初に読む）
 
-最終更新：2026-12-02（v4.25.0）
+最終更新：2026-12-07（v4.26.0）
 
 ## 基本
 - リポジトリ：ZenithExtremers/oretachi-shugakki、作業ブランチ `ccr-166814dd-wt64cg`（ここにだけ push）
@@ -11,7 +11,7 @@
 - 返事は日本語で短く
 - 新機能や見た目を変えるときは、先に選択式で質問する（質問の中身は選択肢の説明に書く。質問の前に書いた文章はユーザーに見えない）。素材の追加だけなら質問なし
 - docs/IDEAS.md のメモにある案は「アプデして」と言われてから実装
-- 変更のたびに：data/patchnotes.js の先頭に追加（先頭のバージョンがアプリのバージョン）、sw.js の CACHE を1つ上げる（今は oretachi-v126）、390px 幅で Playwright 確認、コミットして push
+- 変更のたびに：data/patchnotes.js の先頭に追加（先頭のバージョンがアプリのバージョン）、sw.js の CACHE を1つ上げる（今は oretachi-v127）、390px 幅で Playwright 確認、コミットして push
 - バージョン：左＝大きな節目、真ん中＝機能の追加、右＝小さな修正
 - ユーザーの個人情報は使わない。キャラ・ロゴ・歌詞など既存作品のものは使わず、すべてオリジナル
 - 強さの調整の基準：全員 Lv.50（★1・★2 は上限）、得意なし、正答率 80〜90%、ゲキムズ。結果を伝えるときは主人公 Lv・仲間 Lv・正答率・難易度を必ず書く。Lv.150 の主人公に合わせて敵を強くしない
@@ -29,6 +29,8 @@
 - DB の SQL は tools/verify.mjs が MariaDB で実行して確かめる（apt で mariadb-server を入れて mysqld_safe で起動）。DDL を含む問題は q.sql に DROP TABLE IF EXISTS を付けた実行用 SQL を入れる。q.tableChoices: false で、出力グループ内でも文章の選択肢にできる
 - 設計のアクティビティ図は data/uml.js の activity()、パッケージ図は packageDiagram()
 - 太陽系（taiyo, v4.24.0）：data/taiyo（4択240問）。冒険は第8章で nsOf=3（1回3ステージ＋ボス、★は1難易度96・合計288）。ラスボス LAST.taiyo（灼熱王ソル、仕掛け flare＝まちがえ続けるほど反撃×1.3→最大×2.2、正解でリセット）。隠しボスは MID.taiyo（hidden: true, need: 248＝冥王星の公転年数、3難易度の★の合計で出現、hpM/atkM で強さ）。報酬 sol（スキル solar）・pluto（スキル charon）・★集め hoshimeguri（スキル pinball）。隠しボスは現れるまで存在ごとかくす（hiddenKnown：★248到達・遭遇済み・仲間入りのどれか。それまでマップの枠・敵図鑑・仲間図鑑・仲間数に出さない。更新情報にも書かない）。得意科目は SPACE（uchu・taiyo）をひとまとめにして判定（subjHit）。方針：隠しボスの冥王星は太陽（ラスボス）より弱いままにする（「太陽様にかなうわけがない」）
+- エクストラ章（v4.26.0）：CHAPTERS に extra: true をつけた章。章の一覧で「本編」「エクストラ」を切り替え（r.chTab）。番号は chNo（本編＝第N章、エクストラ＝EXn）。MAIN_CH／EXTRA_CH。敵の強さ lvIdx は「回の番号×3」（第1回＝第1章の最初、第8回＝第8章の最初くらい）。称号「秋学期の覇者」は本編の章だけで判定。
+- 恐竜・古生物（kyoryu, v4.26.0・EX1）：data/kyoryu（4択240問、8回×30問）。単語帳 kyoryu（55語）・RIVALS。冒険は nsOf=2。中間ボス MID.kyoryu（第4回のあと「古代の海の王たち」：アノマロカリス → ダンクルオステウス → 大絶滅グレート・ダイイング、報酬 dunkle＝装甲魚ダンクル★★★、スキル crush）。ラスボス LAST.kyoryu（隕石王チクシュルーブ：大気圏突入 timeCut → 衝突 flare（文言は「津波」）→ 衝突の冬 dark＋chain。dark は body.rp-darkfx で画面を暗くし、.q-text を .rp-dktext の円形マスク（--dk）で約6秒かけて見せる）。報酬 tyranno＝暴君ティラノ★★★★（スキル tyrant：敵のHPが減っているほど強い）。★集め torikera＝三本角トリケラ★★★（スキル horns：攻撃＋次の2回ダメージ半分）。絵は enemyart.js の体の型（thero・sauro・quad・fishy・trilo・ammo・ptero）を組み合わせて描く。新キャラ名・スキル・入手方法は更新情報に書かない
 - 更新情報（data/patchnotes.js）には新しい仲間の名前・スキル・手に入れ方を書かない（「新しい仲間が…？」のようにぼかす）。ラスボス・隠しボスの報酬もふせる
 - レベルの最大は LV_MAX＝300（主人公も仲間も capOf で頭打ち）。★★★★のかぶりは上限+10（LB_PLUS、移行フラグ r.lbv10 で前のぶんを2倍）
 - docs/IDEAS.md：あとでやる案・保留リスト・バランスの基準

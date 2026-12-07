@@ -74,4 +74,13 @@ export default [
     color: '#ea580c',
     module: './taiyo/index.js',
   },
+  {
+    id: 'kyoryu',
+    name: '恐竜・古生物',
+    short: '恐竜',
+    mark: '恐竜',
+    sub: '地球の歴史・化石から白亜紀の大絶滅まで ・ 4択',
+    color: '#65a30d',
+    module: './kyoryu/index.js',
+  },
 ];
