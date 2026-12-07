@@ -1496,7 +1496,7 @@ export function makeRPG(ctx) {
       // ヌルポには「ガッ！」（ネットのお約束「ぬるぽ」→「ガッ」）
       const gah = foes[idx].name === 'ヌルポ';
       foes[idx].cur -= dmg;
-      pop((gah ? 'ガッ！ ' : '') + (label && label.length <= 6 ? label + ' ' : '') + dmg, gah ? 'hit big gah' : big ? 'hit big' : 'hit');
+      pop((gah ? 'ガッ！ ' : '') + (label && label.length <= 4 ? label + ' ' : '') + dmg, gah ? 'hit big gah' : big ? 'hit big' : 'hit');
       bgm.sfx(gah ? 'gah' : big ? 'crit' : 'hit');
       const en = st.active.length > 1 ? document.querySelector(`[data-tg="${idx}"] .rp-enemy`) : document.getElementById('rp-enemy'); if (en) { en.classList.remove('shake'); void en.offsetWidth; en.classList.add('shake'); }
       const fl = document.querySelector('.rp-field'); if (fl) { fl.classList.remove('flash'); void fl.offsetWidth; fl.classList.add('flash'); }
