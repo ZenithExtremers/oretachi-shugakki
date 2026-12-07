@@ -343,13 +343,13 @@ MID.taiyo = { after: '8', hidden: true, need: 248, hpM: 1.25, atkM: 1.3, title: 
 MID.kyoryu = { after: '4', title: '古代の海の王たち', reward: 'dunkle', foes: [
   { art: 'anomalo', name: 'アノマロカリス', lec: 3, desc: 'カンブリア紀の海の最強の捕食者。とげのある2本の触手でえものをつかむ。名前は「奇妙なエビ」。' },
   { art: 'dunkleo', name: 'ダンクルオステウス', lec: 3, desc: 'デボン紀の海の王者。頭と胸を骨のよろいでおおい、刃のような骨の板でかみ切る。' },
-  { art: 'dying', name: '大絶滅グレート・ダイイング', final: true, desc: 'ペルム紀末、海の生き物の9割以上を消し去った史上最大の大量絶滅。シベリアの炎とともに現れる。' },
+  { art: 'dying', name: '大絶滅グレート・ダイイング', final: true, entry: 'dying', desc: 'ペルム紀末、海の生き物の9割以上を消し去った史上最大の大量絶滅。シベリアの炎とともに現れる。' },
 ] };
 // 毒と兵器の章の中間ボス：第4回のあと。第一次世界大戦の毒ガスの塹壕 → 条約で封じられた禁忌の兵器庫
 MID.doku = { after: '4', title: '毒ガスの塹壕', reward: 'sasatsukan', foes: [
   { art: 'chlorine', name: '黄緑の塩素雲', lec: 2, desc: '1915年、イーペルの戦場を風にのって流れた黄緑の雲。塹壕の底へしずんでいく。' },
   { art: 'trenchghost', name: '塹壕の亡霊兵', lec: 2, desc: '泥と鉄条網の塹壕に取り残された亡霊。古い布マスクをつけている。' },
-  { art: 'arsenal', name: '禁忌の兵器庫', final: true, lec: 3, desc: '条約で封じられた化学兵器をため込む兵器庫の化身。申告も査察もこばみ続けている。' },
+  { art: 'arsenal', name: '禁忌の兵器庫', final: true, entry: 'arsenal', lec: 3, desc: '条約で封じられた化学兵器をため込む兵器庫の化身。申告も査察もこばみ続けている。' },
 ] };
 const midFoes = (subj) => (MID[subj]?.foes || []).map((f) => (f.boss ? { name: ENEMIES[subj].boss[f.boss][0], icon: ENEMIES[subj].boss[f.boss][1], lec: +f.boss, desc: ENEMIES[subj].boss[f.boss][2], rush: true } : { ...f, icon: MID_ART[f.art] }));
 // ラスボス：章の最後のエリアのボスを倒すと出る3形態の連戦。hpM・atkM は強さの倍率。★3でクリアすると★★★★の仲間に（すべてオリジナル）
@@ -415,6 +415,11 @@ export function makeRPG(ctx) {
     if (r.lbv5 && !r.lbfix) { for (const [id, o] of Object.entries(r.owned)) if (o.lb && gachaOf(id, false)) o.lb = Math.round(o.lb / 5); r.lbfix = 1; } // v4.21.0 で★★★★以外も5倍にしてしまったぶんを戻す
     if (!r.lbv5) { for (const [id, o] of Object.entries(r.owned)) if (o.lb && gachaOf(id, true)) o.lb *= 5; r.lbv5 = 1; r.lbfix = 1; }
     if (!r.lbv10) { for (const [id, o] of Object.entries(r.owned)) if (o.lb && gachaOf(id, true)) o.lb *= 2; r.lbv10 = 1; } // v4.25.0：★★★★のかぶりを+5→+10に。前のぶんも2倍
+    if (!r.joinv1) { // v4.28.0：すでに仲間になっている報酬の仲間（★集め・中間ボス・ラスボス）も、主人公と同じレベルまで上げる
+      const hl = Math.min(LV_MAX, r.hero?.lv || 1);
+      for (const [id, o] of Object.entries(r.owned)) { const c = CHARS[id]; if (c?.limited && (o.lv || 1) < hl) { o.lv = hl; o.exp = 0; o.lb = Math.max(o.lb || 0, hl - (RCAP[c.rar] || 50)); } }
+      r.joinv1 = 1;
+    }
     if (!r.capv) { for (const [id, o] of Object.entries(r.owned)) { const b = RCAP[CHARS[id]?.rar] || 99; o.lb = Math.max(o.lb || 0, o.lv - b); } r.capv = 1; } // 前のデータで上限を超えている分は限界突破あつかい
     return r;
   };
@@ -879,7 +884,7 @@ export function makeRPG(ctx) {
          ...Object.keys(lectures[zsubj]).map((k) => [lecName(k), list.filter((x) => x.kind === 'lec' && x.lec === k)]), ['どこにでも出る', list.filter((x) => x.kind === 'common')]];
     m.innerHTML = `
       <div class="seg rp-seg rp-zmode" role="group"><button data-zm="ally" aria-pressed="${ally}">🤝 仲間図鑑</button><button data-zm="enemy" aria-pressed="${!ally}">👾 敵図鑑</button></div>
-      ${ally ? '' : `<div class="seg rp-seg rp-seg4 mt" role="group">${SUBJ.map(([k, n]) => `<button data-zs="${k}" aria-pressed="${zsubj === k}">${n}</button>`).join('')}</div>`}
+      ${ally ? '' : `<div class="rp-zsubj mt">${[['本編', MAIN_CH], ['EX', EXTRA_CH]].map(([h, cs]) => `<div class="rp-chips"><em>${h}</em>${cs.map((c) => `<button data-zs="${c.id}" aria-pressed="${zsubj === c.id}" style="--c:${c.color}">${esc(SUBJNAME(c.id))}</button>`).join('')}</div>`).join('')}</div>`}
       <div class="rp-zprog">
         <div class="rp-zhead"><b>${ally ? '仲間' : SUBJNAME(zsubj) + 'の敵'}</b><span>登録 <b>${got}</b> / ${full.length}（${Math.floor(rate * 100)}%）</span></div>
         <div class="rp-zbar"><i style="width:${rate * 100}%"></i>${ZL.filter((w) => !w.comp).map((w) => `<em style="left:${(w.n / full.length) * 100}%"></em>`).join('')}</div>
@@ -1017,7 +1022,7 @@ export function makeRPG(ctx) {
   function feedTo(id, o, n) { return addExp(id, o, FEED_EXP * n); }
   const PRESET_MAX = 5; // 保存できる編成の数
   function openParty(B) {
-    let sel = null, sort = 'pw', editing = null, delArm = null, showSk = false, showSkin = false;
+    let sel = null, sort = 'pw', pfil = 'all', editing = null, delArm = null, showSk = false, showSkin = false;
     // 主人公：今のスキル・スキンだけ見せて、横の「変更」で選ぶ（プロフィールは図鑑へ）
     const heroDetail = (r) => {
       const cur = HERO_SKILLS[r.heroSkill || 0] || HERO_SKILLS[0], skin = HERO_SKINS[r.heroSkin || 0] || HERO_SKINS[0];
@@ -1030,7 +1035,8 @@ export function makeRPG(ctx) {
     const draw = () => {
       const r = R(), t = team();
       const ownedIds = Object.keys(CHARS).filter((id) => r.owned[id]);
-      const sorted = [...ownedIds].sort((a, b) => (sort === 'pw' ? power(b) - power(a) : sort === 'lv' ? r.owned[b].lv - r.owned[a].lv : CHARS[b].rar - CHARS[a].rar || r.owned[b].lv - r.owned[a].lv));
+      const fitSubj = (id) => { const c = CHARS[id]; return c.subj === 'all' || subjHit(c.subj, r.subj) || (c.bonus?.[r.subj] || 0) > 1; };
+      const sorted = [...ownedIds].filter((id) => pfil === 'all' || (pfil === 'fit' ? fitSubj(id) : pfil === 'r4' ? CHARS[id].rar === 4 : !!CHARS[id].limited)).sort((a, b) => (sort === 'pw' ? power(b) - power(a) : sort === 'lv' ? r.owned[b].lv - r.owned[a].lv : CHARS[b].rar - CHARS[a].rar || r.owned[b].lv - r.owned[a].lv));
       const unknown = visibleChars().length - ownedIds.length;
       const d = sel ? member(sel) : null;
       const o = sel === 'hero' ? r.hero : sel ? r.owned[sel] : null;
@@ -1054,10 +1060,11 @@ export function makeRPG(ctx) {
         </div>
         <div class="rp-gridhead rp-full"><b>仲間 ${ownedIds.length}/${visibleChars().length}</b>
           <span class="rp-sort"><button data-sort="pw" aria-pressed="${sort === 'pw'}">戦闘力順</button><button data-sort="rar" aria-pressed="${sort === 'rar'}">★順</button><button data-sort="lv" aria-pressed="${sort === 'lv'}">Lv順</button></span></div>
+        <div class="rp-chips rp-full rp-pfil">${[['all', 'すべて'], ['fit', `${SUBJNAME(r.subj)}が得意`], ['r4', '★★★★'], ['lim', '限定']].map(([k, n]) => `<button data-pfil="${k}" aria-pressed="${pfil === k}">${esc(n)}</button>`).join('')}<small>${sorted.length}人</small></div>
         <div class="rp-grid rp-full">
-          ${sorted.map((id) => `<button class="rp-cell r${CHARS[id].rar}${r.party.includes(id) ? ' inp' : ''}${sel === id ? ' sel' : ''}" data-pick="${id}">${iconHTML(id)}<span class="rp-rar">${RAR[CHARS[id].rar]}</span><em>Lv.${r.owned[id].lv}</em><span class="rp-pw">⚔${power(id)}</span>${r.party.includes(id) ? '<i>編成中</i>' : ''}</button>`).join('')}
-          ${Array(unknown).fill('<span class="rp-cell unknown"><span class="rp-face empty">？</span><em>未発見</em></span>').join('')}
+          ${sorted.map((id) => `<button class="rp-cell r${CHARS[id].rar}${r.party.includes(id) ? ' inp' : ''}${sel === id ? ' sel' : ''}" data-pick="${id}">${iconHTML(id)}<span class="rp-rar">${RAR[CHARS[id].rar]}</span><em>Lv.${r.owned[id].lv}</em><span class="rp-pw">⚔${power(id)}</span>${r.party.includes(id) ? '<i>編成中</i>' : fitSubj(id) && CHARS[id].subj !== 'all' ? '<i class="fit">得意</i>' : ''}</button>`).join('')}
         </div>
+        ${unknown > 0 && pfil === 'all' ? `<p class="muted small rp-full rp-unk">？ まだ出会っていない仲間が ${unknown} 人いる</p>` : ''}
         <p class="muted small rp-full">🌰知恵の実はヒマコロシ全体で共通（今 🌰 ${S.food}）。🌰1つで経験値${FEED_EXP}。</p>
         ${d ? `<div class="rp-detail">
           <div class="rp-dhead">${iconHTML(sel)}<div><b>${esc(d.name)}</b> ${d.rar ? `<span class="rp-rar r${d.rar}">${RAR[d.rar]}</span>` : '<span class="rp-rar">リーダー</span>'}
@@ -1079,6 +1086,7 @@ export function makeRPG(ctx) {
     B.onclick = (e) => {
       const r = R();
       const sb = e.target.closest('[data-sort]'); if (sb) { sort = sb.dataset.sort; draw(); return; }
+      const pf = e.target.closest('[data-pfil]'); if (pf) { pfil = pf.dataset.pfil; draw(); return; }
       if (e.target.closest('[data-showsk]')) { showSk = !showSk; bgm.sfx('tap'); draw(); return; }
       if (e.target.closest('[data-showskin]')) { showSkin = !showSkin; bgm.sfx('tap'); draw(); return; }
       // 保存した編成
@@ -1739,6 +1747,7 @@ export function makeRPG(ctx) {
         el.innerHTML = `<div class="ls-static"></div><div class="ls-bars">${Array.from({ length: 24 }, (_, i) => `<i style="animation-delay:${(i % 6) * 0.06}s"></i>`).join('')}</div>
           ${Array.from({ length: 14 }, (_, i) => `<div class="ls-pg" style="left:${45 + (i % 3) * 3}%;top:${40 + (i % 4) * 2}%;--x:${(i % 2 ? 1 : -1) * (120 + i * 14)}px;--y:${(i % 3 - 1) * 200}px;--r:${i * 50}deg;animation-delay:${i * 0.06}s"></div>`).join('')}
           <div class="ls-beam"></div><div class="ls-light"></div><div class="ls-skid"></div><div class="ls-fire"></div>
+          <div class="ls-meteor"></div><div class="ls-flash"></div><div class="ls-dust"></div><div class="ls-mist"><i></i><i></i><i></i></div><div class="ls-petals">${Array.from({ length: 16 }, (_, i) => `<b style="--x:${(i % 2 ? 1 : -1) * (60 + i * 12)}px;--y:${(i % 3 - 1) * 160 - 40}px;--r:${i * 47}deg;animation-delay:${(i % 5) * 0.05}s"></b>`).join('')}</div>
           <div class="ls-warn">WARNING</div><div class="ls-boss">${LAST_ART[L.art]}</div>
           <div class="ls-nm"><small>LAST BOSS</small><b>${esc(L.title)}</b></div><button class="gt-skip">スキップ ▶</button>`;
         (document.getElementById('hk-ov') || document.body).appendChild(el);
@@ -1761,19 +1770,25 @@ export function makeRPG(ctx) {
       return new Promise((done) => {
         const el = document.createElement('div');
         el.className = `rp-midshow ms-${F.entry}`;
-        const ya = F.entry === 'yankee';
-        el.innerHTML = ya
+        const ya = F.entry === 'yankee', kind = F.entry;
+        const EXTRA_MS = { // エクストラ章：恐竜＝深海の泡 → 地鳴り → 溶岩の赤い空、毒と兵器＝塹壕に毒ガス → 鎖が切れる → 兵器庫の扉が開く
+          dying: { html: `<div class="ms-sea"></div><div class="ms-bub">${Array.from({ length: 16 }, (_, i) => `<b style="left:${(i * 29) % 94}%;animation-delay:${(i % 8) * 0.15}s;width:${8 + (i % 4) * 5}px;height:${8 + (i % 4) * 5}px"></b>`).join('')}</div><div class="ms-goo">ゴゴゴゴ…</div><div class="ms-lava"></div>`, sub: '古代の海の王たち ・ 最後の敵', steps: [[1200, 'deep', 'charge'], [2800, 'quake', 'boom'], [4200, 'lava', 'boom'], [5400, 'reveal', 'pose']] },
+          arsenal: { html: `<div class="ms-trench"></div><div class="ms-gas"></div><div class="ms-vault"><i></i><i></i></div><div class="ms-chain">${Array.from({ length: 6 }, (_, i) => `<i style="--r:${i * 30 - 75}deg"></i>`).join('')}</div>`, sub: '毒ガスの塹壕 ・ 最後の敵', steps: [[1000, 'gas', 'charge'], [3000, 'snap', 'boom'], [4300, 'open', 'gah'], [5300, 'reveal', 'pose']] },
+        };
+        const X = EXTRA_MS[kind];
+        el.innerHTML = X ? X.html : ya
           ? `<div class="ms-moon"></div><div class="ms-apt">${Array.from({ length: 12 }, (_, i) => `<i class="${i === 5 ? 'on' : ''}"></i>`).join('')}</div><div class="ms-zzz">Zzz…</div>
              <div class="ms-don d1">ドンッ!!</div><div class="ms-don d2">ドンッ!!</div>
              <div class="ms-notes">${Array.from({ length: 18 }, (_, i) => `<b style="left:${(i * 37) % 96}%;animation-delay:${(i % 6) * 0.12}s">${'♪♫♬'[i % 3]}</b>`).join('')}</div>
              <div class="ms-door"><i></i><i></i></div>`
           : `<div class="ms-tower">${Array.from({ length: 8 }, (_, i) => `<div class="fl"><span>${8 - i}F</span></div>`).join('')}</div>
              <svg class="ms-plan" viewBox="0 0 200 200"><g fill="none" stroke="#93c5fd" stroke-width="2"><path class="ln" d="M40 150 L70 90 L100 60 L130 90 L160 150 Z"/><path class="ln" d="M70 90 L40 60 M130 90 L160 60 M100 60 L100 30"/><path class="ln" d="M80 120 h40 M85 135 h30"/><circle class="ln" cx="100" cy="100" r="64"/></g></svg>`;
-        el.innerHTML += `<div class="ms-boss">${F.icon}</div><div class="ms-nm"><small>${ya ? '夜行列車のトラブル ・ 最後の敵' : '設計図の塔 ・ 最上階の主'}</small><b>${esc(F.name)}</b></div><button class="gt-skip">スキップ ▶</button>`;
+        el.innerHTML += `<div class="ms-boss">${F.icon}</div><div class="ms-nm"><small>${X ? X.sub : ya ? '夜行列車のトラブル ・ 最後の敵' : '設計図の塔 ・ 最上階の主'}</small><b>${esc(F.name)}</b></div><button class="gt-skip">スキップ ▶</button>`;
         (document.getElementById('hk-ov') || document.body).appendChild(el);
         const ts = []; let fin = false; const at = (ms, fn) => ts.push(setTimeout(fn, ms));
         const end = () => { if (fin) return; fin = true; ts.forEach(clearTimeout); el.classList.add('out'); setTimeout(() => { el.remove(); done(); }, 300); };
-        if (ya) {
+        if (X) X.steps.forEach(([ms, cls, sfx]) => at(ms, () => { el.classList.add(cls); bgm.sfx(sfx); }));
+        else if (ya) {
           at(1300, () => { el.classList.add('don1'); bgm.sfx('boom'); });
           at(2300, () => { el.classList.add('don2'); bgm.sfx('boom'); });
           at(3300, () => { el.classList.add('radio'); bgm.sfx('charge'); });

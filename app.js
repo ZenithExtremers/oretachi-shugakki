@@ -136,6 +136,8 @@ function go(path) {
 }
 
 /* ---------- ホーム ---------- */
+// ホームの科目のまとまり（科目が増えたので見出しで分ける。冒険の章の「本編」「エクストラ」と同じ分け方）
+const SUBJ_GROUPS = [['授業', ['ccpp', 'db', 'sd']], ['英語・資格', ['toeicL', 'toeic', 'menkyo']], ['宇宙', ['uchu', 'taiyo']], ['エクストラ', ['kyoryu', 'doku']]];
 async function viewHome() {
   const resume = session && !session.finished ? session : null;
   const resumeMeta = resume && SUBJECTS.find((s) => s.id === resume.subject);
@@ -167,8 +169,8 @@ async function viewHome() {
           <span class="rb-ring" style="--p:${(Object.keys(resume.answers).length / resume.qids.length) * 100}"></span>
         </button>` : `<div class="home-hello"><img src="icons/icon-192.png" alt=""><div><b>今日もやろう。</b><small>本番と同じ形式で、テスト対策。</small></div></div>`}
       ${backupBanner()}${todayCard(subs)}
-      <h3 class="sec">科目</h3>
-      <div class="stiles">${subs.map(tile).join('')}</div>
+      ${SUBJ_GROUPS.map(([h, ids]) => { const xs = subs.filter((x) => ids.includes(x.id)); return xs.length ? `<h3 class="sec">${h}</h3><div class="stiles">${xs.map(tile).join('')}</div>` : ''; }).join('')}
+      ${(() => { const rest = subs.filter((x) => !SUBJ_GROUPS.some(([, ids]) => ids.includes(x.id))); return rest.length ? `<h3 class="sec">そのほか</h3><div class="stiles">${rest.map(tile).join('')}</div>` : ''; })()}
       <button class="hima-banner" data-act="nav" data-to="hima">
         <span class="hb-owl">${owlSVG()}</span>
         <span class="hb-txt"><b>ヒマコロシ</b><small>フクロウ育成・ミニゲーム・冒険</small></span>
