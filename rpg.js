@@ -201,7 +201,7 @@ const HLINE = {
   hard: ['今日はですね、ハードモードに挑戦していきたいと思います！', 'ハード…！敵の攻撃、痛そうですね〜', 'ハードモードでも、いつも通りいきます！'],
   geki: ['ゲキムズ…！これ、本当にクリアできるんでしょうか…！？', 'ゲキムズです…手がふるえてきました…！', 'みなさん、ゲキムズの世界へようこそ…！'],
   ok: ['よっしゃー！いいですね〜！', '正解です！これはうれしい！', 'いいですね〜！', 'ナイスです！', 'きました！正解！', 'これは知ってました！'],
-  fast: ['はやっ！今のはすごくないですか！？', '秒で答えました！', '反射神経、冴えてます！'],
+  fast: ['はやっ！今のはすごくないですか！？', '一瞬で答えました！', '反射神経、冴えてます！'],
   combo: ['いやー、止まらないです！最高です！', 'コンボつながってます！', 'ノってきましたね〜！', 'このままいっちゃいましょう！'],
   big: ['うわっ、めちゃくちゃ入りました！', '会心です！見ました今の！？', 'いい音しましたね〜！'],
   miss: ['あれっ…？いやー、やられましたね〜', 'うわー！これは悔しい！', 'ｱｼﾞｬｽﾄﾞｩｰｨｯ💢', 'ちょっと待ってください、今のは…！', 'くっ…覚えておきます！', 'あとで復習したいと思います…'],
@@ -607,7 +607,7 @@ export function makeRPG(ctx) {
       if (MID[r.subj]?.after === String(k) && hiddenKnown(r.subj)) { const id = `${r.subj}-mid-0`; rows.push({ kind: 'mid', k: 'mid', n: 0, ci, open: (MID[r.subj].hidden ? chStars(r.subj)[0] >= MID[r.subj].need : !!r.clear[`${r.subj}-${k}-${bossOf(r.subj)}`]) && (mapDiff === 0 || (r.stars[`${id}#${mapDiff - 1}`] || 0) > 0), done: (r.stars[`${id}#${mapDiff}`] || 0) > 0 }); }
     });
     const nodes = rows.filter((x) => x.kind === 'node');
-    const here = nodes.find((x) => x.open && !x.done) || nodes[nodes.length - 1];
+    const here = nodes.find((x) => x.open && !x.done) || [...nodes].reverse().find((x) => x.open) || nodes[0]; // 難易度を切り替えたら、今挑めるいちばん新しいステージへ
     const RH = { node: 96, sign: 58, mid: 130, last: 160 };
     let y = 40; const pos = [];
     for (let i = 0; i < rows.length; i++) {
@@ -1412,7 +1412,7 @@ export function makeRPG(ctx) {
         return `<div class="rp-field${f.boss ? ' boss' : ''}${f.rare ? ' rare' : ''}${f.onnen ? ' onnen' : ''}">
               <div class="rp-enemy${f.art ? ' art' : ''}${f.onnen ? ' onnen' : ''}" id="rp-enemy" style="${f.onnen ? `--sz:${Math.min(1.45, 1 + (f.w - 1) * 0.12)}` : ''}">${f.icon}</div>
               <div class="rp-einfo">
-                <div class="rp-wave">${f.onnen ? f.filler ? 'クリアした章の単語（恨みではない）' : `${f.nemesis ? '☠️ 宿敵 ・ ' : ''}${f.w0 ? `この${f.word ? '単語' : '問題'}に${f.w0}回負けた` : '自分で送った相手'}${f.t ? ` ・ 最後は${new Date(f.t).getMonth() + 1}/${new Date(f.t).getDate()}` : ''}` : isLast ? `第${foes.indexOf(f) + 1}形態 ・ ${f.tip}${f.exam10 ? `（試練 ${st.examOk}/${st.examN}）` : f.bookmark ? `（しおり ${st.marks}/3）` : f.chain ? `（連続 ${st.chainN}/4）` : ''}` : f.boss && !isMid ? 'BOSS' : waveTxt()}${f.rare ? '　🌟レア！' : ''}</div>
+                <div class="rp-wave">${f.onnen ? f.filler ? 'クリアした章の単語（恨みではない）' : `${f.nemesis ? '☠️ 宿敵 ・ ' : ''}${f.w0 ? `この${f.word ? '単語' : '問題'}に${f.w0}回負けた` : '自分で送った相手'}${f.t ? ` ・ 最後は${new Date(f.t).getMonth() + 1}/${new Date(f.t).getDate()}` : ''}` : isLast ? `第${foes.indexOf(f) + 1}形態${gimTags(f)}` : f.boss && !isMid ? 'BOSS' : waveTxt()}${f.rare ? '　🌟レア！' : ''}</div>
                 <div class="rp-ename">${esc(f.name)} ${cdHTML(st.fi)}</div>
                 <div class="rp-hpbar enemy"><i id="rp-ehp"></i><span id="rp-ehptxt"></span></div>
               </div>
@@ -1425,6 +1425,12 @@ export function makeRPG(ctx) {
               <div class="rp-pop" id="rp-pop"></div>
             </div>`;
     }
+    // ラスボスの仕掛けを短いタグで並べる（長い説明文のかわり。くわしくは出撃前の画面）
+    function gimTags(f) {
+      const T = [[f.gravity, '⏱ 時間が縮む'], [f.timeCut, '⏱ ミスで時間減'], [f.short, '⏱ 時間が短い'], [f.flare, `🔥 ミスで反撃UP${st.heat ? ` ×${(1 + 0.3 * st.heat).toFixed(1)}` : ''}`], [f.poison, `☠ ミスで毒${st.tox ? ` ×${st.tox}` : ''}`], [f.dark, '🌑 問題文が暗い'],
+        [f.noScript, '🚫 スクリプトなし'], [f.fast, '⏩ 速い読み上げ'], [f.double, '💥 正解で2倍'], [f.chain, `⚡ 3連続で大ダメージ ${st.chainN || 0}/3`], [f.bookmark, `📑 しおり ${st.marks || 0}/3`], [f.exam10, `📝 5問中4問 ${st.examOk || 0}/${st.examN || 0}`]];
+      return `<span class="rp-gtags">${T.filter(([on]) => on).map(([, t0]) => `<em>${t0}</em>`).join('')}</span>`;
+    }
     function drawField() { const w = document.getElementById('rp-fw'); if (w) { w.innerHTML = fieldHTML(); drawHp(); } }
     function layout() {
       body().innerHTML = `
@@ -1435,6 +1441,7 @@ export function makeRPG(ctx) {
             <div class="rp-hpbar party"><i id="rp-php"></i><span id="rp-phptxt"></span></div>
             <div class="rp-timebar"><i id="rp-time"></i></div>
             <div class="rp-buffs" id="rp-buffs">${buffHTML()}</div>
+            <div class="rp-note" id="rp-note"></div>
             <div class="rp-say" id="rp-say"><img src="${heroSrc()}" alt=""><span></span></div>
             <div class="rp-event" id="rp-event" hidden></div>
           </div>
@@ -1474,9 +1481,14 @@ export function makeRPG(ctx) {
       clearTimeout(sayT); sayT = setTimeout(() => { el.classList.remove('show'); }, 2600);
     }
     function pop(txt, cls) {
+      if (!/\bhit\b|gah/.test(cls)) { // ダメージ以外（仕掛け・回復・お知らせ）はHPバーの下の1行に順番に出す（ダメージの数字と重ならないように）
+        const n = document.getElementById('rp-note'); if (!n) return;
+        const s = document.createElement('span'); s.className = 'rp-nt ' + cls; s.textContent = txt;
+        n.appendChild(s); while (n.children.length > 2) n.firstChild.remove(); setTimeout(() => s.remove(), 1800); return;
+      }
       const p = document.getElementById('rp-pop'); if (!p) return;
       const s = document.createElement('span'); s.className = 'rp-num ' + cls; s.textContent = txt;
-      s.style.left = 30 + Math.random() * 40 + '%';
+      s.style.left = (st.active.length > 1 ? 30 + Math.random() * 40 : 12 + Math.random() * 14) + '%'; // 1体のときは敵の絵の上（名前・HPバーと重ならない）
       p.appendChild(s); setTimeout(() => s.remove(), 1000);
     }
     function hitEnemy(dmg, label, big, idx = st.fi) {
@@ -1909,10 +1921,15 @@ export function makeRPG(ctx) {
       st.rootsQ = true;
     }
     // ★★★★のスキル：虹色のカットイン
-    function cutIn(x) {
-      const el = document.createElement('div'); el.className = 'rp-cutin';
+    // スキルのカットイン：1つずつ順番に（重ならないように）。背景は不透明で、後ろの問題文が透けない
+    const ciQ = []; let ciOn = false;
+    function cutIn(x) { ciQ.push(x); if (!ciOn) nextCut(); }
+    function nextCut() {
+      const x = ciQ.shift(); if (!x) { ciOn = false; return; } ciOn = true;
+      document.querySelectorAll('.rp-cutin').forEach((e) => e.remove());
+      const el = document.createElement('div'); el.className = 'rp-cutin' + (x.rar === 4 ? ' r4' : '');
       el.innerHTML = `${iconHTML(x.id)}<div><b>${esc(x.skill.name)}</b><small>${esc(x.name)} ・ ${esc(SKILL_DESC[x.skill.kind](x.skill))}</small></div>`;
-      document.body.appendChild(el); setTimeout(() => el.remove(), 1600);
+      document.body.appendChild(el); setTimeout(() => { el.remove(); nextCut(); }, x.rar === 4 ? 1500 : 1100);
     }
     // スキルで敵を倒したとき：問題を解いている途中ならすぐ次へ。答えたあと（つぎへ待ち）や READY 中なら、つぎへで片づける
     function killCheck() {
@@ -2016,8 +2033,8 @@ export function makeRPG(ctx) {
         else { st.bonusT += 10; st.left += 10; st.total += 10; pop('ひらめき！ +10秒', 'info'); } // ○× の問題では制限時間+10秒
         bgm.sfx('skill');
       }
-      if (self.rar === 4) cutIn(self); else toast(`${self.name}「${self.skill.name}」${x !== self ? `→ ${x.skill.name}` : ''}`);
-      hsay(self.id === 'hero' ? (k.kind === 'hint' ? 'hint' : k.kind === 'dmg' ? 'shot' : k.kind === 'healguard' ? 'thanks' : k.kind === 'stardust' ? 'stardust' : 'today') : k.kind === 'heal' ? 'heal' : 'skill');
+      if (self.id !== 'hero') cutIn(self); // 仲間のスキルはカットイン（発動した仲間の顔と名前）。主人公は吹き出しで話す
+      if (self.id === 'hero') hsay(self.id === 'hero' ? (k.kind === 'hint' ? 'hint' : k.kind === 'dmg' ? 'shot' : k.kind === 'healguard' ? 'thanks' : k.kind === 'stardust' ? 'stardust' : 'today') : k.kind === 'heal' ? 'heal' : 'skill');
       drawTeam();
     }
 
