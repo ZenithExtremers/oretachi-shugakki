@@ -1203,3 +1203,69 @@ Object.assign(MID_ART, {
 <path d="M46 66 q14 8 28 0" stroke="#ef4444" stroke-width="3" fill="none"/>
 <g fill="#d6d3d1" opacity=".7">${[[18, 30], [100, 24], [88, 12], [26, 14]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5"/>`).join('')}</g>`),
 });
+
+// ===== 毒と兵器の章（エクストラ章 v4.27）=====
+// ⑦ ラスボス「毒の女王ベラドンナ」：紫の花冠と黒い実、ナス科の葉のドレス
+const bella = lframe('b', '#f5d0fe', '#4a044e', `
+<g fill="#a3e635" opacity=".25">${[[30, 120, 18], [130, 110, 22], [80, 150, 26]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>
+<path d="M36 156 q4 -60 44 -66 q40 6 44 66z" fill="#166534" stroke="${LK}" stroke-width="3"/>
+<g fill="#15803d" stroke="${LK}" stroke-width="2">${[[50, 120, -30], [110, 120, 30], [64, 140, -10], [96, 140, 10]].map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="16" ry="8" transform="rotate(${r} ${x} ${y})"/>`).join('')}</g>
+<circle cx="80" cy="70" r="26" fill="#e9d5ff" stroke="${LK}" stroke-width="3"/>
+<path d="M54 64 q26 -30 52 0 q-4 -24 -26 -26 q-22 2 -26 26z" fill="#581c87" stroke="${LK}" stroke-width="2.5"/>
+<g fill="#7e22ce" stroke="${LK}" stroke-width="2">${[[54, 44], [80, 34], [106, 44], [66, 38], [94, 38]].map(([x, y]) => `<path d="M${x} ${y} l-8 -10 l8 3 l8 -3z"/>`).join('')}</g>
+<g fill="#111827">${[[44, 56], [116, 56], [60, 96], [100, 96]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5"/>`).join('')}</g>
+<path d="M68 70 q6 -4 10 1 M92 70 q-6 -4 -10 1" stroke="${LK}" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="72" cy="72" r="2.5" fill="#a21caf"/><circle cx="88" cy="72" r="2.5" fill="#a21caf"/>
+<path d="M72 84 q8 5 16 0" stroke="#86198f" stroke-width="3" fill="none" stroke-linecap="round"/>
+${lcrown(80, 26, 0.7, 'b')}`);
+// ⑦' 仲間の★★★★「エースパイロット」：ヘルメットとバイザー、背後にステルス機の影（架空の人物）
+const aceAlly = lframe('ac', '#bae6fd', '#0c4a6e', `
+<path d="M80 22 l60 52 l-24 4 l-36 -16 l-36 16 l-24 -4z" fill="#1e293b" opacity=".7"/>
+<path d="M40 156 q4 -50 40 -56 q36 6 40 56z" fill="#3f6212" stroke="${LK}" stroke-width="3"/>
+<rect x="58" y="112" width="44" height="10" rx="3" fill="#a16207" stroke="${LK}" stroke-width="2"/>
+<circle cx="80" cy="82" r="28" fill="#f5d0b0" stroke="${LK}" stroke-width="3"/>
+<path d="M50 82 q0 -36 30 -38 q30 2 30 38 l-6 -4 q-2 -24 -24 -26 q-22 2 -24 26z" fill="#e2e8f0" stroke="${LK}" stroke-width="3"/>
+<path d="M58 70 q22 -10 44 0 v10 q-22 8 -44 0z" fill="url(#gac)" stroke="${LK}" stroke-width="2.5" opacity=".9"/>
+<path d="M70 98 q10 6 20 0" stroke="${LK}" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M112 92 l14 -4" stroke="#475569" stroke-width="4"/>
+<path d="M30 126 l-14 6 M132 128 l14 4" stroke="#7dd3fc" stroke-width="3"/>`);
+Object.assign(LAST_ART, { bella });
+Object.assign(CHAR_ART, { ace: aceAlly,
+  // 化学防護の衛生兵（章の★集めの仲間 ★★★）：防護服とマスク、腕に救護のマーク（架空の人物）
+  eiseihei: wrap('eiseihei', '#d9f99d', '#365314', `
+<path d="M24 120 q2 -46 36 -52 q34 6 36 52z" fill="#a3e635" stroke="${OL}" stroke-width="3"/>
+<rect x="30" y="80" width="14" height="14" rx="2" fill="#fff" stroke="${OL}" stroke-width="2"/><path d="M37 83 v8 M33 87 h8" stroke="#dc2626" stroke-width="3"/>
+<path d="M32 60 q0 -36 28 -38 q28 2 28 38 q0 16 -28 18 q-28 -2 -28 -18z" fill="#84cc16" stroke="${OL}" stroke-width="3"/>
+<ellipse cx="60" cy="54" rx="22" ry="14" fill="#e0f2fe" stroke="${OL}" stroke-width="2.5" opacity=".95"/>
+${eyes(54)}
+<rect x="50" y="68" width="20" height="14" rx="5" fill="#365314" stroke="${OL}" stroke-width="2.5"/><g stroke="#a3e635" stroke-width="1.5"><path d="M53 72 h14 M53 76 h14"/></g>
+<path d="M90 92 l14 -14 l6 6 l-14 14z" fill="url(#gd-eiseihei)" stroke="${OL}" stroke-width="2"/>`),
+  // 査察官（中間ボスの報酬 ★★★）：クリップボードとルーペ、腕章（架空の人物）
+  sasatsukan: wrap('sasatsukan', '#e0f2fe', '#1e3a8a', `
+<path d="M24 120 q2 -46 36 -52 q34 6 36 52z" fill="#1e3a8a" stroke="${OL}" stroke-width="3"/>
+<path d="M52 70 l8 14 l8 -14" fill="#fff" stroke="${OL}" stroke-width="2"/><path d="M58 84 l2 22 l2 -22" fill="#dc2626"/>
+<rect x="28" y="84" width="16" height="8" fill="url(#gd-sasatsukan)" stroke="${OL}" stroke-width="1.5"/>
+<circle cx="60" cy="50" r="20" fill="#f5d0b0" stroke="${OL}" stroke-width="3"/>
+<path d="M40 46 q2 -22 20 -22 q18 0 20 22 q-6 -10 -20 -10 q-14 0 -20 10z" fill="#334155" stroke="${OL}" stroke-width="2.5"/>
+${eyes(52)}<path d="M54 62 h12" stroke="${OL}" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="74" y="78" width="26" height="32" rx="3" fill="#fef3c7" stroke="${OL}" stroke-width="2.5"/><path d="M80 88 h14 M80 94 h14 M80 100 h10" stroke="#64748b" stroke-width="2"/>
+<circle cx="24" cy="64" r="10" fill="#e0f2fe" fill-opacity=".7" stroke="${OL}" stroke-width="3"/><path d="M31 71 l10 10" stroke="${OL}" stroke-width="4" stroke-linecap="round"/>`),
+});
+// 中間ボス「毒ガスの塹壕」：黄緑の塩素雲 → 塹壕の亡霊兵 → 禁忌の兵器庫
+Object.assign(MID_ART, {
+  chlorine: wrap('chlorine', '#ecfccb', '#3f6212', `
+<path d="M0 98 h120 v22 h-120z" fill="#78350f"/><path d="M0 98 l10 -6 l10 6 l10 -6 l10 6 l10 -6 l10 6 l10 -6 l10 6 l10 -6 l10 6 l10 -6 l10 6" stroke="#64748b" stroke-width="2" fill="none"/>
+<path d="M18 80 q-14 -2 -10 -18 q4 -12 18 -10 q2 -20 26 -22 q22 0 28 16 q22 -6 30 12 q10 22 -12 24z" fill="#bef264" stroke="${OL}" stroke-width="3"/>
+${eyes(62, '#3f6212')}<path d="M48 76 q12 -6 24 0" stroke="${OL}" stroke-width="2.5" fill="none"/>`),
+  trenchghost: wrap('trenchghost', '#e7e5e4', '#44403c', `
+<path d="M0 96 h120 v24 h-120z" fill="#57534e"/>
+<path d="M30 116 q-6 -64 30 -74 q36 10 30 74 l-7 -8 l-8 8 l-7 -8 l-8 8 l-7 -8 l-8 8z" fill="#d6d3d1" fill-opacity=".9" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/>
+<path d="M36 46 q24 -22 48 0 l-4 6 h-40z" fill="#57534e" stroke="${OL}" stroke-width="3"/><path d="M30 50 h60" stroke="${OL}" stroke-width="3"/>
+<rect x="44" y="66" width="32" height="14" rx="5" fill="#a8a29e" stroke="${OL}" stroke-width="2"/>
+<circle cx="50" cy="58" r="3.5" fill="#1f2937"/><circle cx="70" cy="58" r="3.5" fill="#1f2937"/>`),
+  arsenal: wrap('arsenal', '#fecaca', '#450a0a', `
+<path d="M14 116 v-56 l46 -30 l46 30 v56z" fill="#44403c" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/>
+<rect x="40" y="70" width="40" height="46" fill="#1c1917" stroke="${OL}" stroke-width="3"/>
+<g fill="#facc15" stroke="${OL}" stroke-width="1.5">${[[48, 96], [60, 100], [72, 96]].map(([x, y]) => `<rect x="${x - 5}" y="${y - 10}" width="10" height="16" rx="3"/>`).join('')}</g>
+<path d="M40 70 l40 46 M80 70 l-40 46" stroke="#dc2626" stroke-width="4"/>
+<path d="M34 54 l12 4 M86 54 l-12 4" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/><circle cx="44" cy="62" r="3" fill="#ef4444"/><circle cx="76" cy="62" r="3" fill="#ef4444"/>`),
+});

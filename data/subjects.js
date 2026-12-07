@@ -83,4 +83,13 @@ export default [
     color: '#65a30d',
     module: './kyoryu/index.js',
   },
+  {
+    id: 'doku',
+    name: '毒と兵器',
+    short: '毒と兵器',
+    mark: '兵器',
+    sub: '毒と薬・化学兵器の禁止から戦闘機・軍縮まで ・ 4択',
+    color: '#7e22ce',
+    module: './doku/index.js',
+  },
 ];
