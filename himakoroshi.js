@@ -160,7 +160,7 @@ const LINES = {
 const NOFOOD = ['知恵の実がない…勉強してきて', '計算アタックや本編の正解で🌰知恵の実がもらえるよ'];
 const partner = () => (S.partner === 'owl' || S.partner === 'hero' || (S.rpg && S.rpg.owned && S.rpg.owned[S.partner]) ? S.partner : 'owl');
 const say = (k) => { const set = LINES[partner()] || LINES.owl; const a = set[k] || (k === 'nofood' ? NOFOOD : LINES.owl[k]); const el = $('#hk-say'); if (el) el.textContent = a[rnd(a.length)]; };
-function renderTop() { const p = typeof document !== 'undefined' && document.getElementById('hk-food'); if (p) p.textContent = `🌰 ${S.food}　💎 ${S.rpg?.mats || 0}`; } // 知恵の実と覚醒の結晶
+function renderTop() { const p = typeof document !== 'undefined' && document.getElementById('hk-food'); if (p) p.textContent = `🪙${(S.rpg?.coins || 0).toLocaleString()} 🌰${S.food} 💎${S.rpg?.mats || 0}`; } // 知恵の実と覚醒の結晶
 // いまのキャラの記録 { lv, exp } と表示名
 function partnerRec() {
   const id = partner();
@@ -282,6 +282,7 @@ function renderTab() {
   const th = document.documentElement.dataset.theme;
   document.body.classList.toggle('rp-day', tab === 'quest' && (th === 'light' || (!th && !matchMedia('(prefers-color-scheme: dark)').matches)));
   const h1 = $root?.querySelector('.top h1'); if (h1) h1.textContent = tab === 'quest' ? '冒険' : 'ヒマコロシ';
+  const bk = $root?.querySelector('.top [data-act="back"]'); if (bk) { bk.querySelector('.bk-to')?.remove(); bk.insertAdjacentHTML('beforeend', `<span class="bk-to">${tab === 'quest' ? 'ヒマコロシ' : 'ホーム'}</span>`); } // 左上の＜で戻る先を書く
   if (tab !== 'quest' && rpg) { rpg.leave(); bgm.play(TAB_SONG[tab]); }
   if (tab === 'hist') { m.onclick = null; hist.render(m); renderTop(); return; }
   if (tab === 'quest') {

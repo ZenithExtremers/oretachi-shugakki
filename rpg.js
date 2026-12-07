@@ -473,22 +473,24 @@ export function makeRPG(ctx) {
   const teamPower = (subj) => team().reduce((a, x) => a + power(x.id, subj), 0);
   const SUBJNAME = (k) => (SUBJ.find((x) => x[0] === k) || [k, k])[1];
   // 自動編成：今の科目で戦闘力の高い順に3人
-  function autoParty() {
-    const r = R();
-    r.party = Object.keys(CHARS).filter((id) => r.owned[id]).sort((a, b) => power(b) - power(a)).slice(0, 3);
+  function autoParty(subj = R().subj, fitFirst = false) {
+    const r = R(), fit = (id) => { const c = CHARS[id]; return subjHit(c.subj, subj) || (c.bonus?.[subj] || 0) > 1 ? 1 : 0; };
+    r.party = Object.keys(CHARS).filter((id) => r.owned[id]).sort((a, b) => (fitFirst ? fit(b) - fit(a) : 0) || power(b, subj) - power(a, subj)).slice(0, 3);
     save();
   }
   const darkOv = () => document.getElementById('hk-ov')?.classList.add('rp-ov');
 
   /* ---------- 冒険（ゲーム画面）：下のゲーム用タブで マップ・編成・ガチャ・図鑑・目標 ---------- */
   let gtab = 'map', $m = null, mapView = 'chapters', mapDiff = 0; // マップ：章の一覧 → ステージ（難易度タブ）
+  const gachaReady = () => { const r = R(); return (r.tickets || 0) > 0 || (r.shards || 0) >= SHARD_NEED; }; // 無料チケット・欠片の交換
+  const revReady = () => ['exp', 'coin'].some((k) => (revDay()[k] || 0) < REV_DAY); // 今日の復讐ステージが残っている
   const GTABS = [['map', '🗺️', 'マップ'], ['gacha', '🎁', 'ガチャ'], ['revenge', '👻', '復讐'], ['zukan', '📖', '図鑑'], ['goals', '🎯', '目標']];
   async function renderQuestTab(m) {
     $m = m;
     if (!lectures) lectures = await api.lectures();
     const canClaim = goalList().some((g) => g.done && !g.got);
     m.innerHTML = `<div id="rp-page"></div>
-      <nav class="rp-gnav">${GTABS.map(([k, i, n]) => `<button data-gtab="${k}" class="${k === gtab ? 'on' : ''}"><span class="i">${i}</span>${n}${k === 'goals' && canClaim ? '<em class="rp-dot"></em>' : ''}</button>`).join('')}</nav>`;
+      <nav class="rp-gnav">${GTABS.map(([k, i, n]) => `<button data-gtab="${k}" class="${k === gtab ? 'on' : ''}"><span class="i">${i}</span>${n}${(k === 'goals' && canClaim) || (k === 'gacha' && gachaReady()) || (k === 'revenge' && revReady()) ? '<em class="rp-dot"></em>' : ''}</button>`).join('')}</nav>`;
     m.onclick = (e) => {
       const b = e.target.closest('[data-gtab]'); if (!b) return;
       bgm.sfx('tap'); gtab = b.dataset.gtab; renderQuestTab(m);
@@ -556,6 +558,7 @@ export function makeRPG(ctx) {
           <div class="rp-lv">Lv.${r.hero.lv}<span class="rp-exp"><i style="width:${(r.hero.exp / needExp(r.hero.lv)) * 100}%"></i></span></div></div>
         <div class="rp-hudright"><span class="rp-coin">🪙 ${r.coins}</span><span class="rp-powrow"><button class="rp-btn rp-partyb" data-party>👥 編成</button><span class="rp-pow">戦闘力 <b>${teamPower(r.subj).toLocaleString()}</b></span></span></div>
       </div>
+      ${(() => { const L = r.lastPlay; if (!L || !lectures[L.subj] || !CHAPTERS.some((c) => c.id === L.subj)) return ''; const lb = L.k === 'mid' ? '中間ボス' : L.k === 'last' ? 'ラスボス' : `${(lectures[L.subj][L.k] || '').match(/^(第\S+?回)/)?.[1] || ''} ${L.n === bossOf(L.subj) ? 'BOSS' : 'STAGE ' + L.n}`; return `<button class="rp-cont" data-cont><span>▶ 続きから</span><b>${chNo(L.subj)} ${esc(SUBJNAME(L.subj))} ・ ${esc(lb)}</b><small>${DIFF[L.d].tag}${DIFF[L.d].name}</small></button>`; })()}
       <h3 class="rp-zsec">章を選ぶ</h3>
       <div class="seg rp-seg rp-chtab" role="group"><button data-chtab="main" aria-pressed="${!exTab}">本編</button><button data-chtab="extra" aria-pressed="${exTab}">エクストラ${EXTRA_CH.some((c) => claimable(c.id)) ? '<em class="rp-dot"></em>' : ''}</button></div>
       ${exTab ? '<p class="rp-tip">エクストラ章は最初から遊べる。後ろの回ほど敵が強い。</p>' : ''}
@@ -569,12 +572,17 @@ export function makeRPG(ctx) {
           <span class="rp-chno">${chNo(c.id)}</span>
           <span class="rp-chbody"><b>${esc(c.name)}</b><small>${esc(c.sub)} ・ ${lecs.length}エリア</small>
             <span class="rp-chbar"><i style="width:${total ? (done / total) * 100 : 0}%"></i></span>
-            <small>クリア ${done}/${total}　<i class="rp-stars">★</i> ${sg}/${stt}${done === total && total ? '　🏆 制覇' : ''}</small></span>
+            <small>クリア ${done}/${total}　<i class="rp-stars">★</i> ${sg}/${stt}${done === total && total ? '　🏆 制覇' : ''}</small>
+            <span class="rp-chd">${['N', 'H', 'G'].map((h, d) => `<em class="d${d}">${h} ${lecs.filter((k) => (r.stars[`${c.id}-${k}-${bossOf(c.id)}#${d}`] || 0) > 0).length}/${lecs.length}</em>`).join('')}</span></span>
           <span class="rp-chboss">${boss[1]}</span>
         </button>`;
       }).join('')}</div>
       <p class="rp-tip">章を選ぶと、その章のステージに挑める。</p>`;
     m.onclick = (e) => {
+      if (e.target.closest('[data-cont]')) { // 前回のステージへワンタップ（出撃前の画面を開く）
+        e.stopPropagation(); bgm.sfx('tap'); const L = R().lastPlay; R().subj = L.subj; mapDiff = L.d; save(); mapView = 'stages'; renderMap(m); window.scrollTo(0, 0);
+        if (L.k === 'mid') openMid(m, L.subj); else if (L.k === 'last') openLast(m, L.subj); else openStage(m, L.subj, L.k, L.n); return;
+      }
       const tb = e.target.closest('[data-chtab]');
       if (tb) { e.stopPropagation(); bgm.sfx('tap'); R().chTab = tb.dataset.chtab; save(); renderChapters(m); return; }
       const c = e.target.closest('[data-chap]');
@@ -632,6 +640,7 @@ export function makeRPG(ctx) {
           <div class="rp-faces">${t.map((x) => iconHTML(x.id, 'sm')).join('')}${Array(4 - t.length).fill('<span class="rp-face sm empty">＋</span>').join('')}</div>
           <div class="rp-stat"><span class="rp-powrow"><button class="rp-btn rp-partyb" data-party>👥 編成</button><span class="rp-pow">戦闘力 <b>${teamPower(r.subj).toLocaleString()}</b></span></span><span>HP <b>${t.reduce((a, x) => a + x.hp, 0)}</b>　攻撃 <b>${t.reduce((a, x) => a + x.atk, 0)}</b></span></div>
         </div>
+        ${(() => { const ks = Object.keys(lectures[r.subj] || {}), on = ks.filter((k) => lecDone(r.subj, k) >= LEC_NEED).length; return `<button class="rp-studyb${on ? ' on' : ''}" data-rp="study"><span>📚 勉強ボーナス</span><b>${on ? `${on}/${ks.length}回で 攻撃×${LEC_BONUS}` : `まだなし`}</b><small>本編でその回を今日${LEC_NEED}問正解 → その回で攻撃×${LEC_BONUS}</small><i>本編へ ›</i></button>`; })()}
         <button class="rp-chback" data-rp="chapters">‹ 章の一覧<b>${chNo(r.subj)} ${esc((CHAPTERS.find((c) => c.id === r.subj) || {}).name || '')}</b></button>
       </div>
       <div class="rp-dtabs" role="tablist">${DIFF.map((x, i) => `<button data-rp="diff" data-d="${i}" class="d${i}${mapDiff === i ? ' on' : ''}">${x.tag}${x.name}${i ? `<small>報酬×${x.rew}</small>` : ''}</button>`).join('')}</div>
@@ -672,6 +681,7 @@ export function makeRPG(ctx) {
       }
       else if (a === 'rename') openRename();
       else if (a === 'talk') toast(`${heroName()}「${pick(HLINE.map)}」`);
+      else if (a === 'study') { location.hash = `#/s/${R().subj}`; }
       else if (a === 'lecb') toast(+b.dataset.n >= LEC_NEED ? `📚 今日、本編でこの回を${LEC_NEED}問以上正解！この回のバトルは攻撃×${LEC_BONUS}（今日だけ）` : `📚 本編でこの回をあと${LEC_NEED - b.dataset.n}問正解すると、今日はこの回のバトルで攻撃×${LEC_BONUS}`);
       else if (a === 'sound') {
         const r2 = R(); r2.sound = r2.sound === 'bgm' ? 'silent' : 'bgm'; save();
@@ -704,6 +714,7 @@ export function makeRPG(ctx) {
         <div class="rp-sbest">この難易度の記録 <i class="rp-stars">${starTxt(st[d])}</i>${d ? `　報酬×${DIFF[d].rew}` : ''}</div>
         ${(() => { const rn = r.runs?.[`${id}#${d}`] || 0; return rn ? `<div class="rp-runs">🔁 ${rn}回クリア済み：次の報酬×${Math.round(Math.max(0.3, 1 - 0.1 * rn) * 100)}%</div>` : ''; })()}
         ${recHTML(exRec(subj, d, Object.keys(lectures[subj]).indexOf(String(k))))}
+        ${(() => { const n0 = lecDone(subj, k); return `<p class="rp-sbonus${n0 >= LEC_NEED ? ' on' : ''}">${n0 >= LEC_NEED ? `📚 勉強ボーナス発動中：攻撃×${LEC_BONUS}` : `📚 本編でこの回をあと${LEC_NEED - n0}問正解すると 攻撃×${LEC_BONUS}`}</p>`; })()}
         <p class="rp-starrule">★1 クリア　★2 HPを半分以上残す　★3 ノーミス</p>
         <p class="rp-ssay">${esc(heroName())}「${esc(pick(boss ? HLINE.stageBoss : HLINE.stage))}」</p>
         <button class="rp-btn gold big wide" data-go>出撃！</button></div>`;
@@ -798,6 +809,17 @@ export function makeRPG(ctx) {
     const sc = 1 + r.hero.lv / 25; // 敵の攻撃は自分の進み具合に合わせる
     startBattle(r.subj, 'rev', 0, 0, { stage: kind, foes: shuffle(pick.map(revFoe)).map((f) => ({ ...f, atk: Math.round(f.atk * sc), cur: f.hp })) });
   }
+  // 復讐の相手（本編の問題）の正解と解説を見る。本編の科目へもすぐ行ける
+  async function showExp(sid, qid) {
+    const q = await api.questionById(sid, qid); if (!q) return;
+    openOv('📖 解説'); darkOv();
+    const strip = (h) => String(h).replace(/<(?!\/?(code|b|pre|br)\b)[^>]*>/g, ' ');
+    body().innerHTML = `<div class="card rp-full rp-expcard">${q.body || ''}<div class="q-text">${q.q}</div>${q.qcode || ''}
+      <div class="rp-rx"><em class="ok">正解</em><span>${strip(q.choices[q.answer])}</span></div>
+      <div class="rp-rx"><em>解説</em><span>${q.exp}</span></div>
+      <button class="btn wide mt" data-gostudy="${esc(sid)}">📚 本編の「${esc(SUBJNAME(sid))}」で復習する ›</button></div>`;
+    body().querySelector('[data-gostudy]').onclick = () => { closeOv(); location.hash = `#/s/${sid}`; };
+  }
   async function renderRevenge(m) {
     m.innerHTML = '<p class="rp-tip">恨みを数えています…</p>';
     const items = revCache = await revengeItems();
@@ -807,8 +829,8 @@ export function makeRPG(ctx) {
     m.innerHTML = `
       <div class="rp-revhead"><b>👻 復讐</b><span>過去に負けた問題が、怨念になって襲ってくる。正解すれば一撃で晴らせる。</span></div>
       ${(() => { const left = (k) => REV_DAY - (revDay()[k] || 0); return `<h3 class="rp-zsec">🎯 復讐ステージ（それぞれ1日${REV_DAY}回）</h3>
-        <div class="rp-revst"><button class="rp-btn big wide rp-rvexp" data-rvst="exp" ${left('exp') > 0 ? '' : 'disabled'}>📘 経験値の復讐<small>EXP と🌰がたくさん ・ のこり ${left('exp')}/${REV_DAY}</small></button>
-        <button class="rp-btn big wide gold rp-rvcoin" data-rvst="coin" ${left('coin') > 0 ? '' : 'disabled'}>🪙 コインの復讐<small>コインがたくさん ・ のこり ${left('coin')}/${REV_DAY}</small></button></div>
+        <div class="rp-revst"><button class="rp-btn big wide rp-rvexp" data-rvst="exp" ${left('exp') > 0 ? '' : 'disabled'}>📘 経験値の復讐<small>EXP・🌰 ・ のこり ${left('exp')}/${REV_DAY}</small></button>
+        <button class="rp-btn big wide gold rp-rvcoin" data-rvst="coin" ${left('coin') > 0 ? '' : 'disabled'}>🪙 コインの復讐<small>コイン ・ のこり ${left('coin')}/${REV_DAY}</small></button></div>
         <p class="rp-tip">復讐リストの相手が5体出る（足りないぶんはクリアした章の単語）。正解すれば一撃。報酬は正解した数に応じて。</p>`; })()}
       ${items.length ? `
         <div class="rp-revcount"><span>本編の問題 <b>${nq}</b></span><span>単語 <b>${nw}</b></span><span>晴らした恨み <b>${r.rev.n}</b></span></div>
@@ -816,10 +838,12 @@ export function makeRPG(ctx) {
         <button class="rp-btn gold big wide" data-rev="5">⚔️ 復讐する（${Math.min(5, items.length)}体）</button>
         ${items.length >= 10 ? `<button class="rp-btn big wide rp-rush" data-rev="rush">😈 怨念ボスラッシュ（${Math.min(30, items.length)}体連続・全問正解で称号「復讐の鬼」）</button>` : `<p class="rp-tip">恨みが10個たまると「怨念ボスラッシュ」が解放される（あと${10 - items.length}）</p>`}
         <h3 class="rp-zsec">恨みのリスト</h3>
-        <div class="rp-revlist">${items.slice(0, 40).map((it) => `<div class="rp-revitem${it.nemesis ? ' nem' : ''}"><span class="rp-revic">${revFoe(it).icon}</span><div>${nm(it)}</div><em>${it.w ? it.w + '敗' : '📨'}</em></div>`).join('')}</div>`
+        <div class="rp-revlist">${items.slice(0, 40).map((it) => `<div class="rp-revitem${it.nemesis ? ' nem' : ''}"><span class="rp-revic">${revFoe(it).icon}</span><div>${nm(it)}${it.kind === 'q' ? `<button class="rp-revexp" data-revexp="${esc(it.sid)}|${esc(it.qid)}">📖 解説を見る</button>` : ''}</div><em>${it.w ? it.w + '敗' : '📨'}</em></div>`).join('')}</div>`
       : `<div class="rp-revpeace"><span>🕊️</span><b>恨みはすべて晴らした。平和です。</b><small>本編や冒険で間違えた問題・単語が、ここに復讐の相手として現れる。</small></div>`}
       ${r.rev.log.length ? `<h3 class="rp-zsec">リベンジ図鑑（晴らした恨み）</h3><div class="rp-revlist done">${r.rev.log.slice(0, 20).map((x) => `<div class="rp-revitem"><span class="rp-revic">✅</span><div>${esc(x.name)}<small>${x.w}敗からの復讐 ・ ${new Date(x.at).getMonth() + 1}/${new Date(x.at).getDate()}</small></div></div>`).join('')}</div>` : ''}`;
     m.onclick = (e) => {
+      const xb = e.target.closest('[data-revexp]');
+      if (xb) { e.stopPropagation(); bgm.sfx('tap'); const [sid, qid] = xb.dataset.revexp.split('|'); return showExp(sid, qid); }
       const sb = e.target.closest('[data-rvst]');
       if (sb && !sb.disabled) { e.stopPropagation(); bgm.sfx('tap'); return startRevStage(sb.dataset.rvst); }
       const b = e.target.closest('[data-rev]'); if (!b) return;
@@ -843,6 +867,15 @@ export function makeRPG(ctx) {
   const ZCOMP = { ally: { mats: 3, label: `${MAT.icon}×3` }, enemy: { coins: 500, ticket: 1, label: '🪙500＋🎟️' } };
   const zrewList = (mode, total) => [...Array(Math.floor(total / ZSTEP)).keys()].map((i) => ({ n: (i + 1) * ZSTEP, ...zrewAt(mode, (i + 1) * ZSTEP) })).concat([{ n: total, comp: true, ...ZCOMP[mode] }]);
   const allyList = () => visibleChars().map((id) => ({ id, key: id, ...CHARS[id] }));
+  // 図鑑のマスに出す短い入手のヒント（くわしくはタップ）
+  function hintShort(id) {
+    const c = CHARS[id];
+    if (c.limited === 'last') return 'ラスボス報酬';
+    if (c.limited === 'mid') return MID[Object.keys(MID).find((k) => MID[k].reward === id)]?.hidden ? 'どこかに…' : '中間ボス報酬';
+    if (c.limited) return `${chNo(c.limited)} ★集め`;
+    const g = c.gacha && c.gacha !== 'all' ? c.gacha : c.rar === 4 ? 'all' : 'aki';
+    return g === 'all' ? 'ガチャ' : `${{ toeic: 'TOEIC', menkyo: '免許', uchu: '宇宙', aki: '秋学期' }[g] || ''}ガチャ`;
+  }
   function howToGet(id) {
     const c = CHARS[id];
     if (!c.limited && c.gacha && c.gacha !== 'all') return `${c.gacha === 'toeic' ? 'TOEIC ガチャ' : c.gacha === 'menkyo' ? '免許ガチャ' : c.gacha === 'uchu' ? '宇宙ガチャ' : '秋学期ガチャ'}（${RAR[c.rar]}${c.rar === 4 ? '・限定' : ''}）`;
@@ -857,11 +890,11 @@ export function makeRPG(ctx) {
     const lecName = (k) => (lectures[zsubj][k] || `第${k}回`);
     // 一覧と絞り込み
     const FIL = ally
-      ? [['all', 'すべて'], ['4', '★★★★'], ['3', '★★★'], ['2', '★★'], ['1', '★'], ['lim', '限定']]
+      ? [['all', 'すべて'], ['miss', '未登録'], ['gacha', 'ガチャ'], ['lim', '章の報酬'], ['4', '★★★★'], ['3', '★★★'], ['2', '★★'], ['1', '★']]
       : [['all', 'すべて'], ['boss', 'ボス'], ['mid', '中間・ラスボス'], ['rare', 'レア'], ['zako', '雑魚']];
     const full = ally ? allyList() : allEnemies(zsubj, hiddenKnown(zsubj));
     const has = (x) => (ally ? !!r.owned[x.id] : !!r.zukan[x.key]);
-    const pass = (x) => zfil === 'all' || (ally ? (zfil === 'lim' ? !!x.limited : String(x.rar) === zfil)
+    const pass = (x) => zfil === 'all' || (ally ? (zfil === 'lim' ? !!x.limited : zfil === 'miss' ? !has(x) : zfil === 'gacha' ? !x.limited : String(x.rar) === zfil)
       : zfil === 'boss' ? x.kind === 'boss' : zfil === 'mid' ? x.kind === 'mid' || x.kind === 'last' : zfil === 'rare' ? x.kind === 'rare' || x.kind === 'srare' : x.kind === 'lec' || x.kind === 'common');
     const list = full.filter(pass);
     const got = full.filter(has).length, rate = full.length ? got / full.length : 0;
@@ -875,7 +908,7 @@ export function makeRPG(ctx) {
     const icon = (x) => (ally ? iconHTML(x.id) : `<span class="rp-zi">${x.icon}</span>`);
     const secret = (x) => ally && x.rar === 4 && !has(x); // ★★★★は出るまで影も見せない
     const cell = (x) => `<button class="rp-zk${has(x) ? '' : ' unk'}${secret(x) ? ' secret' : ''}${!ally && x.kind === 'boss' ? ' boss' : ''}${!ally && (x.kind === 'rare' || x.kind === 'srare') ? ' rare' : ''}${ally ? ' r' + x.rar : ''}" data-z="${esc(x.key)}">
-        <span class="rp-zic">${secret(x) ? '<b>？</b>' : icon(x)}</span><small>${has(x) ? esc(x.name) : '？？？'}</small>${ally && !secret(x) ? `<i class="rp-zr">${RAR[x.rar]}</i>` : ''}</button>`;
+        <span class="rp-zic">${secret(x) ? '<b>？</b>' : icon(x)}</span><small>${has(x) ? esc(x.name) : '？？？'}</small>${ally && !has(x) ? `<em class="rp-zhint">${esc(hintShort(x.id))}</em>` : ''}${ally && !secret(x) ? `<i class="rp-zr">${RAR[x.rar]}</i>` : ''}</button>`;
     // 敵図鑑は種類ごとの見出しでまとめる（絞り込みなしのとき）
     const groups = ally
       ? [[zfil === 'all' ? '' : '', list]]
@@ -968,11 +1001,18 @@ export function makeRPG(ctx) {
     const gl = goalList();
     const row = (x) => `<div class="rp-goal${x.got ? ' got' : x.done ? ' done' : ''}">
       <div><b>${esc(x.name)}</b><span class="rp-gbar"><i style="width:${Math.min(100, (x.v / x.n) * 100)}%"></i></span><small>${Math.min(x.v, x.n)} / ${x.n}　報酬 🪙${x.coins} 🌰${x.food}</small></div>
-      ${x.got ? '<span class="rp-gok">✓ 受け取り済み</span>' : `<button class="rp-btn gold" data-claim="${x.scope}:${x.id}" ${x.done ? '' : 'disabled'}>受け取る</button>`}</div>`;
+      ${x.got ? '<span class="rp-gok">✓ 受け取り済み</span>' : x.done ? `<button class="rp-btn gold" data-claim="${x.scope}:${x.id}">受け取る</button>` : '<span class="rp-gno">未達成</span>'}</div>`;
+    const ready = gl.filter((x) => x.done && !x.got);
     m.innerHTML = `
+      ${ready.length ? `<button class="rp-btn gold big wide rp-claimall" data-claimall>🎁 まとめて受け取る（${ready.length}件 ・ 🪙${ready.reduce((a, x) => a + x.coins, 0)} 🌰${ready.reduce((a, x) => a + x.food, 0)}）</button>` : ''}
       <div class="rp-zhead"><b>🎯 デイリー目標</b><span>毎日0時に更新</span></div>${gl.filter((x) => x.scope === 'd').map(row).join('')}
       <div class="rp-zhead mt"><b>🏅 ウィークリー目標</b><span>毎週月曜に更新</span></div>${gl.filter((x) => x.scope === 'w').map(row).join('')}`;
     m.onclick = (e) => {
+      if (e.target.closest('[data-claimall]')) {
+        e.stopPropagation(); const g = goalState(); let c = 0, f = 0;
+        for (const x of gl) if (x.done && !x.got) { g[x.scope + 'c'][x.id] = 1; c += x.coins; f += x.food; }
+        R().coins += c; addFood(f); save(); ctx.renderTop?.(); bgm.sfx('win'); toast(`🪙${c} と 🌰${f} をまとめてゲット！`); renderQuestTab($m); return;
+      }
       const b = e.target.closest('[data-claim]'); if (!b || b.disabled) return;
       e.stopPropagation();
       const [sc, id] = b.dataset.claim.split(':'), g = goalState(), x = gl.find((y) => y.scope === sc && y.id === id);
@@ -1022,7 +1062,7 @@ export function makeRPG(ctx) {
   function feedTo(id, o, n) { return addExp(id, o, FEED_EXP * n); }
   const PRESET_MAX = 5; // 保存できる編成の数
   function openParty(B) {
-    let sel = null, sort = 'pw', pfil = 'all', editing = null, delArm = null, showSk = false, showSkin = false;
+    let sel = null, sort = 'pw', pfil = 'all', psubj = R().subj, editing = null, delArm = null, showSk = false, showSkin = false;
     // 主人公：今のスキル・スキンだけ見せて、横の「変更」で選ぶ（プロフィールは図鑑へ）
     const heroDetail = (r) => {
       const cur = HERO_SKILLS[r.heroSkill || 0] || HERO_SKILLS[0], skin = HERO_SKINS[r.heroSkin || 0] || HERO_SKINS[0];
@@ -1035,21 +1075,23 @@ export function makeRPG(ctx) {
     const draw = () => {
       const r = R(), t = team();
       const ownedIds = Object.keys(CHARS).filter((id) => r.owned[id]);
-      const fitSubj = (id) => { const c = CHARS[id]; return c.subj === 'all' || subjHit(c.subj, r.subj) || (c.bonus?.[r.subj] || 0) > 1; };
-      const sorted = [...ownedIds].filter((id) => pfil === 'all' || (pfil === 'fit' ? fitSubj(id) : pfil === 'r4' ? CHARS[id].rar === 4 : !!CHARS[id].limited)).sort((a, b) => (sort === 'pw' ? power(b) - power(a) : sort === 'lv' ? r.owned[b].lv - r.owned[a].lv : CHARS[b].rar - CHARS[a].rar || r.owned[b].lv - r.owned[a].lv));
+      const fitSubj = (id) => { const c = CHARS[id]; return c.subj === 'all' || subjHit(c.subj, psubj) || (c.bonus?.[psubj] || 0) > 1; };
+      const canUp = (id) => { const o = r.owned[id]; if (!o || o.lv >= capOf(id)) return false; return S.food * FEED_EXP >= needExp(o.lv) - o.exp; }; // 🌰で1つ以上レベルが上がる
+      const sorted = [...ownedIds].filter((id) => pfil === 'all' || (pfil === 'fit' ? fitSubj(id) : pfil === 'r4' ? CHARS[id].rar === 4 : !!CHARS[id].limited)).sort((a, b) => (sort === 'pw' ? power(b, psubj) - power(a, psubj) : sort === 'lv' ? r.owned[b].lv - r.owned[a].lv : CHARS[b].rar - CHARS[a].rar || r.owned[b].lv - r.owned[a].lv));
       const unknown = visibleChars().length - ownedIds.length;
       const d = sel ? member(sel) : null;
       const o = sel === 'hero' ? r.hero : sel ? r.owned[sel] : null;
       B.innerHTML = `
         <button class="rp-chback rp-full" data-gtab="map">‹ マップに戻る<b>パーティ編成</b></button>
         <div class="rp-form rp-full">
-          <div class="rp-formhead"><b>編成</b><span>戦闘力 <b>${teamPower(r.subj).toLocaleString()}</b><small>（${esc(SUBJNAME(r.subj))}）</small></span></div>
+          <div class="rp-formhead"><b>編成</b><span>戦闘力 <b>${teamPower(psubj).toLocaleString()}</b></span></div>
+          <label class="rp-psubj">対象の章<select data-psubj>${CHAPTERS.map((c) => `<option value="${c.id}" ${psubj === c.id ? 'selected' : ''}>${esc(chNo(c.id))} ${esc(c.name)}</option>`).join('')}</select></label>
           <div class="rp-slots">
             ${['hero', ...r.party, null, null, null].slice(0, 4).map((id, i) => id
-              ? `<button class="rp-slot${sel === id ? ' sel' : ''}" data-pick="${id}">${iconHTML(id)}<small>${esc(member(id).name)}</small><em>Lv.${member(id).lv}</em><span class="rp-pw">⚔${power(id)}</span>${i === 0 ? '<i class="rp-leader">リーダー</i>' : ''}</button>`
+              ? `<button class="rp-slot${sel === id ? ' sel' : ''}" data-pick="${id}">${iconHTML(id)}<small>${esc(member(id).name)}</small><em>Lv.${member(id).lv}</em><span class="rp-pw">⚔${power(id, psubj)}</span>${i === 0 ? '<i class="rp-leader">リーダー</i>' : ''}</button>`
               : '<span class="rp-slot empty"><span class="rp-face empty">＋</span><small>空き</small></span>').join('')}
           </div>
-          <button class="rp-btn gold wide rp-auto" data-auto>⚡ 自動編成（戦闘力順）</button>
+          <div class="rp-autos"><button class="rp-btn gold rp-auto" data-auto>⚡ 自動編成（戦闘力順）</button><button class="rp-btn rp-auto" data-autofit>🎯 得意優先</button></div>
           <div class="rp-presets"><b>📁 保存した編成</b>
             ${(r.presets || []).map((p, i) => editing === i
               ? `<div class="rp-pset"><input class="hk-input rp-psname" id="rp-psn" maxlength="12" value="${esc(p.name)}"><button class="rp-btn gold" data-psok="${i}">OK</button></div>`
@@ -1062,8 +1104,9 @@ export function makeRPG(ctx) {
           <span class="rp-sort"><button data-sort="pw" aria-pressed="${sort === 'pw'}">戦闘力順</button><button data-sort="rar" aria-pressed="${sort === 'rar'}">★順</button><button data-sort="lv" aria-pressed="${sort === 'lv'}">Lv順</button></span></div>
         <div class="rp-chips rp-full rp-pfil">${[['all', 'すべて'], ['fit', `${SUBJNAME(r.subj)}が得意`], ['r4', '★★★★'], ['lim', '限定']].map(([k, n]) => `<button data-pfil="${k}" aria-pressed="${pfil === k}">${esc(n)}</button>`).join('')}<small>${sorted.length}人</small></div>
         <div class="rp-grid rp-full">
-          ${sorted.map((id) => `<button class="rp-cell r${CHARS[id].rar}${r.party.includes(id) ? ' inp' : ''}${sel === id ? ' sel' : ''}" data-pick="${id}">${iconHTML(id)}<span class="rp-rar">${RAR[CHARS[id].rar]}</span><em>Lv.${r.owned[id].lv}</em><span class="rp-pw">⚔${power(id)}</span>${r.party.includes(id) ? '<i>編成中</i>' : fitSubj(id) && CHARS[id].subj !== 'all' ? '<i class="fit">得意</i>' : ''}</button>`).join('')}
+          ${sorted.map((id) => `<button class="rp-cell r${CHARS[id].rar}${r.party.includes(id) ? ' inp' : ''}${sel === id ? ' sel' : ''}" data-pick="${id}">${iconHTML(id)}<span class="rp-rar">${RAR[CHARS[id].rar]}</span><em>Lv.${r.owned[id].lv}</em><span class="rp-pw">⚔${power(id, psubj)}</span>${canUp(id) ? '<b class="rp-up" title="🌰でレベルアップできる">⬆</b>' : ''}${r.party.includes(id) ? '<i>編成中</i>' : fitSubj(id) && CHARS[id].subj !== 'all' ? '<i class="fit">得意</i>' : ''}</button>`).join('')}
         </div>
+        <p class="muted small rp-full">⬆ は🌰でレベルアップできる仲間。タップして🌰をあげよう</p>
         ${unknown > 0 && pfil === 'all' ? `<p class="muted small rp-full rp-unk">？ まだ出会っていない仲間が ${unknown} 人いる</p>` : ''}
         <p class="muted small rp-full">🌰知恵の実はヒマコロシ全体で共通（今 🌰 ${S.food}）。🌰1つで経験値${FEED_EXP}。</p>
         ${d ? `<div class="rp-detail">
@@ -1083,6 +1126,7 @@ export function makeRPG(ctx) {
           </div></div>` : ''}`;
     };
     draw();
+    B.onchange = (e) => { if (e.target.matches("[data-psubj]")) { psubj = e.target.value; bgm.sfx("tap"); draw(); } };
     B.onclick = (e) => {
       const r = R();
       const sb = e.target.closest('[data-sort]'); if (sb) { sort = sb.dataset.sort; draw(); return; }
@@ -1111,7 +1155,8 @@ export function makeRPG(ctx) {
         if (sel === 'hero') r.heroLb = (r.heroLb || 0) + 1; else r.owned[sel].lb = (r.owned[sel].lb || 0) + MAT.plus; // 限定の仲間：💎1個で上限+5
         save(); bgm.sfx('rare'); toast(`${MAT.icon} 上限開放！ ${sel === 'hero' ? heroName() : CHARS[sel].name} のレベル上限が ${capOf(sel)} になった`); draw(); return;
       }
-      if (e.target.closest('[data-auto]')) { autoParty(); bgm.sfx('skill'); toast(`戦闘力 ${teamPower(r.subj).toLocaleString()} の編成にした！（${SUBJNAME(r.subj)}）`); draw(); return; }
+      if (e.target.closest('[data-auto]')) { autoParty(psubj); bgm.sfx('skill'); toast(`戦闘力 ${teamPower(psubj).toLocaleString()} の編成にした！（${SUBJNAME(psubj)}）`); draw(); return; }
+      if (e.target.closest('[data-autofit]')) { autoParty(psubj, true); bgm.sfx('skill'); toast(`${SUBJNAME(psubj)}が得意な仲間を優先した！`); draw(); return; }
       if (e.target.closest('[data-close-detail]')) { sel = null; draw(); return; }
       const pk = e.target.closest('[data-pick]'); if (pk) { sel = pk.dataset.pick; bgm.sfx('tap'); draw(); return; }
       if (e.target.closest('[data-toggle]') && sel && sel !== 'hero') {
@@ -1252,7 +1297,7 @@ export function makeRPG(ctx) {
     const draw = (res) => {
       const r = R(), left = PITY - pityOf(), G = GACHAS.find((x) => x.id === gk), feat = poolOf(3).slice(0, 3);
       B.innerHTML = `
-        <div class="seg rp-seg rp-gtabs" role="group">${GACHAS.map((x) => `<button data-gk="${x.id}" aria-pressed="${gk === x.id}">${x.name.replace(' ガチャ', '').replace('ガチャ', '')}</button>`).join('')}</div>
+        <div class="rp-chips rp-gtabs" role="group">${GACHAS.map((x) => `<button data-gk="${x.id}" aria-pressed="${gk === x.id}">${x.name.replace(' ガチャ', '').replace('ガチャ', '')}</button>`).join('')}</div>
         <div class="rp-gbanner g-${gk}"><div class="rp-gbt"><b>${G.name}</b><small>${G.sub} ・ ★★★★ 2%・★★★ 4%　10連は★★以上1体確定</small></div>
           <div class="rp-gfeat">${feat.map((id) => `<span>${iconHTML(id)}<small>${esc(CHARS[id].name)}</small></span>`).join('')}</div></div>
         <div class="rp-pity"><span>★★★以上確定まで あと <b>${left}</b> 回</span><span class="rp-pbar"><i style="width:${((PITY - left) / PITY) * 100}%"></i></span></div>
@@ -1292,6 +1337,7 @@ export function makeRPG(ctx) {
 
   /* ---------- バトル ---------- */
   async function startBattle(subj, lec, n, d = 0, rev = null) {
+    if (!rev && lec !== 'rev') { R().lastPlay = { subj, k: String(lec), n, d }; save(); } // 章の一覧の「続きから」用
     const isMid = lec === 'mid', isLast = lec === 'last', isRev = !!rev, LB = isLast ? LAST[subj] : null;
     const lecs = Object.keys(lectures[subj] || {});
     const ci = isRev ? 0 : isLast ? lecs.length - 1 : isMid ? lecs.indexOf(MID[subj].after) : lecs.indexOf(String(lec));
