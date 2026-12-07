@@ -1264,7 +1264,7 @@ export function makeRPG(ctx) {
     const E = ENEMIES[subj], D = DIFF[d];
     // 敵の強さ：章（C/C++ → DB → 設計 → TOEIC）が進むごとに3回ぶん強く（2章の最初＝1章の中盤くらい）＋その章の中の回
     const chx = CHAPTERS.find((c) => c.id === subj);
-    const lvIdx = isRev ? ci : chx?.extra ? ci * 3 : ci + Math.max(0, MAIN_CH.indexOf(chx)) * 3; // 後ろの章ほど強い。エクストラ章は回ごとに本編の章1つぶんずつ強く（第1回＝第1章、第8回＝第8章くらい）
+    const lvIdx = isRev ? ci : chx?.extra ? 32 + ci * 1.5 : ci + Math.max(0, MAIN_CH.indexOf(chx)) * 3; // 後ろの章ほど強い。エクストラ章は本編クリア後（主人公・仲間 Lv.100）向け：第1回から本編のラスボス級、回ごとに少しずつ強く（ラスボスはゲキムズ・Lv.100・正答率90%で章の仲間3人なら4/5勝、宇宙の編成では0/5勝）
     const lvScale = 1 + lvIdx * 0.4 + (isLast ? 0.5 : (n - 1) * (0.3 / nsOf(subj))); // ボスはどの章も +0.3、雑魚ステージは少しずつ強く
     // 雑魚：そのステージ専用の2体を中心に、その回の雑魚・どこにでも出る雑魚から選ぶ。たまにレア（ステージ専用のレアが多め）
     const SG = STAGE[subj]?.[lec] || [];
