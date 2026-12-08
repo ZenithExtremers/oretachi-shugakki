@@ -1269,3 +1269,175 @@ ${eyes(62, '#3f6212')}<path d="M48 76 q12 -6 24 0" stroke="${OL}" stroke-width="
 <path d="M40 70 l40 46 M80 70 l-40 46" stroke="#dc2626" stroke-width="4"/>
 <path d="M34 54 l12 4 M86 54 l-12 4" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/><circle cx="44" cy="62" r="3" fill="#ef4444"/><circle cx="76" cy="62" r="3" fill="#ef4444"/>`),
 });
+
+// ===== 恐竜ガチャ・毒と兵器ガチャの仲間（v4.31.0） =====
+Object.assign(CHAR_ART, {
+  // 化石ほりモグラ（★）：ヘルメットとつるはし、足もとに骨
+  mogura: wrap1('mogura', '#fde68a', '#92400e', `
+<path d="M0 100 q60 -14 120 0 v20 h-120z" fill="#a16207" stroke="${OL}" stroke-width="2.5"/><path d="M70 108 h20 M74 104 a3 3 0 1 0 0 8 M86 104 a3 3 0 1 1 0 8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+<g transform="translate(92 56) rotate(30)"><rect x="-2" y="-4" width="4" height="34" fill="#92400e" stroke="${OL}" stroke-width="1.5"/><path d="M-16 -4 q16 -10 32 0 l-2 4 q-14 -6 -28 0z" fill="#9ca3af" stroke="${OL}" stroke-width="2"/></g>
+<ellipse cx="56" cy="70" rx="28" ry="26" fill="#57534e" stroke="${OL}" stroke-width="3"/>
+<path d="M30 54 q26 -26 52 0z" fill="#facc15" stroke="${OL}" stroke-width="2.5"/><circle cx="56" cy="40" r="5" fill="#fef9c3" stroke="${OL}" stroke-width="1.5"/>
+${cute(64, 10).replace(/cx="(\d+(\.\d+)?)"/g, (m, v) => `cx="${+v - 4}"`)}<ellipse cx="56" cy="76" rx="8" ry="6" fill="#fda4af" stroke="${OL}" stroke-width="2"/>
+<path d="M30 90 l-6 6 M34 92 l-2 8 M82 90 l6 6 M78 92 l2 8" stroke="#fda4af" stroke-width="3" stroke-linecap="round"/>`),
+  // まるまり三葉虫（★）：体の節が3つにわかれた古生代の生きもの
+  sanyou: wrap1('sanyou', '#cffafe', '#0e7490', `
+<g fill="#fff" opacity=".5"><circle cx="20" cy="30" r="3"/><circle cx="100" cy="24" r="2"/><circle cx="96" cy="96" r="3"/></g>
+<path d="M60 22 q34 4 36 40 q-2 36 -36 42 q-34 -6 -36 -42 q2 -36 36 -40z" fill="#a8a29e" stroke="${OL}" stroke-width="3"/>
+<path d="M46 26 q-4 40 0 76 M74 26 q4 40 0 76" stroke="${OL}" stroke-width="2" fill="none"/>
+<g stroke="${OL}" stroke-width="1.6">${[52, 62, 72, 82, 92].map((y) => `<path d="M28 ${y} q32 6 64 0"/>`).join('')}</g>
+<path d="M30 46 q30 -20 60 0 q-8 -18 -30 -20 q-22 2 -30 20z" fill="#d6d3d1" stroke="${OL}" stroke-width="2.5"/>${cute(40, 11, 4)}`),
+  // ちびコンプソ（★）：小さな肉食恐竜。大きな目で走る
+  compso: wrap1('compso', '#dcfce7', '#16a34a', `
+<g stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M4 70 h16 M2 84 h12"/></g>
+<path d="M30 76 q-20 4 -30 -6 q14 14 30 14z" fill="#65a30d" stroke="${OL}" stroke-width="2.5"/>
+<ellipse cx="54" cy="78" rx="24" ry="18" fill="#84cc16" stroke="${OL}" stroke-width="3"/><path d="M48 94 l-4 14 h8 M62 94 l4 14 h8" stroke="${OL}" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M60 64 q-2 -30 24 -32 q22 2 22 18 q-4 12 -20 14 q-14 4 -26 0z" fill="#84cc16" stroke="${OL}" stroke-width="3"/>
+<circle cx="84" cy="44" r="6" fill="${OL}"/><circle cx="86" cy="42" r="2.2" fill="#fff"/><path d="M90 58 l3 4 l3 -4" stroke="${OL}" stroke-width="1.6" fill="#fff"/>`),
+  // 滑空プテラノドン（★★）：大きな翼と後ろにのびたとさか
+  ptera: wrap2('ptera', '#ffedd5', '#c2410c', `
+<path d="M60 62 q-30 -20 -58 -8 q20 4 26 16 q10 -8 32 0z M60 62 q30 -20 58 -8 q-20 4 -26 16 q-10 -8 -32 0z" fill="#fb923c" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>
+<ellipse cx="60" cy="72" rx="12" ry="18" fill="#fdba74" stroke="${OL}" stroke-width="2.5"/>
+<path d="M54 46 l-30 -18 l34 10z" fill="#ea580c" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M50 50 q10 -14 20 0 l24 12 l-24 -2 q-10 6 -20 -2z" fill="#fdba74" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="62" cy="50" r="3.4" fill="${OL}"/><circle cx="63" cy="49" r="1.2" fill="#fff"/>`),
+  // ステゴサウルス（★★）：背中の板としっぽのトゲ
+  stego: wrap2('stego', '#dcfce7', '#15803d', `
+<g fill="#f97316" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round">${[[34, 58], [48, 46], [64, 44], [80, 50]].map(([x, y]) => `<path d="M${x - 8} ${y + 14} l8 -20 l8 20z"/>`).join('')}</g>
+<path d="M18 82 q0 -26 42 -26 q34 0 44 20 l12 -4 l-6 10 l8 4 l-12 2 q-10 10 -46 10 q-42 0 -42 -16z" fill="#4ade80" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/>
+<path d="M30 96 v14 M46 98 v12 M72 98 v12 M88 96 v14" stroke="${OL}" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="18" cy="80" rx="12" ry="9" fill="#4ade80" stroke="${OL}" stroke-width="2.5"/><circle cx="14" cy="78" r="2.6" fill="${OL}"/>`),
+  // フタバスズキリュウ（★★）：長い首の首長竜が波にのる
+  futaba: wrap2('futaba', '#e0f2fe', '#0369a1', `
+<path d="M0 92 q15 -8 30 0 t30 0 t30 0 t30 0 v28 h-120z" fill="#38bdf8" stroke="${OL}" stroke-width="2"/>
+<ellipse cx="66" cy="92" rx="30" ry="12" fill="#2dd4bf" stroke="${OL}" stroke-width="2.5"/>
+<path d="M46 88 q-8 -40 10 -56" stroke="${OL}" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M46 88 q-8 -40 10 -56" stroke="#2dd4bf" stroke-width="8" fill="none" stroke-linecap="round"/>
+<ellipse cx="62" cy="30" rx="13" ry="9" fill="#2dd4bf" stroke="${OL}" stroke-width="2.5"/><circle cx="64" cy="28" r="2.6" fill="${OL}"/><path d="M66 34 q4 2 8 -1" stroke="${OL}" stroke-width="1.6" fill="none"/>
+<g fill="#fde047" stroke="${OL}" stroke-width="1.2"><path d="M86 22 v12 a3 3 0 1 1 -2 -3 v-9z"/><path d="M98 34 v10 a3 3 0 1 1 -2 -3 v-7z"/></g>`),
+  // ヴェロキラプトル（★★★）：羽毛と足の大きなかぎ爪
+  raptor: wrap('raptor', '#fef3c7', '#92400e', `
+<path d="M24 70 q-20 -6 -26 -24 l10 6 l-2 -10 l10 10z" fill="#b45309" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M26 76 q4 -24 34 -24 q22 0 30 14 l-10 30 q-20 10 -42 0z" fill="#d97706" stroke="${OL}" stroke-width="3"/><path d="M34 70 q14 -6 28 0 q-14 10 -28 0z" fill="#fde68a"/>
+<path d="M60 96 l-6 18 M72 92 l6 22" stroke="${OL}" stroke-width="5" stroke-linecap="round"/><path d="M78 112 q8 -6 4 -14" stroke="url(#gd-raptor)" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M70 60 q0 -28 22 -30 q18 0 24 12 l-4 10 q-10 4 -22 4 q-10 10 -20 4z" fill="#d97706" stroke="${OL}" stroke-width="3"/>
+<path d="M90 30 l-6 -12 l10 8 l2 -12 l4 14" fill="#b45309" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>
+<path d="M88 40 l10 3" stroke="${OL}" stroke-width="3" stroke-linecap="round"/><path d="M90 44 q5 -3 9 1 q-5 3 -9 -1z" fill="#facc15" stroke="${OL}" stroke-width="1"/>
+<path d="M100 52 l3 4 l3 -4 l3 4" stroke="${OL}" stroke-width="1.6" fill="#fff"/>`),
+  // アンキロサウルス（★★★）：骨のよろいとしっぽのハンマー
+  ankylo: wrap('ankylo', '#e7e5e4', '#44403c', `
+<path d="M94 72 q14 -4 18 -16" stroke="${OL}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M94 72 q14 -4 18 -16" stroke="#a8a29e" stroke-width="5" fill="none" stroke-linecap="round"/>
+<ellipse cx="110" cy="52" rx="10" ry="8" fill="url(#gd-ankylo)" stroke="${OL}" stroke-width="2.5"/>
+<path d="M14 84 q0 -36 46 -36 q40 0 40 34 q-10 12 -46 12 q-34 0 -40 -10z" fill="#78716c" stroke="${OL}" stroke-width="3"/>
+<g fill="#d6d3d1" stroke="${OL}" stroke-width="1.6">${[[34, 64], [50, 56], [66, 56], [82, 64], [42, 78], [60, 72], [78, 78]].map(([x, y]) => `<path d="M${x - 6} ${y + 4} l6 -9 l6 9z"/>`).join('')}</g>
+<path d="M28 94 v14 M44 96 v12 M74 96 v12 M90 94 v14" stroke="${OL}" stroke-width="6" stroke-linecap="round"/>
+<ellipse cx="16" cy="84" rx="14" ry="11" fill="#78716c" stroke="${OL}" stroke-width="2.5"/><path d="M8 78 l6 2 M20 78 l-6 2" stroke="${OL}" stroke-width="2.5" stroke-linecap="round"/><circle cx="11" cy="83" r="2" fill="#ef4444"/><circle cx="19" cy="83" r="2" fill="#ef4444"/>`),
+  // エボリューション（★★★★）：枝分かれする進化の樹と、らせん（DNA）をまとう
+  evolution: wrap4('evolution', '#dcfce7', '#166534', `
+<g fill="none" stroke="#86efac" stroke-width="3" stroke-linecap="round" opacity=".85"><path d="M60 116 v-30 M60 92 q-20 -8 -30 -30 M60 92 q20 -8 30 -30 M36 72 q-12 -2 -20 -16 M84 72 q12 -2 20 -16"/></g>
+<g fill="#fde047" stroke="${OL}" stroke-width="1.5"><circle cx="16" cy="54" r="5"/><circle cx="104" cy="54" r="5"/><circle cx="30" cy="60" r="4"/><circle cx="90" cy="60" r="4"/></g>
+<path d="M38 112 q2 -30 22 -34 q20 4 22 34z" fill="#15803d" stroke="${OL}" stroke-width="2.5"/>
+<g stroke-width="3" fill="none"><path d="M50 112 q20 -10 0 -20 q-20 -10 0 -20" stroke="#4ade80"/><path d="M70 112 q-20 -10 0 -20 q20 -10 0 -20" stroke="#fde047"/></g>
+<circle cx="60" cy="50" r="18" fill="#f5d0b0" stroke="${OL}" stroke-width="2.5"/><path d="M40 46 q4 -26 20 -26 q16 0 20 26 l-8 -8 l-4 8 l-8 -10 l-8 10 l-4 -8z" fill="#22c55e" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>
+<path d="M52 52 q3 -2 6 0 M62 52 q3 -2 6 0" stroke="${OL}" stroke-width="2" fill="none"/><path d="M55 60 q5 3 10 0" stroke="${OL}" stroke-width="1.8" fill="none"/>`),
+  // フォッシル（★★★★）：石の中に閉じこめられたアンモナイトと骨、止まった砂時計
+  fossil: wrap4('fossil', '#fef3c7', '#78350f', `
+<path d="M0 0 h120 v120 h-120z" fill="#a16207" opacity=".35"/>
+<g stroke="#fde68a" stroke-width="1.5" opacity=".5"><path d="M0 30 q60 8 120 0 M0 96 q60 -8 120 0"/></g>
+<path d="M60 64 m-30 0 a30 30 0 1 1 30 30 a22 22 0 1 1 -22 -22 a14 14 0 1 1 14 14 a7 7 0 1 1 -7 -7" fill="none" stroke="#fef3c7" stroke-width="5"/>
+<path d="M60 64 m-30 0 a30 30 0 1 1 30 30 a22 22 0 1 1 -22 -22 a14 14 0 1 1 14 14 a7 7 0 1 1 -7 -7" fill="none" stroke="${OL}" stroke-width="1.5"/>
+<g transform="translate(92 26)"><path d="M-8 -10 h16 l-8 10 l8 10 h-16 l8 -10z" fill="#e0f2fe" stroke="${OL}" stroke-width="2"/><path d="M-5 7 h10 l-5 -5z" fill="#fde047"/></g>
+<path d="M16 100 h24 M18 96 a4 4 0 1 0 0 8 M38 96 a4 4 0 1 1 0 8" stroke="#fef3c7" stroke-width="4" fill="none" stroke-linecap="round"/>
+<circle cx="60" cy="64" r="4" fill="url(#gd-fossil)" stroke="${OL}" stroke-width="1.5"/>`),
+  // エクスティンクション（★★★★）：噴き上がる火山と降りそそぐ火の粉、空をおおう灰
+  extinct: wrap4('extinct', '#fecaca', '#450a0a', `
+<path d="M0 0 h120 v50 q-60 14 -120 0z" fill="#1c1917" opacity=".55"/>
+<g fill="#fb923c">${[[20, 30], [42, 18], [80, 22], [100, 40], [64, 34]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3"/>`).join('')}</g>
+<path d="M60 56 q-14 -30 -4 -44 q10 16 4 0 q16 18 4 44z" fill="#f97316" stroke="${OL}" stroke-width="2"/><path d="M60 56 q-6 -18 0 -28 q6 12 0 28z" fill="#fde047"/>
+<path d="M10 118 l36 -60 h28 l36 60z" fill="#44403c" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/>
+<path d="M46 58 q14 8 28 0 l-6 16 q4 14 -4 26 q2 -16 -8 -22 q-8 10 -6 24 q-8 -14 -2 -28z" fill="#ef4444" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>
+<path d="M50 94 q4 -4 8 0 M62 94 q4 -4 8 0" stroke="#fde047" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M54 104 h12" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>`),
+
+  // 伝書バト（★）：足に手紙の筒
+  hato: wrap1('hato', '#e0e7ff', '#64748b', `
+<path d="M30 70 q-20 -10 -24 -30 q16 4 30 18z" fill="#cbd5e1" stroke="${OL}" stroke-width="2.5"/>
+<ellipse cx="60" cy="70" rx="28" ry="26" fill="#e2e8f0" stroke="${OL}" stroke-width="3"/><path d="M40 78 q20 12 40 0" fill="#a78bfa" opacity=".45"/>
+${cute(62, 10)}<path d="M56 70 l4 6 l4 -6z" fill="#f59e0b" stroke="${OL}" stroke-width="1.5"/>
+<path d="M52 96 v10 M68 96 v10" stroke="#f472b6" stroke-width="3"/><rect x="64" y="100" width="12" height="7" rx="2" fill="#fef3c7" stroke="${OL}" stroke-width="1.8"/>
+<g transform="translate(92 34) rotate(-12)"><rect x="-10" y="-7" width="20" height="14" fill="#fff" stroke="${OL}" stroke-width="2"/><path d="M-10 -7 l10 8 l10 -8" fill="none" stroke="${OL}" stroke-width="1.8"/></g>`),
+  // 見張りカナリア（★）：黄色い小鳥と、ゆれる注意のマーク
+  kanaria: wrap1('kanaria', '#fef9c3', '#ca8a04', `
+<path d="M14 92 h92" stroke="#78350f" stroke-width="5" stroke-linecap="round"/>
+<path d="M78 76 q20 4 30 18 q-18 -2 -30 -10z" fill="#facc15" stroke="${OL}" stroke-width="2.5"/>
+<ellipse cx="58" cy="66" rx="26" ry="24" fill="#fde047" stroke="${OL}" stroke-width="3"/>${cute(60, 10)}${blush(68, 18)}<path d="M54 68 l4 5 l4 -5z" fill="#fb923c" stroke="${OL}" stroke-width="1.5"/>
+<path d="M50 90 v4 M64 90 v4" stroke="#fb923c" stroke-width="3"/>
+<g transform="translate(94 32)"><path d="M0 -12 l12 22 h-24z" fill="#fde047" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/><path d="M0 -4 v8" stroke="${OL}" stroke-width="2.5" stroke-linecap="round"/><circle cy="7" r="1.4" fill="${OL}"/></g>`),
+  // 地雷探知ネズミ（★）：においをかぐ鼻と、小さなベスト
+  tanchinezu: wrap1('tanchinezu', '#dcfce7', '#4d7c0f', `
+<path d="M0 98 q60 -8 120 0 v22 h-120z" fill="#a3a36b" stroke="${OL}" stroke-width="2"/>
+<path d="M84 86 q22 6 30 -12" stroke="#fda4af" stroke-width="3" fill="none" stroke-linecap="round"/>
+<circle cx="40" cy="46" r="11" fill="#9ca3af" stroke="${OL}" stroke-width="2.5"/><circle cx="76" cy="46" r="11" fill="#9ca3af" stroke="${OL}" stroke-width="2.5"/><circle cx="40" cy="46" r="5" fill="#fbcfe8"/><circle cx="76" cy="46" r="5" fill="#fbcfe8"/>
+<ellipse cx="58" cy="70" rx="28" ry="24" fill="#9ca3af" stroke="${OL}" stroke-width="3"/>
+<path d="M36 82 q22 16 44 0 l-2 12 q-20 8 -40 0z" fill="#f97316" stroke="${OL}" stroke-width="2"/><path d="M40 88 h36" stroke="#fef08a" stroke-width="2.5"/>
+${cute(64, 10)}<circle cx="58" cy="74" r="3.4" fill="#f472b6" stroke="${OL}" stroke-width="1"/><g stroke="${OL}" stroke-width="1.4" opacity=".7"><path d="M66 74 q6 -2 10 -6 M66 76 q8 0 12 -2"/></g>`),
+  // 救護犬（★★）：首に救急かばん
+  kyugoken: wrap2('kyugoken', '#ffedd5', '#b45309', `
+<path d="M26 56 q-14 6 -10 30 q10 -4 14 -18z M94 56 q14 6 10 30 q-10 -4 -14 -18z" fill="#92400e" stroke="${OL}" stroke-width="2.5"/>
+<ellipse cx="60" cy="62" rx="32" ry="28" fill="#f59e0b" stroke="${OL}" stroke-width="3"/><ellipse cx="60" cy="72" rx="16" ry="12" fill="#fef3c7" stroke="${OL}" stroke-width="2"/>
+${cute(58, 12)}<ellipse cx="60" cy="68" rx="5" ry="3.6" fill="${OL}"/><path d="M60 72 v4 q-4 4 -8 0 M60 76 q4 4 8 0" stroke="${OL}" stroke-width="1.8" fill="none"/>
+<path d="M34 86 q26 10 52 0" stroke="#dc2626" stroke-width="4" fill="none"/>
+<rect x="46" y="90" width="28" height="20" rx="4" fill="#fff" stroke="${OL}" stroke-width="2.5"/><path d="M60 94 v12 M54 100 h12" stroke="#16a34a" stroke-width="4"/>`),
+  // 防毒マスクのフクロウ（★★）：大きな目のマスクとフィルター
+  maskfuku: wrap2('maskfuku', '#e0e7ff', '#3730a3', `
+<path d="M32 40 l-6 -16 l16 10z M88 40 l6 -16 l-16 10z" fill="#78350f" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>
+<ellipse cx="60" cy="68" rx="36" ry="38" fill="#a16207" stroke="${OL}" stroke-width="3"/><path d="M36 92 q24 16 48 0" stroke="#fde68a" stroke-width="2" fill="none" opacity=".6"/>
+<path d="M30 56 q30 -16 60 0 q2 26 -30 32 q-32 -6 -30 -32z" fill="#4b5563" stroke="${OL}" stroke-width="2.5"/>
+<circle cx="46" cy="58" r="11" fill="#bae6fd" stroke="${OL}" stroke-width="3"/><circle cx="74" cy="58" r="11" fill="#bae6fd" stroke="${OL}" stroke-width="3"/><circle cx="46" cy="58" r="5" fill="${OL}"/><circle cx="74" cy="58" r="5" fill="${OL}"/><circle cx="43" cy="55" r="2" fill="#fff"/><circle cx="71" cy="55" r="2" fill="#fff"/>
+<circle cx="60" cy="82" r="10" fill="#6b7280" stroke="${OL}" stroke-width="2.5"/><g stroke="${OL}" stroke-width="1.4"><path d="M54 78 h12 M53 82 h14 M54 86 h12"/></g>`),
+  // 暗号オウム（★★）：口から出る記号の吹き出し
+  angoomu: wrap2('angoomu', '#dcfce7', '#15803d', `
+<path d="M40 96 q-6 14 -2 24 h16 q0 -12 -4 -24z" fill="#2563eb" stroke="${OL}" stroke-width="2"/>
+<ellipse cx="50" cy="72" rx="24" ry="28" fill="#22c55e" stroke="${OL}" stroke-width="3"/><path d="M30 70 q-6 20 8 30 q4 -14 -8 -30z" fill="#facc15" stroke="${OL}" stroke-width="2"/>
+<circle cx="50" cy="46" r="18" fill="#ef4444" stroke="${OL}" stroke-width="3"/><circle cx="54" cy="42" r="5" fill="#fff" stroke="${OL}" stroke-width="1.5"/><circle cx="55" cy="42" r="2.4" fill="${OL}"/>
+<path d="M64 46 q12 0 10 14 q-6 -6 -12 -4z" fill="#fef3c7" stroke="${OL}" stroke-width="2"/>
+<g transform="translate(92 34)"><rect x="-20" y="-14" width="40" height="22" rx="8" fill="#fff" stroke="${OL}" stroke-width="2"/><path d="M-12 8 l-6 10 l12 -10" fill="#fff" stroke="${OL}" stroke-width="2"/><text x="0" y="2" font-size="12" font-weight="900" text-anchor="middle" fill="#1d4ed8">#@?</text></g>`),
+  // 装甲サイ（★★★）：鉄のよろいとキャタピラの足（架空）
+  sousai: wrap('sousai', '#e2e8f0', '#334155', `
+<rect x="8" y="94" width="104" height="20" rx="10" fill="#475569" stroke="${OL}" stroke-width="3"/><g fill="#94a3b8" stroke="${OL}" stroke-width="1.6">${[20, 38, 56, 74, 92, 108].map((x) => `<circle cx="${x}" cy="104" r="5"/>`).join('')}</g>
+<path d="M18 94 q0 -40 44 -42 q34 0 42 30 l-4 12z" fill="#64748b" stroke="${OL}" stroke-width="3"/>
+<g fill="#cbd5e1" stroke="${OL}" stroke-width="1.5"><circle cx="34" cy="78" r="2.4"/><circle cx="50" cy="66" r="2.4"/><circle cx="70" cy="64" r="2.4"/><circle cx="54" cy="84" r="2.4"/></g>
+<path d="M84 50 q16 -2 26 14 q4 14 -6 22 q-14 4 -24 -8z" fill="#94a3b8" stroke="${OL}" stroke-width="3"/>
+<path d="M104 58 l12 -22 l-2 26z" fill="url(#gd-sousai)" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M88 60 l10 2" stroke="${OL}" stroke-width="3" stroke-linecap="round"/><path d="M90 65 q4 -3 8 0 q-4 3 -8 0z" fill="#ef4444" stroke="${OL}" stroke-width="1"/>`),
+  // 潜水シャチ（★★★）：背びれの潜望鏡、深い海から浮上（架空）
+  sensui: wrap('sensui', '#bae6fd', '#0c4a6e', `
+<path d="M0 0 h120 v40 q-60 10 -120 0z" fill="#e0f2fe" opacity=".4"/><path d="M0 40 q30 -6 60 0 t60 0" stroke="#fff" stroke-width="2.5" fill="none"/>
+<g fill="#fff" opacity=".6"><circle cx="24" cy="100" r="3"/><circle cx="30" cy="88" r="2"/><circle cx="96" cy="104" r="2.5"/></g>
+<path d="M58 44 v-28 h12 v6 h-6 v22" fill="#94a3b8" stroke="${OL}" stroke-width="2.5"/>
+<path d="M8 76 q10 -30 56 -30 q40 0 50 28 q-10 26 -54 26 q-40 0 -52 -24z" fill="#111827" stroke="${OL}" stroke-width="3"/>
+<path d="M30 84 q30 16 70 -4 q-20 6 -40 4 q-18 -2 -30 0z" fill="#f8fafc"/><ellipse cx="88" cy="64" rx="8" ry="4.5" fill="#f8fafc"/>
+<path d="M8 76 l-8 -14 l2 20 l-2 16z" fill="#111827" stroke="${OL}" stroke-width="2.5"/>
+<circle cx="96" cy="72" r="3" fill="url(#gd-sensui)"/><path d="M104 82 q4 2 8 -2" stroke="#f8fafc" stroke-width="2" fill="none"/>`),
+  // アンチドート（★★★★）：解毒の薬びんを掲げる白衣の化身
+  antidote: wrap4('antidote', '#dcfce7', '#065f46', `
+<g fill="#86efac" opacity=".7">${[[18, 30], [102, 26], [16, 84], [104, 90]].map(([x, y]) => `<path d="M${x} ${y - 6} v12 M${x - 6} ${y} h12" stroke="#86efac" stroke-width="3"/>`).join('')}</g>
+<path d="M32 116 q2 -34 28 -38 q26 4 28 38z" fill="#f8fafc" stroke="${OL}" stroke-width="2.5"/><path d="M60 80 v36" stroke="#cbd5e1" stroke-width="2"/>
+<circle cx="56" cy="54" r="17" fill="#f5d0b0" stroke="${OL}" stroke-width="2.5"/><path d="M38 50 q2 -22 20 -22 q18 0 20 20 q-10 -8 -22 -6 q-10 2 -18 8z" fill="#0f766e" stroke="${OL}" stroke-width="2"/>
+<path d="M49 56 q3 -2 6 0 M59 56 q3 -2 6 0" stroke="${OL}" stroke-width="2" fill="none"/><path d="M52 63 q4 3 8 0" stroke="${OL}" stroke-width="1.8" fill="none"/>
+<g transform="translate(90 46)"><rect x="-5" y="-22" width="10" height="8" fill="url(#gd-antidote)" stroke="${OL}" stroke-width="1.5"/><path d="M-5 -14 v6 l-10 18 q-2 8 6 8 h18 q8 0 6 -8 l-10 -18 v-6z" fill="#e0f2fe" stroke="${OL}" stroke-width="2"/><path d="M-12 6 h24 l2 6 q0 4 -4 4 h-20 q-4 0 -4 -4z" fill="#34d399"/></g>`),
+  // デテランス（★★★★）：大きな盾と城壁。手を出した相手に光を返す
+  deterrence: wrap4('deterrence', '#e0e7ff', '#1e1b4b', `
+<path d="M0 84 h20 v-10 h10 v10 h12 v-10 h10 v10 h16 v-10 h10 v10 h12 v-10 h10 v10 h20 v36 h-120z" fill="#64748b" stroke="${OL}" stroke-width="2"/>
+<g stroke="#fde68a" stroke-width="2.5" stroke-linecap="round" opacity=".8"><path d="M14 40 l14 8 M106 40 l-14 8 M20 22 l12 12 M100 22 l-12 12"/></g>
+<path d="M60 18 l30 10 v26 q0 30 -30 42 q-30 -12 -30 -42 v-26z" fill="#1e3a8a" stroke="url(#gd-deterrence)" stroke-width="4" stroke-linejoin="round"/>
+<path d="M60 30 l18 6 v18 q0 18 -18 26 q-18 -8 -18 -26 v-18z" fill="#3b82f6" stroke="${OL}" stroke-width="2"/>
+<path d="M50 54 l8 8 l14 -16" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`),
+  // トリーティー（★★★★）：広げた条約の巻物とペン、オリーブの葉
+  treaty: wrap4('treaty', '#fef3c7', '#78350f', `
+<g fill="#86efac" stroke="${OL}" stroke-width="1.5">${[[18, 96, -30], [26, 84, -40], [102, 96, 30], [94, 84, 40]].map(([x, y, a]) => `<ellipse cx="${x}" cy="${y}" rx="7" ry="3.5" transform="rotate(${a} ${x} ${y})"/>`).join('')}</g>
+<path d="M14 104 q46 -14 92 0" stroke="#65a30d" stroke-width="3" fill="none"/>
+<rect x="28" y="26" width="64" height="66" fill="#fef9c3" stroke="${OL}" stroke-width="2.5"/>
+<rect x="22" y="20" width="76" height="10" rx="5" fill="url(#gd-treaty)" stroke="${OL}" stroke-width="2"/><rect x="22" y="88" width="76" height="10" rx="5" fill="url(#gd-treaty)" stroke="${OL}" stroke-width="2"/>
+<g stroke="#a16207" stroke-width="2" stroke-linecap="round"><path d="M36 42 h48 M36 52 h48 M36 62 h40 M36 72 h24"/></g>
+<circle cx="76" cy="78" r="7" fill="#dc2626" stroke="${OL}" stroke-width="1.5"/>
+<g transform="translate(98 48) rotate(35)"><rect x="-3" y="-22" width="6" height="34" rx="2" fill="#1e3a8a" stroke="${OL}" stroke-width="1.5"/><path d="M-3 12 l3 8 l3 -8z" fill="#fde047" stroke="${OL}" stroke-width="1.2"/></g>`),
+});

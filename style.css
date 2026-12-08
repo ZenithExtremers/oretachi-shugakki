@@ -1948,3 +1948,6 @@ button:focus:not(:focus-visible) { outline: none; }
 .rp-result .rp-runs, .rp-res .rp-runs, .rp-runs { padding: 0 16px; }
 .rp-field:not(.multi) .rp-num.hit { top: 30%; font-size: 22px; }
 .rp-field:not(.multi) .rp-num.hit.big { font-size: 26px; }
+/* v4.31.0：恐竜ガチャ・毒と兵器ガチャのバナー */
+.rp-gbanner.g-kyoryu { background: radial-gradient(circle at 85% 15%, #fb923c 0, transparent 38%), linear-gradient(135deg, #365314, #65a30d 60%, #a16207); }
+.rp-gbanner.g-doku { background: radial-gradient(circle at 85% 15%, #34d399 0, transparent 36%), linear-gradient(135deg, #2e1065, #7e22ce 60%, #334155); }
