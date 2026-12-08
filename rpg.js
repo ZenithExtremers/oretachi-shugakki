@@ -165,6 +165,12 @@ const HERO_SKILLS = [
 const MAT = { name: '覚醒の結晶', icon: '💎', drop: 0.05, bossDrop: 0.2, plus: 5 };
 const HERO_PROFILE = '「〜していきたいと思います！」が口ぐせの、明るく丁寧な実況冒険者。おいしいものと新しいことが大好きで、何にでも全力でリアクションする。人差し指を立てたら、ひらめきの合図。';
 const HERO_PROF2 = [['口ぐせ', '「〜していきたいと思います！」「ちょっと一個いいですか？」'], ['好きなもの', '🌰知恵の実・新しいガジェット・はじめての場所'], ['得意', 'なんでも明るく、わかりやすく紹介すること'], ['苦手', '時間切れ。考えすぎて止まりがち'], ['夢', '図鑑のコンプリートと、全科目★3']];
+// 守りのスキル（効果が続くあいだ、使った仲間のゲージはたまらない）。値は「まだ効いているか」
+// 「ダメージ0」系は、使われずに残っていても3ターンで止まりが解ける（ためこめるのは NULL_MAX 回まで）
+const NULL_MAX = 3, nullOn = (st, n) => st.nullify > 0 && n < 3;
+const DEF_ON = { homeo: (st) => st.homeo > 0, inertia: (st) => st.inertia > 0, antidote: (st) => st.immune > 0, deter: (st) => st.deter > 0, treaty: (st) => st.treaty > 0, shield: nullOn, stealth: nullOn, decon: nullOn, fossil: nullOn, traffic: nullOn };
+const DEF_NOTE = '（効果中はゲージが「あと1」で止まり、ほかの仲間のスキルでもゲージは増えない）';
+const NULL_NOTE = '（使われるまで最大3ターン、ゲージが「あと1」で止まり、ほかの仲間のスキルでもゲージは増えない。ダメージ0はためて3回まで）';
 const SKILL_DESC = {
   heal: (k) => `パーティのHPを${Math.round(k.pow * 100)}%回復`,
   dmg: (k) => `攻撃力×${k.pow} のダメージ`,
@@ -183,7 +189,7 @@ const SKILL_DESC = {
   dot: (k) => `3ターンのあいだ、毎ターン敵全員に攻撃力×${k.pow} のダメージ`,
   revive: (k) => `その戦いで1回だけ、HPが0になってもHP${Math.round(k.pow * 100)}%で復活`,
   expup: (k) => `このバトルでもらえる経験値×${k.pow}`,
-  shield: () => '次の1回、ミスしても（ターン攻撃でも）ダメージ0',
+  shield: () => '次の1回、ミスしても（ターン攻撃でも）ダメージ0' + NULL_NOTE,
   rollback: () => '直前に受けたダメージをなかったことにする（その分だけ回復）',
   copy: () => 'いちばんゲージがたまっている仲間のスキルを受け継いで発動',
   poly: (k) => `HPが半分以下なら30%回復、そうでなければ攻撃力×${k.pow} のダメージ`,
@@ -194,23 +200,23 @@ const SKILL_DESC = {
   harmony: () => '全員のHPを全快にして、仲間のゲージをいちばん多い仲間にそろえる。HP・攻撃はバトルでは仲間の平均',
   belt: (k) => `次の${k.pow}問、正解するたびに敵全員へ攻撃力×1.5の小惑星`,
   horizon: (k) => `場の敵全員に、それぞれ攻撃力×${k.pow} のダメージ（割り振らない）＋「あと◯ターンで攻撃」を1ターン遅らせる`,
-  traffic: (k) => `敵全員の「あと◯ターンで攻撃」を${k.pow}ターン遅らせ、次に受けるダメージを0にする`,
+  traffic: (k) => `敵全員の「あと◯ターンで攻撃」を${k.pow}ターン遅らせ、次に受けるダメージを0にする${NULL_NOTE}`,
   stardust: (k) => `場の敵全員に、それぞれ攻撃力×${k.pow} のダメージ（割り振らない）。かわりに仲間のHPが最大値の半分へる（倒れることもある）`,
   nuke: (k) => `場の敵全員に、それぞれ攻撃力×${k.pow} のダメージ（割り振らない）`,
-  homeo: (k) => `${k.pow}ターンのあいだ、HPが30%より下がらず、毎ターンHPを5%回復`,
-  inertia: (k) => `${k.pow}ターンのあいだ、間違えてもコンボが切れず、受けるダメージ半分`,
+  homeo: (k) => `${k.pow}ターンのあいだ、HPが30%より下がらず、毎ターンHPを5%回復${DEF_NOTE}`,
+  inertia: (k) => `${k.pow}ターンのあいだ、間違えてもコンボが切れず、受けるダメージ半分${DEF_NOTE}`,
   solar: (k) => `場の敵全員に、それぞれ攻撃力×${k.pow} のダメージ（割り振らない）＋パーティのHPを30%回復`,
   pinball: (k) => `次の${k.pow}問、正解するたびに攻撃が場の敵全員へ順に跳ね返る（跳ねるたびに半分）`,
   charon: (k) => `次の${k.pow}問、正解するたびに相棒カロンがねらった敵へ攻撃力×2で追撃する`,
-  decon: (k) => `毒を消して、パーティのHPを${Math.round(k.pow * 100)}%回復＋次の1回ダメージ0`,
+  decon: (k) => `毒を消して、パーティのHPを${Math.round(k.pow * 100)}%回復＋次の1回ダメージ0${NULL_NOTE}`,
   inspect: (k) => `${k.pow}ターンのあいだ敵全員の攻撃力−20%＋敵全員の「あと◯ターンで攻撃」を1ターン遅らせる`,
-  stealth: (k) => `次の${k.pow}回、受けるダメージ0（レーダーに映らない）＋ねらった敵に攻撃力×2`,
+  stealth: (k) => `次の${k.pow}回、受けるダメージ0（レーダーに映らない）＋ねらった敵に攻撃力×2${NULL_NOTE}`,
   evolve: (k) => `このバトルのあいだ、仲間全員の攻撃力+${Math.round(k.pow * 100)}%（使うたびに重なる・最大3回）＋HP20%回復`,
-  fossil: (k) => `敵全員の「あと◯ターンで攻撃」を${k.pow}ターン遅らせ、制限時間+10秒、次の1回ダメージ0`,
+  fossil: (k) => `敵全員の「あと◯ターンで攻撃」を${k.pow}ターン遅らせ、制限時間+10秒、次の1回ダメージ0${NULL_NOTE}`,
   extinct: (k) => `HPが25%以下の敵をすべてたおす。いなければ場の敵全員に、それぞれ攻撃力×${k.pow} のダメージ（割り振らない）`,
-  antidote: (k) => `毒を消してHPを${Math.round(k.pow * 100)}%回復。3ターンのあいだ、受けるダメージ半分で毒にならない`,
-  deter: (k) => `${k.pow}ターンのあいだ、受けるダメージ−30%＋攻撃してきた敵に攻撃力×2を返す`,
-  treaty: (k) => `${k.pow}ターンのあいだ、まちがえても（ターン攻撃も）攻撃されず、仲間の攻撃×1.3（そのあいだ自分のゲージはたまらない）`,
+  antidote: (k) => `毒を消してHPを${Math.round(k.pow * 100)}%回復。3ターンのあいだ、受けるダメージ半分で毒にならない${DEF_NOTE}`,
+  deter: (k) => `${k.pow}ターンのあいだ、受けるダメージ−30%＋攻撃してきた敵に攻撃力×2を返す${DEF_NOTE}`,
+  treaty: (k) => `${k.pow}ターンのあいだ、まちがえても（ターン攻撃も）攻撃されず、仲間の攻撃×1.3（効果中は自分のゲージがたまらず、ほかの仲間のスキルでも増えない）`,
   horns: (k) => `ねらった敵に攻撃力×${k.pow} のダメージ＋次の2回、受けるダメージ半分`,
   crush: (k) => `ねらった敵に攻撃力×${k.pow}＋その敵の残りHPの10% のダメージ（よろいごとかみくだく）`,
   tyrant: (k) => `ねらった敵に攻撃力×${k.pow} のダメージ。敵のHPが減っているほど強くなる（HPが0に近いと最大×3）`,
@@ -1416,7 +1422,7 @@ export function makeRPG(ctx) {
     const maxHp = t.reduce((a, x) => a + x.hp, 0);
     // ウェーブ：雑魚ステージは3ウェーブ、ボス戦は1ウェーブ、中間ボスは1体ずつ
     const waves = /* ボスは敵の列の真ん中に並べる */ isMid || isRev || isLast ? foes.map((_, i) => [i]) : boss ? [((z) => { z.splice(Math.floor(z.length / 2), 0, 0); return z; })(foes.map((_, i) => i).slice(1))] : [0, 1, 2].map((w) => Array.from({ length: slots }, (_, k) => w * slots + k));
-    const st = { foes, waves, wave: 0, active: [...waves[0]], fi: 0, hp: maxHp, maxHp, gauge: Object.fromEntries(t.map((x) => [x.id, 0])), guard: 0, bonusT: 0, q: null, timer: null, left: 0, total: 1, limit: isRev ? 60 : Math.round((boss ? 90 : 12) * D.time), busy: false, combo: 0, correct: 0, miss: 0, over: false, turns: 0, event: null, rares: 0, cdMax: 3, cut: 1, chainN: 0, marks: 0, examN: 0, examOk: 0, native: 0, speedCap: 0.4, nullify: 0, weaken: 0, dot: [], revive: 0, expMul: 1, lastDmg: 0, triple: 0, coinMul: 1, reflect: 0, memory: false, roots: 0, evo: 0, immune: 0, deter: 0, treaty: 0 };
+    const st = { foes, waves, wave: 0, active: [...waves[0]], fi: 0, hp: maxHp, maxHp, gauge: Object.fromEntries(t.map((x) => [x.id, 0])), guard: 0, bonusT: 0, q: null, timer: null, left: 0, total: 1, limit: isRev ? 60 : Math.round((boss ? 90 : 12) * D.time), busy: false, combo: 0, correct: 0, miss: 0, over: false, turns: 0, event: null, rares: 0, cdMax: 3, cut: 1, chainN: 0, marks: 0, examN: 0, examOk: 0, native: 0, speedCap: 0.4, nullify: 0, weaken: 0, dot: [], revive: 0, expMul: 1, lastDmg: 0, triple: 0, coinMul: 1, reflect: 0, memory: false, roots: 0, evo: 0, immune: 0, deter: 0, treaty: 0, lock: {} };
     const deckObj = DECKS.find((d) => d.id === subj) || DECKS.find((d) => d.id === subj + lec) || (subj === 'toeic' && DECKS.find((d) => d.id === 'toeic3')) || DECKS[0]; // TOEIC リーディングはレベルごとの単語帳（Part 6・7 は Lv.3）
     const deck = deckObj.words, deckId = deckObj.id;
     // 雑魚戦の単語はその回のものだけ（単語に回の番号が付いている科目）。選択肢のハズレは科目全体から
@@ -1481,7 +1487,9 @@ export function makeRPG(ctx) {
       drawTeam(); drawHp();
     }
     function drawTeam() {
-      if (st.treaty) t.forEach((x) => { if (x.skill.kind === 'treaty') st.gauge[x.id] = 0; }); // 不平等条約のあいだは、トリーティーのゲージがたまらない
+      // 守りのスキル：効果が続いているあいだは、使った仲間のゲージがたまらない（タキオンなどで張り続けて無敵になるのを防ぐ）
+      // 効果中はゲージを「あと1」で止める（不平等条約は0のまま）。効果が切れた次のターンまで、タキオンなどでゲージを足すこともできない
+      for (const id of Object.keys(st.lock)) { const L = st.lock[id]; if (DEF_ON[L.k]?.(st, L.n)) st.gauge[id] = L.k === 'treaty' ? 0 : Math.min(st.gauge[id], L.cost - 1); }
       const el = document.getElementById('rp-team'); if (!el) return;
       const fresh = []; // いま溜まったばかりの仲間：音とポップで知らせる
       el.innerHTML = t.map((x) => {
@@ -1800,6 +1808,7 @@ export function makeRPG(ctx) {
       // ホメオスタシス・イナーシャの残りターン
       if (st.homeo) { if (st.hp > 0) { st.hp = Math.min(st.maxHp, st.hp + st.maxHp * 0.05); pop('💚 +5%', 'heal'); } st.homeo--; }
       if (st.inertia) st.inertia--;
+      for (const id of Object.keys(st.lock)) { const L = st.lock[id]; L.n++; if (!DEF_ON[L.k](st, L.n) && ++L.after >= 2) delete st.lock[id]; }
       if (st.immune) st.immune--;
       if (st.deter) st.deter--;
       if (st.treaty) st.treaty--;
@@ -1996,12 +2005,12 @@ export function makeRPG(ctx) {
       }
       else if (k.kind === 'memory') { st.memory = true; pop('🧠 長期記憶！', 'info'); bgm.sfx('skill'); drawBuffs(); }
       else if (k.kind === 'roots') { st.roots = k.pow; applyRoots(); pop('🌳 ルーツをたどる！', 'info'); bgm.sfx('skill'); drawBuffs(); }
-      else if (k.kind === 'halfcharge') { t.forEach((m) => { if (m.id !== self.id) st.gauge[m.id] = (st.gauge[m.id] || 0) + Math.ceil(m.skill.cost / 2); }); pop('🚪 リジェクト・アンド・リバース！', 'info'); bgm.sfx('skill'); }
+      else if (k.kind === 'halfcharge') { t.forEach((m) => { if (m.id !== self.id && !st.lock[m.id]) st.gauge[m.id] = (st.gauge[m.id] || 0) + Math.ceil(m.skill.cost / 2); }); pop('🚪 リジェクト・アンド・リバース！', 'info'); bgm.sfx('skill'); }
       else if (k.kind === 'weaken') { st.weaken = k.pow; pop(`${(CHARS[x.id] || x).icon || "✨"} ${k.name}！`, 'info'); bgm.sfx('skill'); drawBuffs(); }
       else if (k.kind === 'dot') { st.dot.push({ n: 3, dmg: atkOf(x) * k.pow }); pop(`${(CHARS[x.id] || x).icon || "✨"} ${k.name}！`, 'info'); bgm.sfx('skill'); drawBuffs(); }
       else if (k.kind === 'revive') { st.revive = Math.max(st.revive, k.pow); pop(`${(CHARS[x.id] || x).icon || "✨"} ${k.name}！`, 'heal'); bgm.sfx('heal'); drawBuffs(); }
       else if (k.kind === 'expup') { st.expMul = Math.max(st.expMul, k.pow); pop(`${(CHARS[x.id] || x).icon || "✨"} ${k.name}！`, 'info'); bgm.sfx('skill'); drawBuffs(); }
-      else if (k.kind === 'shield') { st.nullify += k.pow; pop(`${(CHARS[x.id] || x).icon || "✨"} ${k.name}！`, 'info'); bgm.sfx('skill'); drawBuffs(); }
+      else if (k.kind === 'shield') { st.nullify = Math.min(NULL_MAX, st.nullify + k.pow); pop(`${(CHARS[x.id] || x).icon || "✨"} ${k.name}！`, 'info'); bgm.sfx('skill'); drawBuffs(); }
       else if (k.kind === 'rollback') { const back = st.lastDmg || 0; st.hp = Math.min(st.maxHp, st.hp + back); st.lastDmg = 0; pop(back ? `🐘 ロールバック +${back}` : '🐘 ロールバック', 'heal'); bgm.sfx('heal'); drawHp(); }
       else if (k.kind === 'triple') { st.triple = k.pow; pop(`${(CHARS[x.id] || x).icon || "✨"} ${k.name}！`, 'info'); bgm.sfx('skill'); drawBuffs(); }
       else if (k.kind === 'heal') { st.hp = Math.min(st.maxHp, st.hp + st.maxHp * k.pow); pop('回復！', 'heal'); bgm.sfx('heal'); drawHp(); }
@@ -2013,7 +2022,7 @@ export function makeRPG(ctx) {
         killCheck(); }
       else if (k.kind === 'time') { st.bonusT += k.pow; st.left += k.pow; st.total += k.pow; pop(`+${k.pow}秒`, 'info'); bgm.sfx('skill'); }
       else if (k.kind === 'guard') { st.guard += k.pow; pop('ガード！', 'info'); bgm.sfx('skill'); drawHp(); }
-      else if (k.kind === 'charge') { t.forEach((m) => { if (m.id !== x.id) st.gauge[m.id] = (st.gauge[m.id] || 0) + k.pow; }); pop('⚡ ゲージ+1', 'info'); bgm.sfx('skill'); }
+      else if (k.kind === 'charge') { t.forEach((m) => { if (m.id !== x.id && !st.lock[m.id]) st.gauge[m.id] = (st.gauge[m.id] || 0) + k.pow; }); pop('⚡ ゲージ+1', 'info'); bgm.sfx('skill'); }
       else if (k.kind === 'nuke') {
         bgm.sfx('boom'); st.active.filter((i) => foes[i].cur > 0).forEach((i, j) => hitEnemy(atkOf(x) * k.pow, j ? '' : k.name, true, i)); // 場の敵全員に、それぞれ6倍（割り振らない）
         const fl = document.querySelector('.rp-field'); if (fl) { fl.classList.remove('nuke'); void fl.offsetWidth; fl.classList.add('nuke'); }
@@ -2029,13 +2038,13 @@ export function makeRPG(ctx) {
         bgm.sfx('boom'); st.active.filter((i) => foes[i].cur > 0).forEach((i, j) => hitEnemy(atkOf(x) * k.pow, j ? '' : k.name, true, i));
         st.active.forEach((i) => { if (foes[i].cd != null) foes[i].cd += 1; }); drawCd();
         killCheck(); }
-      else if (k.kind === 'traffic') { st.active.forEach((i) => { if (foes[i].cd != null) foes[i].cd += k.pow; }); st.nullify = 1; drawCd(); pop('🚓 交通整理！', 'info'); bgm.sfx('skill'); drawBuffs(); }
+      else if (k.kind === 'traffic') { st.active.forEach((i) => { if (foes[i].cd != null) foes[i].cd += k.pow; }); st.nullify = Math.max(st.nullify, 1); drawCd(); pop('🚓 交通整理！', 'info'); bgm.sfx('skill'); drawBuffs(); }
       else if (k.kind === 'homeo') { st.homeo = k.pow; pop('💚 恒常性！', 'heal'); bgm.sfx('heal'); drawBuffs(); }
       else if (k.kind === 'inertia') { st.inertia = k.pow; pop('⚙️ 慣性！', 'info'); bgm.sfx('skill'); drawBuffs(); }
       else if (k.kind === 'chaos') { st.chaos = 1; pop('🌀 混沌の一手！', 'info'); bgm.sfx('skill'); drawBuffs(); }
       else if (k.kind === 'harmony') { // コスモス：全員全快＋ゲージをいちばん多い仲間にそろえる
         st.hp = st.maxHp; const mx = Math.max(...t.filter((y) => y.id !== x.id).map((y) => st.gauge[y.id] || 0), 0);
-        t.forEach((y) => { if (y.id !== x.id) st.gauge[y.id] = Math.max(st.gauge[y.id] || 0, mx); });
+        t.forEach((y) => { if (y.id !== x.id && !st.lock[y.id]) st.gauge[y.id] = Math.max(st.gauge[y.id] || 0, mx); });
         pop('✨ 宇宙の調和！', 'heal'); bgm.sfx('heal'); drawHp(); }
       else if (k.kind === 'belt') { st.belt = k.pow; pop('☄️ 小惑星帯！', 'info'); bgm.sfx('skill'); drawBuffs(); }
       else if (k.kind === 'pinball') { st.pinball = k.pow; pop('🪐 惑星めぐりピンボール！', 'info'); bgm.sfx('skill'); drawBuffs(); }
@@ -2045,10 +2054,10 @@ export function makeRPG(ctx) {
         const fl = document.querySelector('.rp-field'); if (fl) { fl.classList.remove('nuke'); void fl.offsetWidth; fl.classList.add('nuke'); }
         st.hp = Math.min(st.maxHp, st.hp + st.maxHp * 0.3); drawHp();
         killCheck(); }
-      else if (k.kind === 'decon') { st.tox = 0; st.hp = Math.min(st.maxHp, st.hp + st.maxHp * k.pow); st.nullify += 1; pop('🧑‍⚕️ 除染と手当て！', 'heal'); bgm.sfx('heal'); drawHp(); drawBuffs(); }
+      else if (k.kind === 'decon') { st.tox = 0; st.hp = Math.min(st.maxHp, st.hp + st.maxHp * k.pow); st.nullify = Math.min(NULL_MAX, st.nullify + 1); pop('🧑‍⚕️ 除染と手当て！', 'heal'); bgm.sfx('heal'); drawHp(); drawBuffs(); }
       else if (k.kind === 'inspect') { st.weaken = Math.max(st.weaken, k.pow); st.active.forEach((i) => { if (foes[i].cd != null) foes[i].cd += 1; }); drawCd(); pop('🕵️ 抜き打ち査察！', 'info'); bgm.sfx('skill'); drawBuffs(); }
       else if (k.kind === 'stealth') {
-        bgm.sfx('boom'); st.nullify += k.pow;
+        bgm.sfx('boom'); st.nullify = Math.min(NULL_MAX, st.nullify + k.pow);
         const ti = foes[st.fi]?.cur > 0 && st.active.includes(st.fi) ? st.fi : st.active.find((i) => foes[i].cur > 0);
         if (ti !== undefined) hitEnemy(atkOf(x) * 2, '✈️' + k.name, true, ti);
         drawBuffs(); killCheck(); }
@@ -2063,7 +2072,7 @@ export function makeRPG(ctx) {
         if (k.kind === 'horns') { st.guard += 2; drawHp(); }
         killCheck(); }
       else if (k.kind === 'evolve') { st.evo = Math.min(3, (st.evo || 0) + 1); st.hp = Math.min(st.maxHp, st.hp + st.maxHp * 0.2); pop(`🧬 進化！ 攻撃+${st.evo * 25}%`, 'heal'); bgm.sfx('heal'); drawHp(); drawBuffs(); }
-      else if (k.kind === 'fossil') { st.active.forEach((i) => { if (foes[i].cd != null) foes[i].cd += k.pow; }); drawCd(); st.bonusT += 10; st.left += 10; st.total += 10; st.nullify += 1; pop('🦴 時を閉じこめた！', 'info'); bgm.sfx('skill'); drawBuffs(); }
+      else if (k.kind === 'fossil') { st.active.forEach((i) => { if (foes[i].cd != null) foes[i].cd += k.pow; }); drawCd(); st.bonusT += 10; st.left += 10; st.total += 10; st.nullify = Math.min(NULL_MAX, st.nullify + 1); pop('🦴 時を閉じこめた！', 'info'); bgm.sfx('skill'); drawBuffs(); }
       else if (k.kind === 'extinct') {
         bgm.sfx('boom'); const live = st.active.filter((i) => foes[i].cur > 0), weak = live.filter((i) => foes[i].cur <= foes[i].hp * 0.25);
         if (weak.length) weak.forEach((i, j) => hitEnemy(foes[i].cur, j ? '' : '🌋絶滅', true, i));
@@ -2082,6 +2091,7 @@ export function makeRPG(ctx) {
         else { st.bonusT += 10; st.left += 10; st.total += 10; pop('ひらめき！ +10秒', 'info'); } // ○× の問題では制限時間+10秒
         bgm.sfx('skill');
       }
+      if (DEF_ON[k.kind]) st.lock[self.id] = { k: k.kind, n: 0, after: 0, cost: self.skill.cost }; // 継承カンガルーが写したときも、カンガルーのゲージを止める
       if (self.id !== 'hero') cutIn(self); // 仲間のスキルはカットイン（発動した仲間の顔と名前）。主人公は吹き出しで話す
       if (self.id === 'hero') hsay(self.id === 'hero' ? (k.kind === 'hint' ? 'hint' : k.kind === 'dmg' ? 'shot' : k.kind === 'healguard' ? 'thanks' : k.kind === 'stardust' ? 'stardust' : 'today') : k.kind === 'heal' ? 'heal' : 'skill');
       drawTeam();
