@@ -104,7 +104,7 @@ export const CHARS = {
   sensui: { name: '潜水シャチ', icon: '🐋', rar: 3, subj: 'doku', gacha: 'doku', hp: 115, atk: 28, skill: { kind: 'triple', pow: 3, cost: 4, name: '浮上の一撃' } },
   antidote: { name: 'アンチドート', icon: '🧪', rar: 4, subj: 'doku', gacha: 'doku', gLimited: true, hp: 125, atk: 27, skill: { kind: 'antidote', pow: 0.4, cost: 4, name: '解毒と免疫' }, prof: 'どんな毒にも効く薬を探し続ける「解毒剤」の化身。毒を消し、しばらく体を守る。毒と兵器ガチャ限定。' },
   deterrence: { name: 'デテランス', icon: '🏰', rar: 4, subj: null, gacha: 'doku', gLimited: true, hp: 135, atk: 26, skill: { kind: 'deter', pow: 3, cost: 4, name: '抑止の構え' }, prof: '「攻撃すれば、やり返される」と思わせて争いを防ぐ「抑止」の化身。手を出した敵には必ず返す。毒と兵器ガチャ限定。' },
-  treaty: { name: 'トリーティー', icon: '📜', rar: 4, subj: null, gacha: 'doku', gLimited: true, hp: 115, atk: 30, skill: { kind: 'treaty', pow: 3, cost: 4, name: '休戦条約' }, prof: '国と国が約束を交わした「条約」の化身。休戦を結んで、しばらく争いを止める。毒と兵器ガチャ限定。' },
+  treaty: { name: 'トリーティー', icon: '📜', rar: 4, subj: null, gacha: 'doku', gLimited: true, hp: 115, atk: 30, skill: { kind: 'treaty', pow: 3, cost: 4, name: '不平等条約' }, prof: '国と国が約束を交わした「条約」の化身。相手にだけ不利な条約を結ばせ、手出しできないまま一方的に攻める。毒と兵器ガチャ限定。' },
   synapse: { name: 'シナプス', icon: '🧠', rar: 4, subj: null, gacha: 'aki', hp: 120, atk: 27, skill: { kind: 'memory', pow: 2, cost: 4, name: '長期記憶' }, prof: '神経と神経のつなぎ目。くり返すほど記憶が強くなる。秋学期ガチャ限定。' },
   etymo: { name: 'エティモロジー', icon: '🌳', rar: 4, subj: 'toeic', subjLabel: '英語（TOEIC L・R）', bonus: { toeic: 1.3, toeicL: 1.3, other: 1 }, gacha: 'toeic', hp: 120, atk: 30, skill: { kind: 'roots', pow: 4, cost: 4, name: 'ルーツをたどる' }, prof: '語源（単語の根っこ）を知る大樹。知らない単語も根っこからわかる。TOEIC ガチャ限定。' },
   ditf: { name: 'ドア・イン・ザ・フェイス', icon: '🚪', rar: 4, subj: null, gacha: 'menkyo', hp: 120, atk: 30, skill: { kind: 'halfcharge', pow: 0.5, cost: 4, name: 'リジェクト・アンド・リバース' }, prof: '最初に無理なお願いをして断らせ、本当のお願いを通す交渉術。免許ガチャ限定。' },
@@ -210,7 +210,7 @@ const SKILL_DESC = {
   extinct: (k) => `HPが25%以下の敵をすべてたおす。いなければ場の敵全員に、それぞれ攻撃力×${k.pow} のダメージ（割り振らない）`,
   antidote: (k) => `毒を消してHPを${Math.round(k.pow * 100)}%回復。3ターンのあいだ、受けるダメージ半分で毒にならない`,
   deter: (k) => `${k.pow}ターンのあいだ、受けるダメージ−30%＋攻撃してきた敵に攻撃力×2を返す`,
-  treaty: (k) => `${k.pow}ターンのあいだ休戦：まちがえても（ターン攻撃も）攻撃されない。そのあいだ仲間の攻撃は半分`,
+  treaty: (k) => `${k.pow}ターンのあいだ、まちがえても（ターン攻撃も）攻撃されず、仲間の攻撃×1.3`,
   horns: (k) => `ねらった敵に攻撃力×${k.pow} のダメージ＋次の2回、受けるダメージ半分`,
   crush: (k) => `ねらった敵に攻撃力×${k.pow}＋その敵の残りHPの10% のダメージ（よろいごとかみくだく）`,
   tyrant: (k) => `ねらった敵に攻撃力×${k.pow} のダメージ。敵のHPが減っているほど強くなる（HPが0に近いと最大×3）`,
@@ -492,7 +492,7 @@ export function makeRPG(ctx) {
     return ups;
   }
   // 戦闘力：HP÷2 ＋ 攻撃×5（今の科目が得意なら×1.5、全科目なら×1.2）＋ スキルの強さ
-  const SKW = { dmg: 25, heal: 120, time: 5, guard: 18, hint: 50, healguard: 160, charge: 90, nuke: 32, stardust: 30, native: 45, speedread: 40, traffic: 45, horizon: 40, chaos: 70, harmony: 160, belt: 40, coin: 6, reflect: 40, drain: 32, memory: 45, roots: 40, halfcharge: 75, weaken: 12, dot: 30, revive: 55, expup: 8, shield: 30, rollback: 50, copy: 40, poly: 35, triple: 30, homeo: 45, inertia: 40, solar: 70, charon: 40, pinball: 45, horns: 38, crush: 38, tyrant: 45, decon: 150, inspect: 15, stealth: 32, evolve: 180, fossil: 20, extinct: 14, antidote: 130, deter: 14, treaty: 14 };
+  const SKW = { dmg: 25, heal: 120, time: 5, guard: 18, hint: 50, healguard: 160, charge: 90, nuke: 32, stardust: 30, native: 45, speedread: 40, traffic: 45, horizon: 40, chaos: 70, harmony: 160, belt: 40, coin: 6, reflect: 40, drain: 32, memory: 45, roots: 40, halfcharge: 75, weaken: 12, dot: 30, revive: 55, expup: 8, shield: 30, rollback: 50, copy: 40, poly: 35, triple: 30, homeo: 45, inertia: 40, solar: 70, charon: 40, pinball: 45, horns: 38, crush: 38, tyrant: 45, decon: 150, inspect: 15, stealth: 32, evolve: 180, fossil: 20, extinct: 14, antidote: 130, deter: 14, treaty: 20 };
   function power(id, subj = R().subj) {
     const m = member(id), k = m.skill;
     const bonus = m.bonus ? m.bonus[subj] ?? m.bonus.other : subjHit(m.subj, subj) ? 1.3 : m.subj === 'all' ? 1.2 : 1;
@@ -1431,7 +1431,7 @@ export function makeRPG(ctx) {
     bgm.play(boss ? 'boss' : 'battle');
 
     const LB2 = isRev || isMid || isLast ? 1 : lecBonus(subj, String(lec)); // 本編の成果ボーナス
-    const atkOf = (x) => (1 + (st.evo || 0) * 0.25) * (st.treaty ? 0.5 : 1) * LB2 * x.atk * (x.bonus ? x.bonus[subj] ?? x.bonus.other : subjHit(x.subj, subj) ? 1.3 : x.subj === 'all' ? 1.2 : 1); // 得意科目 ×1.3（ノイズキングは章ごとの倍率）
+    const atkOf = (x) => (1 + (st.evo || 0) * 0.25) * (st.treaty ? 1.3 : 1) * LB2 * x.atk * (x.bonus ? x.bonus[subj] ?? x.bonus.other : subjHit(x.subj, subj) ? 1.3 : x.subj === 'all' ? 1.2 : 1); // 得意科目 ×1.3（ノイズキングは章ごとの倍率）
     const partyAtk = () => t.reduce((a, x) => a + atkOf(x), 0);
 
     const left = () => st.active.filter((i) => foes[i].cur > 0).length + st.waves.slice(st.wave + 1).reduce((a, w) => a + w.length, 0);
@@ -1537,7 +1537,7 @@ export function makeRPG(ctx) {
       // 場にいる敵がみんなで反撃（2体以上のときは1体あたり7割）。who：攻撃してくる敵（ゲキムズのターン攻撃）
       const live = who || st.active.filter((i) => foes[i].cur > 0);
       if (!live.length) return;
-      if (st.treaty) { pop('📜 休戦中', 'info'); return; } // トリーティー「休戦条約」
+      if (st.treaty) { pop('📜 条約で攻撃できない', 'info'); return; } // トリーティー「不平等条約」
       if (st.nullify) { st.nullify--; pop('🛡️ ノーダメージ', 'info'); drawBuffs(); return; } // 白バイ隊長「交通整理」・ジョイン・アザラシ「LEFT JOIN」
       const base = live.length > 1 ? live.reduce((a, i) => a + foes[i].atk, 0) * 0.7 : foes[live[0]].atk;
       let d = base * (0.85 + Math.random() * 0.3) * mult;
@@ -1566,7 +1566,7 @@ export function makeRPG(ctx) {
     const cdShort = (f) => (f.cd === 1 ? '⚠️ 次で攻撃' : `⏳ あと${f.cd}ターン`); // 敵が2体以上のときは短く
     const cdHTML = (i) => (turnAtk && foes[i].cd ? `<i class="rp-cd${foes[i].cd === 1 ? ' soon' : ''}" data-cd="${i}">${st.active.length > 1 ? cdShort(foes[i]) : cdTxt(foes[i])}</i>` : '');
     function drawCd() { document.querySelectorAll('[data-cd]').forEach((el) => { const f = foes[+el.dataset.cd]; el.textContent = st.active.length > 1 ? cdShort(f) : cdTxt(f); el.classList.toggle('soon', f.cd === 1); }); }
-    function buffHTML() { return `${st.chaos ? '<span>🌀 混沌（次の1問）</span>' : ''}${st.belt ? `<span>☄️ 小惑星 あと${st.belt}問</span>` : ''}${st.charon ? `<span>🌑 カロン あと${st.charon}問</span>` : ''}${st.pinball ? `<span>🪐 ピンボール あと${st.pinball}問</span>` : ''}${st.tox ? `<span>☠ 毒×${st.tox}</span>` : ''}${st.heat ? `<span>${subj === 'kyoryu' ? '🌊 津波' : '☀️ フレア'}×${(1 + 0.3 * st.heat).toFixed(1)}</span>` : ''}${st.memory ? '<span>🧠 長期記憶</span>' : ''}${st.roots ? `<span>🌳 ルーツ あと${st.roots}問</span>` : ''}${st.reflect ? '<span>↩ 返しの構え</span>' : ''}${st.coinMul > 1 ? `<span>🐿️ コイン×${st.coinMul}</span>` : ''}${st.weaken ? `<span>🐞 敵の攻撃−20% あと${st.weaken}</span>` : ''}${st.dot.length ? `<span>🐍 再帰 あと${Math.max(...st.dot.map((x) => x.n))}</span>` : ''}${st.revive ? '<span>🦝 復活まち</span>' : ''}${st.triple ? `<span>🦅 次の正解×${st.triple}</span>` : ''}${st.expMul > 1 ? `<span>🦜 経験値×${st.expMul}</span>` : ''}${st.native ? `<span>🎧 ネイティブ あと${st.native}</span>` : ''}${st.nullify ? `<span>🛡️ 次のダメージ0${st.nullify > 1 ? `×${st.nullify}` : ''}</span>` : ''}${st.speedCap > 0.4 ? '<span>📕 速読</span>' : ''}${st.homeo ? `<span>💚 恒常性 あと${st.homeo}</span>` : ''}${st.inertia ? `<span class="in">⚙️ 慣性 あと${st.inertia}</span>` : ''}${st.evo ? `<span>🧬 進化 攻撃+${st.evo * 25}%</span>` : ''}${st.immune ? `<span>🧪 免疫 あと${st.immune}</span>` : ''}${st.deter ? `<span>🏰 抑止 あと${st.deter}</span>` : ''}${st.treaty ? `<span>📜 休戦 あと${st.treaty}</span>` : ''}`; }
+    function buffHTML() { return `${st.chaos ? '<span>🌀 混沌（次の1問）</span>' : ''}${st.belt ? `<span>☄️ 小惑星 あと${st.belt}問</span>` : ''}${st.charon ? `<span>🌑 カロン あと${st.charon}問</span>` : ''}${st.pinball ? `<span>🪐 ピンボール あと${st.pinball}問</span>` : ''}${st.tox ? `<span>☠ 毒×${st.tox}</span>` : ''}${st.heat ? `<span>${subj === 'kyoryu' ? '🌊 津波' : '☀️ フレア'}×${(1 + 0.3 * st.heat).toFixed(1)}</span>` : ''}${st.memory ? '<span>🧠 長期記憶</span>' : ''}${st.roots ? `<span>🌳 ルーツ あと${st.roots}問</span>` : ''}${st.reflect ? '<span>↩ 返しの構え</span>' : ''}${st.coinMul > 1 ? `<span>🐿️ コイン×${st.coinMul}</span>` : ''}${st.weaken ? `<span>🐞 敵の攻撃−20% あと${st.weaken}</span>` : ''}${st.dot.length ? `<span>🐍 再帰 あと${Math.max(...st.dot.map((x) => x.n))}</span>` : ''}${st.revive ? '<span>🦝 復活まち</span>' : ''}${st.triple ? `<span>🦅 次の正解×${st.triple}</span>` : ''}${st.expMul > 1 ? `<span>🦜 経験値×${st.expMul}</span>` : ''}${st.native ? `<span>🎧 ネイティブ あと${st.native}</span>` : ''}${st.nullify ? `<span>🛡️ 次のダメージ0${st.nullify > 1 ? `×${st.nullify}` : ''}</span>` : ''}${st.speedCap > 0.4 ? '<span>📕 速読</span>' : ''}${st.homeo ? `<span>💚 恒常性 あと${st.homeo}</span>` : ''}${st.inertia ? `<span class="in">⚙️ 慣性 あと${st.inertia}</span>` : ''}${st.evo ? `<span>🧬 進化 攻撃+${st.evo * 25}%</span>` : ''}${st.immune ? `<span>🧪 免疫 あと${st.immune}</span>` : ''}${st.deter ? `<span>🏰 抑止 あと${st.deter}</span>` : ''}${st.treaty ? `<span>📜 不平等条約 あと${st.treaty}</span>` : ''}`; }
     function drawBuffs() { const el = document.getElementById('rp-buffs'); if (el) el.innerHTML = buffHTML(); }
     async function enemyTurn() {
       if (!turnAtk) return;
@@ -1801,7 +1801,7 @@ export function makeRPG(ctx) {
       if (st.inertia) st.inertia--;
       if (st.immune) st.immune--;
       if (st.deter) st.deter--;
-      if (st.treaty) { st.treaty--; if (!st.treaty) drawTeam(); }
+      if (st.treaty) st.treaty--;
       drawHp(); drawBuffs();
       // 自分のペースで「つぎへ」
       const qEl = document.getElementById('rp-q'); if (!qEl) return;
@@ -2071,7 +2071,7 @@ export function makeRPG(ctx) {
         killCheck(); }
       else if (k.kind === 'antidote') { st.tox = 0; st.hp = Math.min(st.maxHp, st.hp + st.maxHp * k.pow); st.immune = 3; pop('🧪 解毒と免疫！', 'heal'); bgm.sfx('heal'); drawHp(); drawBuffs(); }
       else if (k.kind === 'deter') { st.deter = k.pow; pop('🏰 抑止の構え！', 'info'); bgm.sfx('skill'); drawBuffs(); }
-      else if (k.kind === 'treaty') { st.treaty = k.pow; pop('📜 休戦条約！', 'info'); bgm.sfx('skill'); drawBuffs(); }
+      else if (k.kind === 'treaty') { st.treaty = k.pow; pop('📜 不平等条約！', 'info'); bgm.sfx('skill'); drawBuffs(); }
       else if (k.kind === 'healguard') { st.hp = st.maxHp; st.guard += 2; pop('全回復＆ガード！', 'heal'); bgm.sfx('heal'); drawHp(); }
       else if (k.kind === 'hint') {
         const all = [...document.querySelectorAll('#rp-q [data-c]')].filter((b) => !b.disabled);
