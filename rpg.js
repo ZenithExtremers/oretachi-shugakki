@@ -210,7 +210,7 @@ const SKILL_DESC = {
   extinct: (k) => `HPが25%以下の敵をすべてたおす。いなければ場の敵全員に、それぞれ攻撃力×${k.pow} のダメージ（割り振らない）`,
   antidote: (k) => `毒を消してHPを${Math.round(k.pow * 100)}%回復。3ターンのあいだ、受けるダメージ半分で毒にならない`,
   deter: (k) => `${k.pow}ターンのあいだ、受けるダメージ−30%＋攻撃してきた敵に攻撃力×2を返す`,
-  treaty: (k) => `${k.pow}ターンのあいだ、まちがえても（ターン攻撃も）攻撃されず、仲間の攻撃×1.3`,
+  treaty: (k) => `${k.pow}ターンのあいだ、まちがえても（ターン攻撃も）攻撃されず、仲間の攻撃×1.3（そのあいだ自分のゲージはたまらない）`,
   horns: (k) => `ねらった敵に攻撃力×${k.pow} のダメージ＋次の2回、受けるダメージ半分`,
   crush: (k) => `ねらった敵に攻撃力×${k.pow}＋その敵の残りHPの10% のダメージ（よろいごとかみくだく）`,
   tyrant: (k) => `ねらった敵に攻撃力×${k.pow} のダメージ。敵のHPが減っているほど強くなる（HPが0に近いと最大×3）`,
@@ -1481,6 +1481,7 @@ export function makeRPG(ctx) {
       drawTeam(); drawHp();
     }
     function drawTeam() {
+      if (st.treaty) t.forEach((x) => { if (x.skill.kind === 'treaty') st.gauge[x.id] = 0; }); // 不平等条約のあいだは、トリーティーのゲージがたまらない
       const el = document.getElementById('rp-team'); if (!el) return;
       const fresh = []; // いま溜まったばかりの仲間：音とポップで知らせる
       el.innerHTML = t.map((x) => {
