@@ -1982,3 +1982,26 @@ button:focus:not(:focus-visible) { outline: none; }
 .ms-fortline.open .ms-gate i:first-child { transform: translateX(-120%); } .ms-fortline.open .ms-gate i:last-child { transform: translateX(120%); }
 /* 世界大戦ガチャ */
 .rp-gbanner.g-taisen { background: radial-gradient(circle at 85% 15%, #fbbf24 0, transparent 36%), linear-gradient(135deg, #1c1917, #9f1239 60%, #57534e); }
+/* ---------- 世界の神話の章（v4.33） ---------- */
+#rp-q .rp-know { box-shadow: 0 0 0 3px #facc15, 0 0 16px 4px rgba(250, 204, 21, .7); animation: rpKnow 1.2s ease-in-out infinite alternate; }
+@keyframes rpKnow { to { box-shadow: 0 0 0 3px #fde047, 0 0 26px 8px rgba(250, 204, 21, .9); } }
+.ls-ragnarok.rp-lastshow { background: linear-gradient(#020617, #172554 50%, #7c2d12); }
+.ls-ragnarok .ls-sky { display: block; position: absolute; inset: 0; overflow: hidden; }
+.ls-ragnarok .ls-sky i { width: 60px; background: linear-gradient(to top, rgba(74, 222, 128, .5), rgba(167, 139, 250, .35) 60%, transparent 90%); filter: blur(6px); }
+.ls-ragnarok.s1 .ls-sky i { animation: lsBeam2 2.6s ease-in-out infinite alternate; }
+.ls-ragnarok.s1 .ls-sky i:nth-child(2) { animation-delay: .6s; } .ls-ragnarok.s1 .ls-sky i:nth-child(3) { animation-delay: 1s; }
+.ls-ragnarok .ls-embers { display: block; position: absolute; inset: 0; pointer-events: none; }
+.ls-ragnarok.s2 .ls-embers b { animation: lsEmber 1.4s linear infinite; }
+.ls-ragnarok.s2 { animation: gtQuake .45s 3; }
+.ms-apophis.rp-midshow { background: linear-gradient(#f97316, #7c2d12 45%, #0c0a09); transition: background 1.2s; }
+.ms-apophis.coil { background: linear-gradient(#1e1b4b, #0c0a09 60%); }
+.ms-dune { position: absolute; left: -10%; right: -10%; bottom: 0; height: 26%; background: #a16207; border-radius: 50% 50% 0 0 / 30% 30% 0 0; box-shadow: inset 0 14px 20px #0006; }
+.ms-sunboat { position: absolute; left: 50%; top: 26%; width: 120px; height: 120px; margin-left: -60px; border-radius: 50%; background: radial-gradient(circle, #fef08a, #f97316 60%, transparent 70%); transition: transform 1.6s ease-in, opacity 1.6s; }
+.ms-apophis.sunset .ms-sunboat { transform: translateY(220px); opacity: .2; }
+.ms-coil { position: absolute; left: 0; right: 0; bottom: 6%; height: 60%; }
+.ms-coil i { position: absolute; left: -30%; width: 160%; bottom: var(--y); height: 34px; border-radius: 50%; border: 10px solid #4c1d95; border-color: #4c1d95 transparent; opacity: 0; transform: translateX(-30%); }
+.ms-apophis.coil .ms-coil i { animation: msCoil 1.4s ease-out forwards; animation-delay: var(--d); }
+@keyframes msCoil { to { opacity: .9; transform: translateX(0); } }
+.ms-apophis.coil { animation: gtQuake .45s 2; }
+.ms-apophis.rise .ms-coil i { border-color: #7c3aed transparent; }
+.rp-gbanner.g-shinwa { background: radial-gradient(circle at 85% 15%, #fde047 0, transparent 36%), linear-gradient(135deg, #1e1b4b, #b45309 60%, #0e7490); }

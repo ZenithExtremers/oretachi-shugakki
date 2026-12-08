@@ -1599,3 +1599,144 @@ ${eyes(48, '#f59e0b')}<path d="M54 56 q6 14 12 0z" fill="#facc15" stroke="${OL}"
 <circle cx="78" cy="88" r="20" fill="url(#gd-armistice)" stroke="${OL}" stroke-width="2.5"/><circle cx="78" cy="88" r="15" fill="#fef9c3" stroke="${OL}" stroke-width="1.5"/>
 <path d="M78 88 L${78 + Math.sin((11 / 12) * 6.283) * 9} ${88 - Math.cos((11 / 12) * 6.283) * 9} M78 88 v-12" stroke="${OL}" stroke-width="2.5" stroke-linecap="round"/><path d="M78 68 v-4" stroke="${OL}" stroke-width="3"/>`),
 });
+
+// ===== 世界の神話の章（エクストラ章 v4.33）=====
+// 中間ボス「冥界の審判」：冥界の番人アヌビス → なぞかけスフィンクス → 混沌の大蛇アポピス
+Object.assign(MID_ART, {
+  anubis: wrap('anubis', '#fde68a', '#1c1917', `
+<path d="M24 120 q2 -40 36 -46 q34 6 36 46z" fill="#1f2937" stroke="${OL}" stroke-width="3"/>
+<path d="M36 80 q24 14 48 0 v10 q-24 12 -48 0z" fill="url(#gd-anubis)" stroke="${OL}" stroke-width="2"/>
+<path d="M40 36 l-6 -28 l18 20z M80 36 l6 -28 l-18 20z" fill="#111827" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/>
+<path d="M36 50 q0 -24 24 -24 q24 0 24 24 l10 14 q-4 6 -18 6 q-6 6 -16 6 q-10 0 -16 -6 q-8 -10 -8 -20z" fill="#111827" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/>
+<path d="M44 48 q6 -4 12 1 q-6 4 -12 -1z M76 48 q-6 -4 -12 1 q6 4 12 -1z" fill="#fde047" stroke="${OL}" stroke-width="1.5"/>
+<g transform="translate(96 80)"><path d="M0 -26 v34" stroke="url(#gd-anubis)" stroke-width="3"/><path d="M-14 -20 h28" stroke="url(#gd-anubis)" stroke-width="3"/><path d="M-20 -6 q6 8 12 0z M8 -2 q6 8 12 0z" fill="url(#gd-anubis)" stroke="${OL}" stroke-width="1.5"/><path d="M-14 -20 l-6 14 M-14 -20 l6 14 M14 -20 l-6 18 M14 -20 l6 18" stroke="#a16207" stroke-width="1"/></g>`),
+  sphinx: wrap('sphinx', '#fef3c7', '#92400e', `
+<path d="M0 104 h120 v16 h-120z" fill="#d97706"/>
+<path d="M14 104 v-24 q0 -16 20 -18 h50 q22 2 22 18 v24z" fill="#fbbf24" stroke="${OL}" stroke-width="3"/>
+<path d="M60 70 q-26 -4 -26 -30 q2 -22 26 -24 q24 2 26 24 q0 26 -26 30z" fill="#1e40af" stroke="${OL}" stroke-width="3"/>
+<path d="M40 44 h40 v2 h-40z M42 52 h36 M44 60 h32" stroke="#facc15" stroke-width="3"/>
+<circle cx="60" cy="44" r="15" fill="#fcd34d" stroke="${OL}" stroke-width="2.5"/>
+${eyes(44, '#1e3a8a')}<path d="M54 54 q6 3 12 0" stroke="${OL}" stroke-width="2.5" fill="none"/>
+${'<text x="96" y="40" font-size="18" font-weight="900" fill="#fff">?</text><text x="14" y="34" font-size="14" font-weight="900" fill="#fef3c7">?</text>'}`),
+  apophis: wrap('apophis', '#c4b5fd', '#1e1b4b', `
+<path d="M10 110 q30 -30 54 -10 q26 22 46 -10 q12 -30 -14 -44" stroke="${OL}" stroke-width="20" fill="none" stroke-linecap="round"/>
+<path d="M10 110 q30 -30 54 -10 q26 22 46 -10 q12 -30 -14 -44" stroke="#5b21b6" stroke-width="14" fill="none" stroke-linecap="round"/>
+<path d="M10 110 q30 -30 54 -10 q26 22 46 -10 q12 -30 -14 -44" stroke="#a78bfa" stroke-width="3" fill="none" stroke-dasharray="4 8"/>
+<path d="M60 40 q4 -26 34 -24 q22 4 18 24 q-6 18 -30 18 q-18 0 -22 -18z" fill="#5b21b6" stroke="${OL}" stroke-width="3"/>
+<path d="M70 30 q6 -4 12 0 q-6 4 -12 0z M90 28 q6 -4 12 0 q-6 4 -12 0z" fill="#fde047" stroke="${OL}" stroke-width="1.5"/>
+<path d="M64 46 q18 14 42 0 q-4 10 -20 10 q-16 0 -22 -10z" fill="#7f1d1d" stroke="${OL}" stroke-width="2"/><path d="M70 46 l4 6 l4 -6 M92 46 l4 6 l4 -6" fill="#fff" stroke="${OL}" stroke-width="1"/>
+<circle cx="22" cy="24" r="10" fill="#f97316" stroke="#fde047" stroke-width="2" opacity=".7"/>`),
+});
+// ⑨ ラスボス「終末ラグナロク」：狼の牙の兜、炎の剣、背後に大波（神々そのものではなく、終わりの戦いの化身）
+const ragnarok = lframe('rk', '#a5b4fc', '#1e1b4b', `
+<path d="M0 130 q20 -30 40 -10 q20 -36 46 -6 q24 -30 44 0 q14 -16 30 -4 v50 h-160z" fill="#1d4ed8" opacity=".8"/>
+<path d="M0 138 q30 -16 60 0 t60 0 t40 0" stroke="#bfdbfe" stroke-width="3" fill="none"/>
+<g transform="translate(118 40) rotate(20)"><path d="M-6 0 h12 v90 l-6 10 l-6 -10z" fill="#f97316" stroke="${LK}" stroke-width="2.5"/><path d="M-4 10 v70" stroke="#fde047" stroke-width="3"/><rect x="-14" y="-6" width="28" height="8" rx="3" fill="#7c2d12" stroke="${LK}" stroke-width="2"/></g>
+<path d="M36 160 q4 -50 44 -56 q40 6 44 56z" fill="#334155" stroke="${LK}" stroke-width="3"/>
+<path d="M44 76 q-4 -40 36 -44 q40 4 36 44 q-4 20 -36 22 q-32 -2 -36 -22z" fill="#475569" stroke="${LK}" stroke-width="3"/>
+<path d="M44 56 l-14 -24 l22 12z M116 56 l14 -24 l-22 12z" fill="#94a3b8" stroke="${LK}" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M52 70 q28 -12 56 0 v14 q-28 10 -56 0z" fill="#0f172a" stroke="${LK}" stroke-width="2"/>
+<path d="M60 76 q6 -4 12 1 q-6 4 -12 -1z M100 76 q-6 -4 -12 1 q6 4 12 -1z" fill="#38bdf8" stroke="${LK}" stroke-width="1.5"/>
+<path d="M58 92 l6 10 l6 -8 l6 10 l6 -10 l6 8 l6 -10 l6 10" fill="#f8fafc" stroke="${LK}" stroke-width="2" stroke-linejoin="round"/>
+${lcrown(80, 26, 0.75, 'rk')}`);
+// ⑨' 仲間の★★★★「不死鳥フェニックス」：燃える翼を広げた鳥
+const phoenixAlly = lframe('px', '#fde68a', '#7c2d12', `
+<g fill="#f97316" opacity=".6">${Array.from({ length: 10 }, (_, i) => `<path d="M${16 + i * 14} 160 q${i % 2 ? 6 : -6} -30 0 -${40 + (i % 3) * 12} q${i % 2 ? -8 : 8} 24 0 ${40 + (i % 3) * 12}z"/>`).join('')}</g>
+<path d="M80 92 q-40 -40 -70 -30 q20 6 22 18 q-20 -4 -26 8 q20 0 24 10 q-16 4 -16 14 q30 -12 66 -20z" fill="#ef4444" stroke="${LK}" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M80 92 q40 -40 70 -30 q-20 6 -22 18 q20 -4 26 8 q-20 0 -24 10 q16 4 16 14 q-30 -12 -66 -20z" fill="#ef4444" stroke="${LK}" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M58 86 q10 -20 44 -8" stroke="#fde047" stroke-width="3" fill="none"/>
+<ellipse cx="80" cy="102" rx="18" ry="26" fill="#f97316" stroke="${LK}" stroke-width="3"/>
+<path d="M66 124 q6 24 -6 34 M80 126 v34 M94 124 q-6 24 6 34" stroke="#f97316" stroke-width="6" fill="none" stroke-linecap="round"/>
+<circle cx="80" cy="64" r="16" fill="#f97316" stroke="${LK}" stroke-width="3"/>
+<path d="M72 48 q-4 -20 8 -26 q-2 12 6 14 q2 -12 10 -14 q-2 16 -8 26" fill="#fde047" stroke="${LK}" stroke-width="2"/>
+<path d="M70 62 q4 -3 8 1 M90 62 q-4 -3 -8 1" stroke="${LK}" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M80 66 l6 4 l-6 4z" fill="#facc15" stroke="${LK}" stroke-width="1.5"/>`);
+Object.assign(LAST_ART, { ragnarok });
+Object.assign(CHAR_ART, { phoenix: phoenixAlly,
+  // 戦乙女ブリュン（★集めの仲間 ★★★）：羽根の兜、槍と盾
+  brynn: wrap('brynn', '#e0f2fe', '#1e3a8a', `
+<path d="M24 120 q2 -46 36 -52 q34 6 36 52z" fill="#94a3b8" stroke="${OL}" stroke-width="3"/><path d="M40 80 q20 10 40 0" stroke="#e2e8f0" stroke-width="4" fill="none"/>
+<path d="M96 116 v-90" stroke="#78350f" stroke-width="4"/><path d="M92 28 l4 -14 l4 14z" fill="#e2e8f0" stroke="${OL}" stroke-width="2"/>
+<circle cx="24" cy="98" r="16" fill="#1e3a8a" stroke="url(#gd-brynn)" stroke-width="4"/>
+<path d="M38 56 q-4 34 6 50 M82 56 q4 34 -6 50" stroke="#fde68a" stroke-width="7" fill="none" stroke-linecap="round"/>
+<circle cx="60" cy="54" r="22" fill="#f5d0b0" stroke="${OL}" stroke-width="3"/>
+<path d="M36 50 q0 -26 24 -26 q24 0 24 26 l-6 0 q-4 -16 -18 -16 q-14 0 -18 16z" fill="#cbd5e1" stroke="${OL}" stroke-width="2.5"/>
+<path d="M36 40 q-18 -10 -22 -28 q14 6 24 20 M84 40 q18 -10 22 -28 q-14 6 -24 20" fill="#f8fafc" stroke="${OL}" stroke-width="2.5"/>
+${eyes(56, '#2563eb')}<path d="M54 66 q6 3 12 0" stroke="${OL}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`),
+  // 九尾（中間ボスの仲間 ★★★）：9本の尾をもつ白い狐
+  kyubi: wrap('kyubi', '#fef3c7', '#7c2d12', `
+<g fill="#fef3c7" stroke="${OL}" stroke-width="2">${Array.from({ length: 9 }, (_, i) => { const a = Math.PI * (0.9 + (i / 8) * 1.2); return `<path d="M60 84 Q${60 + Math.cos(a) * 30} ${84 + Math.sin(a) * 30} ${60 + Math.cos(a) * 54} ${84 + Math.sin(a) * 50} q6 6 2 12 Q${60 + Math.cos(a) * 28} ${84 + Math.sin(a) * 24} 60 90z"/>`; }).join('')}</g>
+<g fill="#f97316">${Array.from({ length: 9 }, (_, i) => { const a = Math.PI * (0.9 + (i / 8) * 1.2); return `<circle cx="${60 + Math.cos(a) * 52}" cy="${86 + Math.sin(a) * 48}" r="4"/>`; }).join('')}</g>
+<path d="M38 50 l-8 -26 l20 16z M82 50 l8 -26 l-20 16z" fill="#fef3c7" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M32 62 q0 -26 28 -26 q28 0 28 26 q-4 26 -28 30 q-24 -4 -28 -30z" fill="#fefce8" stroke="${OL}" stroke-width="3"/>
+<path d="M44 58 q6 -4 12 1 M64 59 q6 -5 12 -1" stroke="#dc2626" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="60" cy="72" r="3.5" fill="${OL}"/>
+<path d="M54 44 q6 -6 12 0 q-6 4 -12 0z" fill="#dc2626"/>`),
+});
+// ===== 神話ガチャの仲間（v4.33） =====
+Object.assign(CHAR_ART, {
+  pixie: wrap1('pixie', '#dcfce7', '#16a34a', `${tw([[18, 30], [100, 24], [96, 96]])}
+<ellipse cx="38" cy="58" rx="20" ry="12" fill="#bae6fd" stroke="${OL}" stroke-width="2" opacity=".8" transform="rotate(-30 38 58)"/><ellipse cx="82" cy="58" rx="20" ry="12" fill="#bae6fd" stroke="${OL}" stroke-width="2" opacity=".8" transform="rotate(30 82 58)"/>
+<path d="M48 104 q2 -26 12 -30 q10 4 12 30z" fill="#4ade80" stroke="${OL}" stroke-width="2.5"/>
+<circle cx="60" cy="60" r="18" fill="#fde7d4" stroke="${OL}" stroke-width="3"/><path d="M42 56 q2 -20 18 -20 q16 0 18 20 q-8 -8 -18 -8 q-10 0 -18 8z" fill="#facc15" stroke="${OL}" stroke-width="2"/>
+${cute(62, 7, 3.4)}${blush(68, 12)}<path d="M84 80 l10 -14" stroke="#a16207" stroke-width="2.5"/><circle cx="96" cy="64" r="4" fill="#fde047"/>`),
+  troll: wrap1('troll', '#e7e5e4', '#57534e', `
+<path d="M16 104 l8 -48 l22 -26 l30 2 l26 26 l4 46z" fill="#a8a29e" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/>
+<g fill="#4d7c0f">${[[34, 40, 8], [80, 36, 6], [96, 70, 7]].map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 0.6}"/>`).join('')}</g>
+${cute(64, 12, 4.5)}<ellipse cx="60" cy="76" rx="7" ry="5" fill="#78716c" stroke="${OL}" stroke-width="2"/><path d="M52 86 q8 4 16 0" stroke="${OL}" stroke-width="2" fill="none"/>`),
+  basilisk: wrap1('basilisk', '#fef9c3', '#4d7c0f', `
+<path d="M20 100 q10 -20 40 -14 q30 6 40 -10" stroke="${OL}" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M20 100 q10 -20 40 -14 q30 6 40 -10" stroke="#84cc16" stroke-width="10" fill="none" stroke-linecap="round"/>
+<path d="M44 46 l-4 -12 l8 6 l4 -10 l4 10 l8 -6 l-4 12z" fill="#dc2626" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>
+<ellipse cx="60" cy="62" rx="22" ry="18" fill="#84cc16" stroke="${OL}" stroke-width="3"/>${cute(60, 9, 4)}<path d="M56 72 h8 l-4 6z" fill="#ef4444"/>`),
+  unicorn: wrap2('unicorn', '#fce7f3', '#7c3aed', `
+<path d="M66 30 l12 -24 l-2 26z" fill="url(#sv-unicorn)" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>
+<path d="M40 40 q-18 10 -14 40 q6 -8 14 -10 q-6 14 0 24 q8 -16 18 -20" fill="#c4b5fd" stroke="${OL}" stroke-width="2.5"/>
+<path d="M44 108 q-4 -40 10 -60 q12 -16 30 -10 q14 6 12 22 q-2 12 -14 12 q-10 0 -14 10 q-4 14 0 26z" fill="#f8fafc" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="80" cy="54" r="3.5" fill="${OL}"/><circle cx="81" cy="53" r="1.2" fill="#fff"/><ellipse cx="92" cy="66" rx="3" ry="2" fill="#f9a8d4"/>`),
+  siren: wrap2('siren', '#ccfbf1', '#0e7490', `
+<path d="M2 100 q30 -6 58 0 q30 6 58 0 v20 h-116z" fill="#38bdf8" opacity=".6"/>
+<path d="M60 70 q-14 20 -6 40 q10 -6 18 0 q4 -20 -12 -40z" fill="#14b8a6" stroke="${OL}" stroke-width="2.5"/>
+<path d="M44 74 q2 -16 16 -18 q14 2 16 18z" fill="#a7f3d0" stroke="${OL}" stroke-width="2.5"/>
+<circle cx="60" cy="44" r="16" fill="#fde7d4" stroke="${OL}" stroke-width="3"/><path d="M42 44 q0 -24 18 -24 q18 0 18 24 q2 20 8 30 q-10 -4 -12 -14 M42 44 q-2 20 -8 30 q10 -4 12 -14" fill="#7c3aed" stroke="${OL}" stroke-width="2"/>
+<path d="M53 44 q3 -2 6 0 M61 44 q3 -2 6 0" stroke="${OL}" stroke-width="2" fill="none"/><ellipse cx="60" cy="52" rx="3" ry="2.5" fill="#be185d"/>
+<g fill="${OL}"><text x="86" y="34" font-size="14" font-weight="900">♪</text><text x="22" y="30" font-size="12" font-weight="900">♫</text></g>`),
+  griffon: wrap2('griffon', '#fef3c7', '#a16207', `
+<path d="M60 60 q-30 -20 -50 -8 q14 2 16 10 q-14 0 -16 10 q16 -2 22 4z" fill="#fde68a" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M60 60 q30 -20 50 -8 q-14 2 -16 10 q14 0 16 10 q-16 -2 -22 4z" fill="#fde68a" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>
+<ellipse cx="60" cy="84" rx="26" ry="18" fill="#d97706" stroke="${OL}" stroke-width="3"/>
+<circle cx="60" cy="50" r="16" fill="#f8fafc" stroke="${OL}" stroke-width="3"/><path d="M60 52 l12 6 l-12 4z" fill="#facc15" stroke="${OL}" stroke-width="2"/>
+<circle cx="54" cy="48" r="3" fill="${OL}"/><path d="M46 40 l12 4" stroke="${OL}" stroke-width="2.5"/>
+<path d="M40 100 l-4 10 M80 100 l4 10" stroke="${OL}" stroke-width="3"/>`),
+  pegasus: wrap('pegasus', '#e0f2fe', '#1e40af', `
+<path d="M58 64 q-30 -36 -50 -30 q14 6 16 16 q-14 -2 -18 8 q16 0 22 8 q-10 4 -10 12 q24 -10 40 -14z" fill="#f8fafc" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M30 104 q0 -30 30 -36 h22 q16 2 16 18 v20z" fill="#f8fafc" stroke="${OL}" stroke-width="3"/>
+<path d="M80 70 q-2 -30 14 -40 q14 -4 18 10 l-4 10 l-12 0 q-2 12 -6 22z" fill="#f8fafc" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/>
+<path d="M90 30 q-12 -4 -18 10 q-4 14 2 24" stroke="#93c5fd" stroke-width="6" fill="none" stroke-linecap="round"/>
+${'<circle cx="100" cy="40" r="3" fill="#1f2937"/>'}<path d="M40 104 v12 M56 104 v12 M76 104 v12 M90 104 v12" stroke="${OL}" stroke-width="4"/>
+<path d="M30 92 q-16 4 -22 -8" stroke="#93c5fd" stroke-width="5" fill="none" stroke-linecap="round"/>`),
+  hydra: wrap('hydra', '#dcfce7', '#14532d', `
+${[[24, 30], [44, 18], [60, 14], [76, 18], [96, 30]].map(([x, y]) => `<path d="M60 96 Q${(60 + x) / 2} ${(96 + y) / 2 + 10} ${x} ${y + 10}" stroke="${OL}" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M60 96 Q${(60 + x) / 2} ${(96 + y) / 2 + 10} ${x} ${y + 10}" stroke="#16a34a" stroke-width="7" fill="none" stroke-linecap="round"/><ellipse cx="${x}" cy="${y + 6}" rx="9" ry="7" fill="#16a34a" stroke="${OL}" stroke-width="2"/><circle cx="${x - 2}" cy="${y + 4}" r="1.8" fill="#fde047"/>`).join('')}
+<ellipse cx="60" cy="100" rx="30" ry="16" fill="#15803d" stroke="${OL}" stroke-width="3"/>`),
+  zeus: wrap4('zeus', '#e0f2fe', '#1e3a8a', `
+<g stroke="#fde047" stroke-width="3" fill="none" stroke-linejoin="round"><path d="M18 20 l8 14 h-8 l10 16"/><path d="M104 18 l-8 14 h8 l-10 16"/></g>
+<path d="M34 114 q2 -34 26 -40 q24 6 26 40z" fill="#f8fafc" stroke="${OL}" stroke-width="2.5"/><path d="M34 90 q26 -10 52 4" stroke="url(#gd-zeus)" stroke-width="4" fill="none"/>
+<circle cx="60" cy="54" r="17" fill="#f5d0b0" stroke="${OL}" stroke-width="2.5"/>
+<path d="M42 52 q-4 26 18 30 q22 -4 18 -30 q-6 12 -18 12 q-12 0 -18 -12z" fill="#e2e8f0" stroke="${OL}" stroke-width="2"/>
+<path d="M42 50 q2 -20 18 -20 q16 0 18 20 q-8 -6 -18 -6 q-10 0 -18 6z" fill="#e2e8f0" stroke="${OL}" stroke-width="2"/>
+<path d="M50 34 l4 -8 l6 6 l6 -6 l4 8" fill="url(#gd-zeus)" stroke="${OL}" stroke-width="1.5"/>
+<path d="M51 52 q3 -2 6 0 M63 52 q3 -2 6 0" stroke="${OL}" stroke-width="2" fill="none"/>
+<path d="M88 96 l10 -22 h-8 l10 -22" stroke="${OL}" stroke-width="7" fill="none" stroke-linejoin="round"/><path d="M88 96 l10 -22 h-8 l10 -22" stroke="#fde047" stroke-width="4" fill="none" stroke-linejoin="round"/>`),
+  odin: wrap4('odin', '#cbd5e1', '#1e293b', `
+<path d="M14 38 q8 -10 16 0 l-4 6 q-6 -4 -12 -6z M104 38 q-8 -10 -16 0 l4 6 q6 -4 12 -6z" fill="#111827" stroke="${OL}" stroke-width="1.5"/>
+<path d="M32 114 q2 -36 28 -40 q26 4 28 40z" fill="#1e3a8a" stroke="${OL}" stroke-width="2.5"/><path d="M40 76 l20 14 l20 -14" fill="none" stroke="url(#gd-odin)" stroke-width="3"/>
+<circle cx="60" cy="56" r="16" fill="#f5d0b0" stroke="${OL}" stroke-width="2.5"/>
+<path d="M44 56 q-2 26 16 28 q18 -2 16 -28 q-6 10 -16 10 q-10 0 -16 -10z" fill="#9ca3af" stroke="${OL}" stroke-width="2"/>
+<path d="M36 50 q24 -26 48 0 q-6 -2 -10 -2 q-14 -12 -28 0 q-4 0 -10 2z" fill="#475569" stroke="${OL}" stroke-width="2"/><path d="M30 50 h60" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+<path d="M50 56 h8" stroke="${OL}" stroke-width="4" stroke-linecap="round"/><path d="M63 56 q3 -2 6 0" stroke="${OL}" stroke-width="2" fill="none"/><circle cx="66" cy="57" r="1.6" fill="#38bdf8"/>
+<path d="M94 112 l-6 -80" stroke="#78350f" stroke-width="3.5"/><path d="M84 34 l3 -12 l5 12z" fill="url(#gd-odin)" stroke="${OL}" stroke-width="1.5"/>`),
+  quetzal: wrap4('quetzal', '#d1fae5', '#065f46', `
+<g fill="#22c55e" stroke="${OL}" stroke-width="1.5">${[-60, -35, -10, 15, 40, 65].map((a) => `<path transform="rotate(${a} 60 64)" d="M60 64 q-8 -34 0 -52 q8 18 0 52z"/>`).join('')}</g>
+<g fill="#ef4444" opacity=".8">${[-50, -20, 10, 40].map((a) => `<path transform="rotate(${a} 60 64)" d="M60 64 q-4 -24 0 -36 q4 12 0 36z"/>`).join('')}</g>
+<path d="M16 104 q24 -24 44 -10 q22 14 44 -8" stroke="${OL}" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M16 104 q24 -24 44 -10 q22 14 44 -8" stroke="#10b981" stroke-width="10" fill="none" stroke-linecap="round"/>
+<g fill="#fde047">${[24, 40, 58, 76, 92].map((x, i) => `<circle cx="${x}" cy="${98 - (i % 2) * 6}" r="2"/>`).join('')}</g>
+<ellipse cx="60" cy="64" rx="20" ry="16" fill="#10b981" stroke="${OL}" stroke-width="3"/>
+<path d="M52 60 q4 -4 8 0 q-4 4 -8 0z M64 60 q4 -4 8 0 q-4 4 -8 0z" fill="#fde047" stroke="${OL}" stroke-width="1.5"/><path d="M52 72 q8 6 16 0" stroke="${OL}" stroke-width="2.5" fill="#065f46"/>`),
+});

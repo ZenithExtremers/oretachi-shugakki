@@ -101,4 +101,13 @@ export default [
     color: '#9f1239',
     module: './taisen/index.js',
   },
+  {
+    id: 'shinwa',
+    name: '世界の神話',
+    short: '神話',
+    mark: '神話',
+    sub: 'ギリシャ・北欧・エジプトから日本・アステカまで、世界の神々と英雄 ・ 4択',
+    color: '#b45309',
+    module: './shinwa/index.js',
+  },
 ];

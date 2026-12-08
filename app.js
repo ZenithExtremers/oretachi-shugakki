@@ -137,7 +137,7 @@ function go(path) {
 
 /* ---------- ホーム ---------- */
 // ホームの科目のまとまり（科目が増えたので見出しで分ける。冒険の章の「本編」「エクストラ」と同じ分け方）
-const SUBJ_GROUPS = [['授業', ['ccpp', 'db', 'sd']], ['英語・資格', ['toeicL', 'toeic', 'menkyo']], ['宇宙', ['uchu', 'taiyo']], ['エクストラ', ['kyoryu', 'doku', 'taisen']]];
+const SUBJ_GROUPS = [['授業', ['ccpp', 'db', 'sd']], ['英語・資格', ['toeicL', 'toeic', 'menkyo']], ['宇宙', ['uchu', 'taiyo']], ['エクストラ', ['kyoryu', 'doku', 'taisen', 'shinwa']]];
 async function viewHome() {
   const resume = session && !session.finished ? session : null;
   const resumeMeta = resume && SUBJECTS.find((s) => s.id === resume.subject);

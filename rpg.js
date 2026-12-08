@@ -117,6 +117,18 @@ export const CHARS = {
   mobilize: { name: 'モビライゼーション', icon: '📯', rar: 4, subj: 'taisen', gacha: 'taisen', gLimited: true, hp: 120, atk: 29, skill: { kind: 'mobilize', pow: 1, cost: 4, name: '総動員令' }, prof: '国じゅうの人と物を戦争に集める「総動員」の化身。号令ひとつで仲間全員を奮い立たせる。世界大戦ガチャ限定。' },
   logistics: { name: 'ロジスティクス', icon: '🚂', rar: 4, subj: null, gacha: 'taisen', gLimited: true, hp: 130, atk: 27, skill: { kind: 'supply', pow: 3, cost: 4, name: '補給線' }, prof: '食料も薬も燃料も前線へ届け続ける「補給線」の化身。「戦いは補給で決まる」が口ぐせ。世界大戦ガチャ限定。' },
   armistice: { name: 'アーミスティス', icon: '🏳️', rar: 4, subj: null, gacha: 'taisen', gLimited: true, hp: 115, atk: 30, skill: { kind: 'armistice', pow: 2, cost: 4, name: '停戦合意' }, prof: '戦いを止める約束「停戦」の化身。11月11日11時の鐘の音を胸にしまっている。世界大戦ガチャ限定。' },
+  // v4.33.0：神話ガチャ（★〜★★★は8体、★★★★はガチャ限定3体。共通の★★★★は出ない）
+  pixie: { name: 'ピクシー', icon: '🧚', rar: 1, subj: 'shinwa', gacha: 'shinwa', hp: 46, atk: 11, skill: { kind: 'hint', pow: 2, cost: 3, name: '妖精の道しるべ' } },
+  troll: { name: 'いしころトロール', icon: '🪨', rar: 1, subj: 'shinwa', gacha: 'shinwa', hp: 54, atk: 10, skill: { kind: 'guard', pow: 2, cost: 3, name: 'こけむした守り' } },
+  basilisk: { name: 'ちびバジリスク', icon: '🐍', rar: 1, subj: 'shinwa', gacha: 'shinwa', hp: 45, atk: 12, skill: { kind: 'dmg', pow: 2, cost: 3, name: 'にらみつけ' } },
+  unicorn: { name: 'ユニコーン', icon: '🦄', rar: 2, subj: 'shinwa', gacha: 'shinwa', hp: 78, atk: 15, skill: { kind: 'heal', pow: 0.3, cost: 4, name: 'いやしの角' } },
+  siren: { name: 'セイレーン', icon: '🧜', rar: 2, subj: 'shinwa', gacha: 'shinwa', hp: 70, atk: 17, skill: { kind: 'weaken', pow: 3, cost: 3, name: '眠りの歌' } },
+  griffon: { name: 'グリフォン', icon: '🦅', rar: 2, subj: 'shinwa', gacha: 'shinwa', hp: 86, atk: 14, skill: { kind: 'shield', pow: 1, cost: 3, name: '黄金の守り' } },
+  pegasus: { name: 'ペガサス', icon: '🐎', rar: 3, subj: 'shinwa', gacha: 'shinwa', hp: 112, atk: 30, skill: { kind: 'triple', pow: 3, cost: 4, name: '天かける一撃' } },
+  hydra: { name: 'ヒュドラ', icon: '🐉', rar: 3, subj: 'shinwa', gacha: 'shinwa', hp: 135, atk: 26, skill: { kind: 'drain', pow: 3, cost: 4, name: '九つの首' } },
+  zeus: { name: 'ゼウス', icon: '⚡', rar: 4, subj: 'shinwa', gacha: 'shinwa', gLimited: true, hp: 125, atk: 31, skill: { kind: 'thunder', pow: 2.5, cost: 5, name: '神々の王の雷' }, prof: 'ギリシャ神話の神々の王。オリンポス山から雷を投げ、仲間の力を高める。神話ガチャ限定。' },
+  odin: { name: 'オーディン', icon: '👁️', rar: 4, subj: null, gacha: 'shinwa', gLimited: true, hp: 120, atk: 28, skill: { kind: 'allknow', pow: 2, cost: 5, name: '全知の泉' }, prof: '知恵のために片目を差し出した北欧神話の主神。肩のカラスが世界のすべてを知らせる。神話ガチャ限定。' },
+  quetzal: { name: 'ケツァルコアトル', icon: '🪶', rar: 4, subj: null, gacha: 'shinwa', gLimited: true, hp: 120, atk: 29, skill: { kind: 'feather', pow: 2, cost: 4, name: '羽毛の蛇の風' }, prof: 'アステカの神話の、羽毛の生えた蛇の神。風を起こし、人々に知恵と文化をもたらした。神話ガチャ限定。' },
   synapse: { name: 'シナプス', icon: '🧠', rar: 4, subj: null, gacha: 'aki', hp: 120, atk: 27, skill: { kind: 'memory', pow: 2, cost: 4, name: '長期記憶' }, prof: '神経と神経のつなぎ目。くり返すほど記憶が強くなる。秋学期ガチャ限定。' },
   etymo: { name: 'エティモロジー', icon: '🌳', rar: 4, subj: 'toeic', subjLabel: '英語（TOEIC L・R）', bonus: { toeic: 1.3, toeicL: 1.3, other: 1 }, gacha: 'toeic', hp: 120, atk: 30, skill: { kind: 'roots', pow: 4, cost: 4, name: 'ルーツをたどる' }, prof: '語源（単語の根っこ）を知る大樹。知らない単語も根っこからわかる。TOEIC ガチャ限定。' },
   ditf: { name: 'ドア・イン・ザ・フェイス', icon: '🚪', rar: 4, subj: null, gacha: 'menkyo', hp: 120, atk: 30, skill: { kind: 'halfcharge', pow: 0.5, cost: 4, name: 'リジェクト・アンド・リバース' }, prof: '最初に無理なお願いをして断らせ、本当のお願いを通す交渉術。免許ガチャ限定。' },
@@ -131,6 +143,7 @@ export const CHARS = {
   kyokan: { name: 'ドライブ教官', icon: '🧑‍🏫', rar: 3, subj: 'menkyo', hp: 125, atk: 27, limited: 'menkyo', skill: { kind: 'guard', pow: 3, cost: 3, name: '補助ブレーキ' } },
   hoshimeguri: { name: 'ほしめぐり号', icon: '🛸', rar: 3, subj: 'taiyo', hp: 120, atk: 28, limited: 'taiyo', skill: { kind: 'pinball', pow: 3, cost: 3, name: '惑星めぐりピンボール' } },
   torikera: { name: '三本角トリケラ', icon: '🦏', rar: 3, subj: 'kyoryu', hp: 130, atk: 27, limited: 'kyoryu', skill: { kind: 'horns', pow: 3, cost: 4, name: 'フリルの突進' } },
+  brynn: { name: '戦乙女ブリュン', icon: '🪽', rar: 3, subj: 'shinwa', hp: 125, atk: 28, limited: 'shinwa', skill: { kind: 'valkyrie', pow: 0.5, cost: 4, name: '選定' } },
   mina: { name: '従軍記者ミナ', icon: '📰', rar: 3, subj: 'taisen', hp: 120, atk: 28, limited: 'taisen', skill: { kind: 'scoop', pow: 3, cost: 4, name: '号外！' } },
   eiseihei: { name: '化学防護の衛生兵', icon: '🧑‍⚕️', rar: 3, subj: 'doku', hp: 135, atk: 26, limited: 'doku', skill: { kind: 'decon', pow: 0.3, cost: 4, name: '除染と手当て' } },
   tenmon: { name: '天文博士', icon: '🔭', rar: 3, subj: 'uchu', hp: 118, atk: 29, limited: 'uchu', skill: { kind: 'time', pow: 18, cost: 3, name: '星図をひろげる' } },
@@ -140,6 +153,7 @@ export const CHARS = {
   liner: { name: 'グランドビルドライナー', icon: '🚂', rar: 3, subj: 'ccpp', hp: 150, atk: 34, limited: 'mid', skill: { kind: 'dmg', pow: 6, cost: 5, name: '合体ビルドバスター' } },
   yankee: { name: '隣の部屋のヤンキー', icon: '😎', rar: 3, subj: 'db', hp: 160, atk: 26, limited: 'mid', skill: { kind: 'guard', pow: 2, cost: 3, name: 'ガン飛ばし' } },
   dunkle: { name: '装甲魚ダンクル', icon: '🐟', rar: 3, subj: 'kyoryu', hp: 150, atk: 30, limited: 'mid', skill: { kind: 'crush', pow: 3, cost: 4, name: '装甲のかみくだき' } },
+  kyubi: { name: '九尾', icon: '🦊', rar: 3, subj: 'shinwa', hp: 140, atk: 30, limited: 'mid', skill: { kind: 'bewitch', pow: 3, cost: 4, name: '化かし' } },
   louis: { name: '暗号解読官ルイ', icon: '🔐', rar: 3, subj: 'taisen', hp: 145, atk: 30, limited: 'mid', skill: { kind: 'decode', pow: 3, cost: 4, name: '暗号解読' } },
   sasatsukan: { name: '査察官', icon: '🕵️', rar: 3, subj: 'doku', hp: 145, atk: 29, limited: 'mid', skill: { kind: 'inspect', pow: 3, cost: 4, name: '抜き打ち査察' } },
   spec: { name: '設計竜スペック', icon: '🐲', rar: 3, subj: 'sd', hp: 145, atk: 33, limited: 'mid', skill: { kind: 'dmg', pow: 5, cost: 4, name: '仕様書ブレス' } },
@@ -154,6 +168,7 @@ export const CHARS = {
   horizon: { name: '事象の地平線王ホライズン', icon: '🕳️', rar: 4, subj: 'uchu', hp: 125, atk: 31, limited: 'last', skill: { kind: 'horizon', pow: 3, cost: 4, name: '事象の地平線' }, prof: '光さえ逃がさないブラックホールの王。仲間になってからは、その重力で敵の動きを止めてくれる。' },
   sol: { name: '太陽王ソル', icon: '☀️', rar: 4, subj: 'taiyo', hp: 130, atk: 31, limited: 'last', skill: { kind: 'solar', pow: 2.5, cost: 5, name: 'コロナ質量放出' } },
   tyranno: { name: '暴君ティラノ', icon: '🦖', rar: 4, subj: 'kyoryu', hp: 125, atk: 33, limited: 'last', skill: { kind: 'tyrant', pow: 2.5, cost: 4, name: '骨ごとかみくだく' } },
+  phoenix: { name: '不死鳥フェニックス', icon: '🔥', rar: 4, subj: 'shinwa', hp: 125, atk: 31, limited: 'last', skill: { kind: 'rebirth', pow: 2, cost: 5, name: '転生の炎' }, prof: '終末ラグナロクの炎の中から生まれ変わった不死鳥。燃えつきても灰の中からよみがえる。' },
   elza: { name: '講和の使者エルザ', icon: '🕊️', rar: 4, subj: 'taisen', hp: 125, atk: 31, limited: 'last', skill: { kind: 'peace', pow: 2, cost: 4, name: '講和の席' }, prof: '戦火の化身が消えたあとに現れた、講和の使者（架空の人物）。どんな相手とも話し合いの席につかせる。' },
   ace: { name: 'エースパイロット', icon: '👨‍✈️', rar: 4, subj: 'doku', hp: 120, atk: 32, limited: 'last', skill: { kind: 'stealth', pow: 2, cost: 4, name: 'ステルス・ストライク' } },
   pluto: { name: '冥界の王プルート', icon: '🪐', rar: 4, subj: 'taiyo', hp: 115, atk: 32, limited: 'mid', skill: { kind: 'charon', pow: 3, cost: 4, name: '二重星カロン' } },
@@ -183,7 +198,7 @@ const HERO_PROF2 = [['口ぐせ', '「〜していきたいと思います！」
 // 守りのスキル（効果が続くあいだ、使った仲間のゲージはたまらない）。値は「まだ効いているか」
 // 「ダメージ0」系は、使われずに残っていても3ターンで止まりが解ける（ためこめるのは NULL_MAX 回まで）
 const NULL_MAX = 3, nullOn = (st, n) => st.nullify > 0 && n < 3;
-const DEF_ON = { homeo: (st) => st.homeo > 0, inertia: (st) => st.inertia > 0, antidote: (st) => st.immune > 0, deter: (st) => st.deter > 0, treaty: (st) => st.treaty > 0, supply: (st) => st.supply > 0, armistice: (st) => st.armistice > 0, shield: nullOn, stealth: nullOn, decon: nullOn, fossil: nullOn, traffic: nullOn };
+const DEF_ON = { homeo: (st) => st.homeo > 0, inertia: (st) => st.inertia > 0, antidote: (st) => st.immune > 0, deter: (st) => st.deter > 0, treaty: (st) => st.treaty > 0, supply: (st) => st.supply > 0, armistice: (st) => st.armistice > 0, bewitch: (st) => st.bewitch > 0, allknow: (st) => st.allknow > 0, valkyrie: (st, n) => st.revive > 0 && n < 3, rebirth: (st, n) => st.revive > 0 && n < 3, shield: nullOn, stealth: nullOn, decon: nullOn, fossil: nullOn, traffic: nullOn };
 const DEF_NOTE = '（効果中は自分のゲージがたまらず、ほかの仲間のスキルでも増えない）';
 const NULL_NOTE = '（使われるまで最大3ターン、自分のゲージがたまらず、ほかの仲間のスキルでも増えない。ダメージ0はためて3回まで）';
 const SKILL_DESC = {
@@ -238,6 +253,12 @@ const SKILL_DESC = {
   mobilize: () => 'ほかの仲間全員のゲージ+1（守りの効果中の仲間はのぞく）＋3ターンのあいだ仲間全員の攻撃+20%',
   supply: (k) => `${k.pow}ターンのあいだ、毎ターンHPを12%回復し、毒を消す${DEF_NOTE}`,
   armistice: (k) => `${k.pow}ターンのあいだ停戦：まちがえても（ターン攻撃も）攻撃されず、毎ターンHPを10%回復${DEF_NOTE}`,
+  valkyrie: (k) => `このバトルで1回、HPが0になってもHP${Math.round(k.pow * 100)}%で復活＋次の1回ダメージ0（使われるまで最大3ターン、自分のゲージはたまらない）`,
+  bewitch: (k) => `${k.pow}ターンのあいだ、受けるダメージ半分。残りの半分は攻撃してきた敵に当たる${DEF_NOTE}`,
+  rebirth: (k) => `場の敵全員に、それぞれ攻撃力×${k.pow} のダメージ（割り振らない）＋HP全回復＋このバトルで1回、HPが0になってもHP50%で復活（使われるまで最大3ターン、自分のゲージはたまらない）`,
+  thunder: (k) => `場の敵全員に、それぞれ攻撃力×${k.pow} のダメージ（割り振らない）＋3ターンのあいだ仲間全員の攻撃+25%`,
+  allknow: (k) => `次の${k.pow}問、正解の選択肢が光る${DEF_NOTE}`,
+  feather: (k) => `場の敵全員に、それぞれ攻撃力×${k.pow} のダメージ（割り振らない）＋HP20%回復＋このバトルの経験値×1.5`,
   horns: (k) => `ねらった敵に攻撃力×${k.pow} のダメージ＋次の2回、受けるダメージ半分`,
   crush: (k) => `ねらった敵に攻撃力×${k.pow}＋その敵の残りHPの10% のダメージ（よろいごとかみくだく）`,
   tyrant: (k) => `ねらった敵に攻撃力×${k.pow} のダメージ。敵のHPが減っているほど強くなる（HPが0に近いと最大×3）`,
@@ -333,7 +354,7 @@ const nsOf = (subj) => (/^toeic/.test(subj) ? 4 : subj === 'taiyo' ? 3 : 2); // 
 const bossOf = (subj) => nsOf(subj) + 1;
 const nodesOf = (subj) => Array.from({ length: bossOf(subj) }, (_, i) => i + 1);
 const statOf = (base, lv) => Math.round(base * (1 + (lv - 1) * 0.12));
-const SUBJ = [['ccpp', 'C/C++'], ['db', 'DB'], ['sd', '設計'], ['toeicL', 'TOEIC L'], ['toeic', 'TOEIC R'], ['menkyo', '免許'], ['uchu', '宇宙'], ['taiyo', '太陽系'], ['kyoryu', '恐竜'], ['doku', '毒と兵器'], ['taisen', '世界大戦']];
+const SUBJ = [['ccpp', 'C/C++'], ['db', 'DB'], ['sd', '設計'], ['toeicL', 'TOEIC L'], ['toeic', 'TOEIC R'], ['menkyo', '免許'], ['uchu', '宇宙'], ['taiyo', '太陽系'], ['kyoryu', '恐竜'], ['doku', '毒と兵器'], ['taisen', '世界大戦'], ['shinwa', '世界の神話']];
 // 冒険の章（科目ごと）
 const CHAPTERS = [
   { id: 'ccpp', name: 'C/C++プログラミング', sub: 'コンパイルの森', color: '#2563eb' },
@@ -348,6 +369,7 @@ const CHAPTERS = [
   { id: 'kyoryu', name: '恐竜・古生物', sub: '太古の地層の谷', color: '#65a30d', extra: true },
   { id: 'doku', name: '毒と兵器', sub: '禁忌の兵器庫', color: '#7e22ce', extra: true },
   { id: 'taisen', name: '世界大戦', sub: '鉄と炎の戦線', color: '#9f1239', extra: true },
+  { id: 'shinwa', name: '世界の神話', sub: '神々の黄昏の大地', color: '#b45309', extra: true },
 ];
 const MAIN_CH = CHAPTERS.filter((c) => !c.extra), EXTRA_CH = CHAPTERS.filter((c) => c.extra);
 // エクストラ章のゲキムズ：本編クリア後のさらに先（推奨 Lv.150〜ラスボス Lv.200）。敵の強さを×EX_GEKI、推奨レベルを表示
@@ -366,7 +388,7 @@ const STAR_REW = [
   { p: 0.8, mat: 1, ticket: 1, label: '💎結晶＋🎟️' },
   { p: 1, title: true, mat: 2, label: '称号＋💎結晶×2' },
 ];
-const CH_TITLE = { ccpp: 'C/C++マスター', db: 'データベースマスター', sd: '設計マスター', toeicL: 'TOEICリスニングマスター', toeic: 'TOEICリーディングマスター', menkyo: '免許マスター', uchu: '宇宙マスター', taiyo: '太陽系マスター', kyoryu: '恐竜マスター', doku: '毒と兵器マスター', taisen: '世界大戦マスター' };
+const CH_TITLE = { ccpp: 'C/C++マスター', db: 'データベースマスター', sd: '設計マスター', toeicL: 'TOEICリスニングマスター', toeic: 'TOEICリーディングマスター', menkyo: '免許マスター', uchu: '宇宙マスター', taiyo: '太陽系マスター', kyoryu: '恐竜マスター', doku: '毒と兵器マスター', taisen: '世界大戦マスター', shinwa: '神話マスター' };
 const ALL_TITLE = '秋学期の覇者';
 // 中間ボスステージ：範囲の最後の回のボスのあとに出る連戦。★3でクリアすると最後の敵が仲間になる（すべてオリジナル）
 const MID = {
@@ -414,6 +436,12 @@ MID.taisen = { after: '4', title: '鉄と泥の戦線', reward: 'louis', foes: [
   { art: 'subshadow', name: '深海の潜水艦の影', lec: 2, desc: '海の底から商船をねらう黒い影。潜望鏡の目だけが海面に光る。' },
   { art: 'fortline', name: '鋼鉄の要塞線', final: true, entry: 'fortline', lec: 4, desc: '国境に何百kmも築かれたコンクリートと鋼鉄の要塞線の化身。正面からはびくともしない。' },
 ] };
+// 世界の神話の章の中間ボス：第4回（エジプト神話）のあと。冥界の入口 → なぞかけ → 夜の大蛇
+MID.shinwa = { after: '4', title: '冥界の審判', reward: 'kyubi', foes: [
+  { art: 'anubis', name: '冥界の番人アヌビス', lec: 4, desc: 'ジャッカルの頭をもつ冥界の番人。天秤の片方に心臓をのせ、真理の羽根と比べる。' },
+  { art: 'sphinx', name: 'なぞかけスフィンクス', lec: 2, desc: 'ライオンの体と人の頭をもつ番人。なぞに答えられない者は先へ通さない。' },
+  { art: 'apophis', name: '混沌の大蛇アポピス', final: true, entry: 'apophis', lec: 4, desc: '毎晩、太陽の船を飲みこもうとする混沌の大蛇。冥界の闇の底からとぐろを巻いて現れる。' },
+] };
 const midFoes = (subj) => (MID[subj]?.foes || []).map((f) => (f.boss ? { name: ENEMIES[subj].boss[f.boss][0], icon: ENEMIES[subj].boss[f.boss][1], lec: +f.boss, desc: ENEMIES[subj].boss[f.boss][2], rush: true } : { ...f, icon: MID_ART[f.art] }));
 // ラスボス：章の最後のエリアのボスを倒すと出る3形態の連戦。hpM・atkM は強さの倍率。★3でクリアすると★★★★の仲間に（すべてオリジナル）
 const LAST = {
@@ -456,6 +484,11 @@ const LAST = {
     { name: '戦火の化身〔塹壕の戦火〕', lecs: [1, 2, 3], timeCut: true, tip: 'まちがえると砲撃で制限時間が減る' },
     { name: '戦火の化身〔電撃と空襲〕', lecs: [4, 5, 6], flare: true, tip: 'まちがえ続けると空襲で反撃がどんどん強くなる' },
     { name: '戦火の化身〔焦土〕', lecs: [7, 8], dark: true, chain: true, final: true, tip: '画面が暗く、問題文が少しずつしか見えない。3問続けて正解すると大ダメージ' },
+  ] },
+  shinwa: { title: '終末ラグナロク', art: 'ragnarok', hpM: 1.2, atkM: 1.75, reward: 'phoenix', crown: '神話の覇者', desc: '神々と巨人の最後の戦いそのものが姿になった、世界の終わりの化身。狼の牙と炎の剣と大洪水をまとう。', phases: [
+    { name: 'ラグナロク〔フェンリルの牙〕', lecs: [1, 2, 3], timeCut: true, tip: 'まちがえると遠吠えで制限時間が減る' },
+    { name: 'ラグナロク〔スルトの炎〕', lecs: [4, 5, 6], flare: true, tip: 'まちがえ続けると炎で反撃がどんどん強くなる' },
+    { name: 'ラグナロク〔大いなる洪水〕', lecs: [7, 8], dark: true, chain: true, final: true, tip: '画面が暗く、問題文が少しずつしか見えない。3問続けて正解すると大ダメージ' },
   ] },
 };
 
@@ -531,7 +564,7 @@ export function makeRPG(ctx) {
     return ups;
   }
   // 戦闘力：HP÷2 ＋ 攻撃×5（今の科目が得意なら×1.5、全科目なら×1.2）＋ スキルの強さ
-  const SKW = { dmg: 25, heal: 120, time: 5, guard: 18, hint: 50, healguard: 160, charge: 90, nuke: 32, stardust: 30, native: 45, speedread: 40, traffic: 45, horizon: 40, chaos: 70, harmony: 160, belt: 40, coin: 6, reflect: 40, drain: 32, memory: 45, roots: 40, halfcharge: 75, weaken: 12, dot: 30, revive: 55, expup: 8, shield: 30, rollback: 50, copy: 40, poly: 35, triple: 30, homeo: 45, inertia: 40, solar: 70, charon: 40, pinball: 45, horns: 38, crush: 38, tyrant: 45, decon: 150, inspect: 15, stealth: 32, evolve: 180, fossil: 20, extinct: 14, antidote: 130, deter: 14, treaty: 20, scoop: 40, decode: 38, peace: 30, mobilize: 90, supply: 14, armistice: 20 };
+  const SKW = { dmg: 25, heal: 120, time: 5, guard: 18, hint: 50, healguard: 160, charge: 90, nuke: 32, stardust: 30, native: 45, speedread: 40, traffic: 45, horizon: 40, chaos: 70, harmony: 160, belt: 40, coin: 6, reflect: 40, drain: 32, memory: 45, roots: 40, halfcharge: 75, weaken: 12, dot: 30, revive: 55, expup: 8, shield: 30, rollback: 50, copy: 40, poly: 35, triple: 30, homeo: 45, inertia: 40, solar: 70, charon: 40, pinball: 45, horns: 38, crush: 38, tyrant: 45, decon: 150, inspect: 15, stealth: 32, evolve: 180, fossil: 20, extinct: 14, antidote: 130, deter: 14, treaty: 20, scoop: 40, decode: 38, peace: 30, mobilize: 90, supply: 14, armistice: 20, valkyrie: 110, bewitch: 14, rebirth: 30, thunder: 34, allknow: 30, feather: 34 };
   function power(id, subj = R().subj) {
     const m = member(id), k = m.skill;
     const bonus = m.bonus ? m.bonus[subj] ?? m.bonus.other : subjHit(m.subj, subj) ? 1.3 : m.subj === 'all' ? 1.2 : 1;
@@ -942,11 +975,11 @@ export function makeRPG(ctx) {
     if (c.limited === 'mid') return MID[Object.keys(MID).find((k) => MID[k].reward === id)]?.hidden ? 'どこかに…' : '中間ボス報酬';
     if (c.limited) return `${chNo(c.limited)} ★集め`;
     const g = c.gacha && c.gacha !== 'all' ? c.gacha : c.rar === 4 ? 'all' : 'aki';
-    return g === 'all' ? 'ガチャ' : `${{ toeic: 'TOEIC', menkyo: '免許', uchu: '宇宙', kyoryu: '恐竜', doku: '毒と兵器', taisen: '世界大戦', aki: '秋学期' }[g] || ''}ガチャ`;
+    return g === 'all' ? 'ガチャ' : `${{ toeic: 'TOEIC', menkyo: '免許', uchu: '宇宙', kyoryu: '恐竜', doku: '毒と兵器', taisen: '世界大戦', shinwa: '神話', aki: '秋学期' }[g] || ''}ガチャ`;
   }
   function howToGet(id) {
     const c = CHARS[id];
-    if (!c.limited && c.gacha && c.gacha !== 'all') return `${{ toeic: 'TOEIC ガチャ', menkyo: '免許ガチャ', uchu: '宇宙ガチャ', kyoryu: '恐竜ガチャ', doku: '毒と兵器ガチャ', taisen: '世界大戦ガチャ' }[c.gacha] || '秋学期ガチャ'}（${RAR[c.rar]}${c.rar === 4 ? '・限定' : ''}）`;
+    if (!c.limited && c.gacha && c.gacha !== 'all') return `${{ toeic: 'TOEIC ガチャ', menkyo: '免許ガチャ', uchu: '宇宙ガチャ', kyoryu: '恐竜ガチャ', doku: '毒と兵器ガチャ', taisen: '世界大戦ガチャ', shinwa: '神話ガチャ' }[c.gacha] || '秋学期ガチャ'}（${RAR[c.rar]}${c.rar === 4 ? '・限定' : ''}）`;
     if (c.limited === 'last') { const sj = Object.keys(LAST).find((k) => LAST[k].reward === id); return `ラスボス「${LAST[sj].title}」を★3でクリア`; }
     if (c.limited === 'mid') { const sj = Object.keys(MID).find((k) => MID[k].reward === id); return MID[sj].hidden ? `${CHAPTERS.find((x) => x.id === sj)?.name}のどこかにいる隠しボスを★3でクリア（出し方はひみつ）` : `中間ボス「${MID[sj].title}」を★3でクリア`; }
     if (c.limited) return `${CHAPTERS.find((x) => x.id === c.limited)?.name || ''} の章の★集め（50%）`;
@@ -1260,6 +1293,7 @@ export function makeRPG(ctx) {
     { id: 'kyoryu', name: '恐竜ガチャ', sub: '恐竜・古生物が得意な仲間・限定★★★★3体', pickup: ['evolution', 'fossil', 'extinct'] },
     { id: 'doku', name: '毒と兵器ガチャ', sub: '毒と兵器が得意な仲間・限定★★★★3体', pickup: ['antidote', 'deterrence', 'treaty'] },
     { id: 'taisen', name: '世界大戦ガチャ', sub: '世界大戦が得意な仲間・限定★★★★3体', pickup: ['mobilize', 'logistics', 'armistice'] },
+    { id: 'shinwa', name: '神話ガチャ', sub: '世界の神話が得意な仲間・限定★★★★3体', pickup: ['zeus', 'odin', 'quetzal'] },
   ];
   let gk = 'aki';
   const poolOf = (rar, g = gk) => Object.keys(CHARS).filter((id) => { const c = CHARS[id]; return c.rar === rar && !c.limited && ((c.gacha === 'all' && !GACHAS.find((x) => x.id === g)?.pickup) || (c.gacha || 'aki') === g); }); // 宇宙・恐竜・毒と兵器ガチャは共通の★★★★が出ない（限定3体だけ）
@@ -1458,7 +1492,7 @@ export function makeRPG(ctx) {
     const maxHp = t.reduce((a, x) => a + x.hp, 0);
     // ウェーブ：雑魚ステージは3ウェーブ、ボス戦は1ウェーブ、中間ボスは1体ずつ
     const waves = /* ボスは敵の列の真ん中に並べる */ isMid || isRev || isLast ? foes.map((_, i) => [i]) : boss ? [((z) => { z.splice(Math.floor(z.length / 2), 0, 0); return z; })(foes.map((_, i) => i).slice(1))] : [0, 1, 2].map((w) => Array.from({ length: slots }, (_, k) => w * slots + k));
-    const st = { foes, waves, wave: 0, active: [...waves[0]], fi: 0, hp: maxHp, maxHp, gauge: Object.fromEntries(t.map((x) => [x.id, 0])), guard: 0, bonusT: 0, q: null, timer: null, left: 0, total: 1, limit: isRev ? 60 : Math.round((boss ? 90 : 12) * D.time), busy: false, combo: 0, correct: 0, miss: 0, over: false, turns: 0, event: null, rares: 0, cdMax: 3, cut: 1, chainN: 0, marks: 0, examN: 0, examOk: 0, native: 0, speedCap: 0.4, nullify: 0, weaken: 0, dot: [], revive: 0, expMul: 1, lastDmg: 0, triple: 0, coinMul: 1, reflect: 0, memory: false, roots: 0, evo: 0, immune: 0, deter: 0, treaty: 0, lock: {}, mob: 0, supply: 0, armistice: 0, peace: false };
+    const st = { foes, waves, wave: 0, active: [...waves[0]], fi: 0, hp: maxHp, maxHp, gauge: Object.fromEntries(t.map((x) => [x.id, 0])), guard: 0, bonusT: 0, q: null, timer: null, left: 0, total: 1, limit: isRev ? 60 : Math.round((boss ? 90 : 12) * D.time), busy: false, combo: 0, correct: 0, miss: 0, over: false, turns: 0, event: null, rares: 0, cdMax: 3, cut: 1, chainN: 0, marks: 0, examN: 0, examOk: 0, native: 0, speedCap: 0.4, nullify: 0, weaken: 0, dot: [], revive: 0, expMul: 1, lastDmg: 0, triple: 0, coinMul: 1, reflect: 0, memory: false, roots: 0, evo: 0, immune: 0, deter: 0, treaty: 0, lock: {}, mob: 0, supply: 0, armistice: 0, peace: false, bewitch: 0, thunder: 0, allknow: 0 };
     const deckObj = DECKS.find((d) => d.id === subj) || DECKS.find((d) => d.id === subj + lec) || (subj === 'toeic' && DECKS.find((d) => d.id === 'toeic3')) || DECKS[0]; // TOEIC リーディングはレベルごとの単語帳（Part 6・7 は Lv.3）
     const deck = deckObj.words, deckId = deckObj.id;
     // 雑魚戦の単語はその回のものだけ（単語に回の番号が付いている科目）。選択肢のハズレは科目全体から
@@ -1473,7 +1507,7 @@ export function makeRPG(ctx) {
     bgm.play(boss ? 'boss' : 'battle');
 
     const LB2 = isRev || isMid || isLast ? 1 : lecBonus(subj, String(lec)); // 本編の成果ボーナス
-    const atkOf = (x) => (1 + (st.evo || 0) * 0.25) * (st.treaty ? 1.3 : 1) * (st.mob ? 1.2 : 1) * LB2 * x.atk * (x.bonus ? x.bonus[subj] ?? x.bonus.other : subjHit(x.subj, subj) ? 1.3 : x.subj === 'all' ? 1.2 : 1); // 得意科目 ×1.3（ノイズキングは章ごとの倍率）
+    const atkOf = (x) => (1 + (st.evo || 0) * 0.25) * (st.treaty ? 1.3 : 1) * (st.mob ? 1.2 : 1) * (st.thunder ? 1.25 : 1) * LB2 * x.atk * (x.bonus ? x.bonus[subj] ?? x.bonus.other : subjHit(x.subj, subj) ? 1.3 : x.subj === 'all' ? 1.2 : 1); // 得意科目 ×1.3（ノイズキングは章ごとの倍率）
     const partyAtk = () => t.reduce((a, x) => a + atkOf(x), 0);
 
     const left = () => st.active.filter((i) => foes[i].cur > 0).length + st.waves.slice(st.wave + 1).reduce((a, w) => a + w.length, 0);
@@ -1592,6 +1626,7 @@ export function makeRPG(ctx) {
       if (st.weaken) d *= 0.8; // デバッグてんとう「バグ報告」
       if (st.immune) d /= 2; // アンチドート「解毒と免疫」
       if (st.peace) d *= 0.75; // エルザ「講和の席」
+      if (st.bewitch) { d /= 2; const back = d, ti = live.find((i) => foes[i].cur > 0); if (ti !== undefined) setTimeout(() => { if (!st.over && foes[ti].cur > 0) hitEnemy(back, '🦊化かし', true, ti); }, 250); } // 九尾「化かし」：半分を攻撃してきた敵に当てる
       if (st.deter) { d *= 0.7; const dx = t.find((y) => y.id === 'deterrence') || t[0], ti = live.find((i) => foes[i].cur > 0); if (ti !== undefined) setTimeout(() => { if (!st.over && foes[ti].cur > 0) hitEnemy(atkOf(dx) * 2, '🏰抑止', true, ti); }, 250); } // デテランス「抑止の構え」
       if (st.reflect) { d *= 1 - st.reflect; const back = d; st.reflect = 0; const ti = live.find((i) => foes[i].cur > 0); if (ti !== undefined) setTimeout(() => { if (!st.over) hitEnemy(back, '↩ 返し', true, ti); }, 250); drawBuffs(); } // カメレオン・バイソン：半分にして残りを返す
       const before = st.hp;
@@ -1613,7 +1648,7 @@ export function makeRPG(ctx) {
     const cdShort = (f) => (f.cd === 1 ? '⚠️ 次で攻撃' : `⏳ あと${f.cd}ターン`); // 敵が2体以上のときは短く
     const cdHTML = (i) => (turnAtk && foes[i].cd ? `<i class="rp-cd${foes[i].cd === 1 ? ' soon' : ''}" data-cd="${i}">${st.active.length > 1 ? cdShort(foes[i]) : cdTxt(foes[i])}</i>` : '');
     function drawCd() { document.querySelectorAll('[data-cd]').forEach((el) => { const f = foes[+el.dataset.cd]; el.textContent = st.active.length > 1 ? cdShort(f) : cdTxt(f); el.classList.toggle('soon', f.cd === 1); }); }
-    function buffHTML() { return `${st.chaos ? '<span>🌀 混沌（次の1問）</span>' : ''}${st.belt ? `<span>☄️ 小惑星 あと${st.belt}問</span>` : ''}${st.charon ? `<span>🌑 カロン あと${st.charon}問</span>` : ''}${st.pinball ? `<span>🪐 ピンボール あと${st.pinball}問</span>` : ''}${st.tox ? `<span>☠ 毒×${st.tox}</span>` : ''}${st.heat ? `<span>${subj === 'kyoryu' ? '🌊 津波' : subj === 'taisen' ? '🔥 空襲' : '☀️ フレア'}×${(1 + 0.3 * st.heat).toFixed(1)}</span>` : ''}${st.memory ? '<span>🧠 長期記憶</span>' : ''}${st.roots ? `<span>${st.rootsBy === 'scoop' ? '📰 号外' : '🌳 ルーツ'} あと${st.roots}問</span>` : ''}${st.reflect ? '<span>↩ 返しの構え</span>' : ''}${st.coinMul > 1 ? `<span>🐿️ コイン×${st.coinMul}</span>` : ''}${st.weaken ? `<span>🐞 敵の攻撃−20% あと${st.weaken}</span>` : ''}${st.dot.length ? `<span>🐍 再帰 あと${Math.max(...st.dot.map((x) => x.n))}</span>` : ''}${st.revive ? '<span>🦝 復活まち</span>' : ''}${st.triple ? `<span>🦅 次の正解×${st.triple}</span>` : ''}${st.expMul > 1 ? `<span>🦜 経験値×${st.expMul}</span>` : ''}${st.native ? `<span>🎧 ネイティブ あと${st.native}</span>` : ''}${st.nullify ? `<span>🛡️ 次のダメージ0${st.nullify > 1 ? `×${st.nullify}` : ''}</span>` : ''}${st.speedCap > 0.4 ? '<span>📕 速読</span>' : ''}${st.homeo ? `<span>💚 恒常性 あと${st.homeo}</span>` : ''}${st.inertia ? `<span class="in">⚙️ 慣性 あと${st.inertia}</span>` : ''}${st.evo ? `<span>🧬 進化 攻撃+${st.evo * 25}%</span>` : ''}${st.immune ? `<span>🧪 免疫 あと${st.immune}</span>` : ''}${st.deter ? `<span>🏰 抑止 あと${st.deter}</span>` : ''}${st.treaty ? `<span>📜 不平等条約 あと${st.treaty}</span>` : ''}${st.mob ? `<span>📯 総動員 攻撃+20% あと${st.mob}</span>` : ''}${st.supply ? `<span>🚂 補給 あと${st.supply}</span>` : ''}${st.armistice ? `<span>🏳️ 停戦 あと${st.armistice}</span>` : ''}${st.peace ? '<span>🕊️ 講和 敵の攻撃−25%</span>' : ''}`; }
+    function buffHTML() { return `${st.chaos ? '<span>🌀 混沌（次の1問）</span>' : ''}${st.belt ? `<span>☄️ 小惑星 あと${st.belt}問</span>` : ''}${st.charon ? `<span>🌑 カロン あと${st.charon}問</span>` : ''}${st.pinball ? `<span>🪐 ピンボール あと${st.pinball}問</span>` : ''}${st.tox ? `<span>☠ 毒×${st.tox}</span>` : ''}${st.heat ? `<span>${subj === 'kyoryu' ? '🌊 津波' : subj === 'taisen' ? '🔥 空襲' : subj === 'shinwa' ? '🔥 炎' : '☀️ フレア'}×${(1 + 0.3 * st.heat).toFixed(1)}</span>` : ''}${st.memory ? '<span>🧠 長期記憶</span>' : ''}${st.roots ? `<span>${st.rootsBy === 'scoop' ? '📰 号外' : '🌳 ルーツ'} あと${st.roots}問</span>` : ''}${st.reflect ? '<span>↩ 返しの構え</span>' : ''}${st.coinMul > 1 ? `<span>🐿️ コイン×${st.coinMul}</span>` : ''}${st.weaken ? `<span>🐞 敵の攻撃−20% あと${st.weaken}</span>` : ''}${st.dot.length ? `<span>🐍 再帰 あと${Math.max(...st.dot.map((x) => x.n))}</span>` : ''}${st.revive ? '<span>✨ 復活まち</span>' : ''}${st.triple ? `<span>🦅 次の正解×${st.triple}</span>` : ''}${st.expMul > 1 ? `<span>🦜 経験値×${st.expMul}</span>` : ''}${st.native ? `<span>🎧 ネイティブ あと${st.native}</span>` : ''}${st.nullify ? `<span>🛡️ 次のダメージ0${st.nullify > 1 ? `×${st.nullify}` : ''}</span>` : ''}${st.speedCap > 0.4 ? '<span>📕 速読</span>' : ''}${st.homeo ? `<span>💚 恒常性 あと${st.homeo}</span>` : ''}${st.inertia ? `<span class="in">⚙️ 慣性 あと${st.inertia}</span>` : ''}${st.evo ? `<span>🧬 進化 攻撃+${st.evo * 25}%</span>` : ''}${st.immune ? `<span>🧪 免疫 あと${st.immune}</span>` : ''}${st.deter ? `<span>🏰 抑止 あと${st.deter}</span>` : ''}${st.treaty ? `<span>📜 不平等条約 あと${st.treaty}</span>` : ''}${st.mob ? `<span>📯 総動員 攻撃+20% あと${st.mob}</span>` : ''}${st.supply ? `<span>🚂 補給 あと${st.supply}</span>` : ''}${st.armistice ? `<span>🏳️ 停戦 あと${st.armistice}</span>` : ''}${st.peace ? '<span>🕊️ 講和 敵の攻撃−25%</span>' : ''}${st.bewitch ? `<span>🦊 化かし あと${st.bewitch}</span>` : ''}${st.thunder ? `<span>⚡ 雷 攻撃+25% あと${st.thunder}</span>` : ''}${st.allknow ? `<span>👁️ 全知 あと${st.allknow}問</span>` : ''}`; }
     function drawBuffs() { const el = document.getElementById('rp-buffs'); if (el) el.innerHTML = buffHTML(); }
     async function enemyTurn() {
       if (!turnAtk) return;
@@ -1682,6 +1717,7 @@ export function makeRPG(ctx) {
       }
       document.querySelector('#hk-obody')?.scrollTo({ top: 0 });
       if (st.roots > 0) applyRoots();
+      if (st.allknow > 0) applyKnow();
       st.busy = false; st.qOpen = true; drawTeam(); // 問題に答える前だけ「ひらめき」が使える
       if (window.__RPG_TEST) { window.__RPG_TEST.q = st.q; window.__RPG_TEST.st = st; window.__RPG_TEST.foes = foes; } // 自動バトル（バランス確認）用：正解の番号を見る
       let grav = 1; // ホライズン：同じ形態のあいだ、問題ごとに制限時間が6%ずつ縮む（最低55%）
@@ -1740,6 +1776,7 @@ export function makeRPG(ctx) {
       if (st.busy || st.over) return;
       st.busy = true; st.qOpen = false; clearInterval(st.timer); st.turns++; st.ans = (st.ans || 0) + 1; drawTeam();
       if (st.rootsQ) { st.roots = Math.max(0, st.roots - 1); setTimeout(drawBuffs, 0); } // エティモロジー：1問ぶん使った
+      if (st.knowQ) { st.knowQ = false; st.allknow = Math.max(0, st.allknow - 1); setTimeout(drawBuffs, 0); } // オーディン「全知の泉」：1問ぶん使った
       const ok = i === st.q.answer;
       const F = foes[st.fi];
       const chaosOn = !!st.chaos && !isRev; if (chaosOn) st.chaos = 0; // カオス：この1問はまちがえても攻撃されない
@@ -1806,9 +1843,9 @@ export function makeRPG(ctx) {
       } else {
         if (!st.inertia) st.combo = st.memory ? Math.floor(st.combo / 2) : 0; st.miss++; // シナプス：まちがえてもコンボが半分残る
         if (F.chain) st.chainN = 0;
-        if (F.timeCut) { st.cut = Math.max(0.5, st.cut * 0.8); pop(subj === 'taiyo' ? '☀️ 黒点が広がる！ 時間が減る' : subj === 'kyoryu' ? '🔥 火球が迫る！ 時間が減る' : subj === 'doku' ? '🌫️ 毒の霧！ 時間が減る' : subj === 'taisen' ? '💥 砲撃！ 時間が減る' : 'ノイズ！ 時間が減る', 'miss'); }
+        if (F.timeCut) { st.cut = Math.max(0.5, st.cut * 0.8); pop(subj === 'taiyo' ? '☀️ 黒点が広がる！ 時間が減る' : subj === 'kyoryu' ? '🔥 火球が迫る！ 時間が減る' : subj === 'doku' ? '🌫️ 毒の霧！ 時間が減る' : subj === 'taisen' ? '💥 砲撃！ 時間が減る' : subj === 'shinwa' ? '🐺 遠吠え！ 時間が減る' : 'ノイズ！ 時間が減る', 'miss'); }
         const flareM = F.flare ? 1 + 0.3 * (st.heat = Math.min(4, (st.heat || 0) + 1)) : 1; // 太陽フレア：まちがえ続けるほど反撃が強くなる（最大×2.2）
-        if (F.flare) pop(`${subj === 'kyoryu' ? '🌊 津波' : subj === 'taisen' ? '🔥 空襲' : '☀️ フレア'} 反撃×${flareM.toFixed(1)}`, 'miss');
+        if (F.flare) pop(`${subj === 'kyoryu' ? '🌊 津波' : subj === 'taisen' ? '🔥 空襲' : subj === 'shinwa' ? '🔥 スルトの炎' : '☀️ フレア'} 反撃×${flareM.toFixed(1)}`, 'miss');
         if (isLast && subj === 'menkyo' && d === 2) st.cdMax = Math.max(1, st.cdMax - 1); // 暴走王：まちがえるたびに攻撃の間隔が短く
         bgm.sfx('miss');
         anim(document.getElementById('rp-enemy'), 'lunge'); // 敵の反撃
@@ -1848,6 +1885,8 @@ export function makeRPG(ctx) {
       if (st.inertia) st.inertia--;
       for (const id of Object.keys(st.lock)) { const L = st.lock[id]; L.n++; if (!DEF_ON[L.k](st, L.n) && ++L.after >= 2) delete st.lock[id]; }
       if (st.mob) st.mob--;
+      if (st.thunder) st.thunder--;
+      if (st.bewitch) st.bewitch--;
       if (st.supply) { if (st.hp > 0) { st.hp = Math.min(st.maxHp, st.hp + st.maxHp * 0.12); st.tox = 0; pop('🚂 補給 +12%', 'heal'); } st.supply--; }
       if (st.armistice) { if (st.hp > 0) { st.hp = Math.min(st.maxHp, st.hp + st.maxHp * 0.1); pop('🏳️ +10%', 'heal'); } st.armistice--; }
       if (st.immune) st.immune--;
@@ -1919,6 +1958,7 @@ export function makeRPG(ctx) {
         const ya = F.entry === 'yankee', kind = F.entry;
         const EXTRA_MS = { // エクストラ章：恐竜＝深海の泡 → 地鳴り → 溶岩の赤い空、毒と兵器＝塹壕に毒ガス → 鎖が切れる → 兵器庫の扉が開く、世界大戦＝探照灯 → 要塞の壁がせり上がる → 門が開く
           dying: { html: `<div class="ms-sea"></div><div class="ms-bub">${Array.from({ length: 16 }, (_, i) => `<b style="left:${(i * 29) % 94}%;animation-delay:${(i % 8) * 0.15}s;width:${8 + (i % 4) * 5}px;height:${8 + (i % 4) * 5}px"></b>`).join('')}</div><div class="ms-goo">ゴゴゴゴ…</div><div class="ms-lava"></div>`, sub: '古代の海の王たち ・ 最後の敵', steps: [[1200, 'deep', 'charge'], [2800, 'quake', 'boom'], [4200, 'lava', 'boom'], [5400, 'reveal', 'pose']] },
+          apophis: { html: `<div class="ms-dune"></div><div class="ms-sunboat"></div><div class="ms-coil">${Array.from({ length: 5 }, (_, i) => `<i style="--d:${i * 0.15}s;--y:${i * 14}%"></i>`).join('')}</div>`, sub: '冥界の審判 ・ 最後の敵', steps: [[900, 'sunset', 'charge'], [2600, 'coil', 'boom'], [4200, 'rise', 'gah'], [5300, 'reveal', 'pose']] },
           fortline: { html: `<div class="ms-search"><i></i><i></i></div><div class="ms-wall">${Array.from({ length: 6 }, () => '<i></i>').join('')}</div><div class="ms-gate"><i></i><i></i></div>`, sub: '鉄と泥の戦線 ・ 最後の敵', steps: [[900, 'lights', 'charge'], [2600, 'rise', 'boom'], [4200, 'open', 'gah'], [5300, 'reveal', 'pose']] },
           arsenal: { html: `<div class="ms-trench"></div><div class="ms-gas"></div><div class="ms-vault"><i></i><i></i></div><div class="ms-chain">${Array.from({ length: 6 }, (_, i) => `<i style="--r:${i * 30 - 75}deg"></i>`).join('')}</div>`, sub: '毒ガスの塹壕 ・ 最後の敵', steps: [[1000, 'gas', 'charge'], [3000, 'snap', 'boom'], [4300, 'open', 'gah'], [5300, 'reveal', 'pose']] },
         };
@@ -2003,6 +2043,9 @@ export function makeRPG(ctx) {
     }
 
     // エティモロジー「ルーツをたどる」：今の問題の不正解を1つ消す（選択肢は2つ以上残す）。この問題で正解すると攻撃1.8倍
+    function applyKnow() { // オーディン「全知の泉」：正解の選択肢を光らせる
+      const b = document.querySelector(`#rp-q [data-c="${st.q.answer}"]`); if (b) b.classList.add('rp-know'); st.knowQ = true;
+    }
     function applyRoots() {
       const all = [...document.querySelectorAll('#rp-q [data-c]')].filter((b) => !b.disabled);
       const wrong = all.filter((b) => +b.dataset.c !== st.q.answer);
@@ -2135,6 +2178,17 @@ export function makeRPG(ctx) {
       else if (k.kind === 'mobilize') { t.forEach((m) => { if (m.id !== self.id && !st.lock[m.id]) st.gauge[m.id] = (st.gauge[m.id] || 0) + k.pow; }); st.mob = 3; pop('📯 総動員令！', 'info'); bgm.sfx('skill'); drawBuffs(); }
       else if (k.kind === 'supply') { st.supply = k.pow; st.tox = 0; pop('🚂 補給線！', 'heal'); bgm.sfx('heal'); drawBuffs(); }
       else if (k.kind === 'armistice') { st.armistice = k.pow; pop('🏳️ 停戦合意！', 'info'); bgm.sfx('skill'); drawBuffs(); }
+      else if (k.kind === 'valkyrie') { st.revive = Math.max(st.revive, k.pow); st.nullify = Math.min(NULL_MAX, st.nullify + 1); pop('🪽 選定！', 'heal'); bgm.sfx('heal'); drawBuffs(); }
+      else if (k.kind === 'bewitch') { st.bewitch = k.pow; pop('🦊 化かし！', 'info'); bgm.sfx('skill'); drawBuffs(); }
+      else if (k.kind === 'rebirth' || k.kind === 'thunder' || k.kind === 'feather') { // 全体攻撃＋それぞれの効果
+        bgm.sfx('boom'); const ic = { rebirth: '🔥', thunder: '⚡', feather: '🪶' }[k.kind];
+        st.active.filter((i) => foes[i].cur > 0).forEach((i, j) => hitEnemy(atkOf(x) * k.pow, j ? '' : ic + k.name.slice(0, 3), true, i));
+        const fl = document.querySelector('.rp-field'); if (fl) { fl.classList.remove('nuke'); void fl.offsetWidth; fl.classList.add('nuke'); }
+        if (k.kind === 'rebirth') { st.hp = st.maxHp; st.revive = Math.max(st.revive, 0.5); }
+        if (k.kind === 'thunder') st.thunder = 3;
+        if (k.kind === 'feather') { st.hp = Math.min(st.maxHp, st.hp + st.maxHp * 0.2); st.expMul = Math.max(st.expMul, 1.5); }
+        drawHp(); drawBuffs(); killCheck(); }
+      else if (k.kind === 'allknow') { st.allknow = k.pow; if (st.qOpen) applyKnow(); pop('👁️ 全知の泉！', 'info'); bgm.sfx('skill'); drawBuffs(); }
       else if (k.kind === 'healguard') { st.hp = st.maxHp; st.guard += 2; pop('全回復＆ガード！', 'heal'); bgm.sfx('heal'); drawHp(); }
       else if (k.kind === 'hint') {
         const all = [...document.querySelectorAll('#rp-q [data-c]')].filter((b) => !b.disabled);
