@@ -1951,3 +1951,34 @@ button:focus:not(:focus-visible) { outline: none; }
 /* v4.31.0：恐竜ガチャ・毒と兵器ガチャのバナー */
 .rp-gbanner.g-kyoryu { background: radial-gradient(circle at 85% 15%, #fb923c 0, transparent 38%), linear-gradient(135deg, #365314, #65a30d 60%, #a16207); }
 .rp-gbanner.g-doku { background: radial-gradient(circle at 85% 15%, #34d399 0, transparent 36%), linear-gradient(135deg, #2e1065, #7e22ce 60%, #334155); }
+/* ---------- 世界大戦の章の登場演出（v4.32） ---------- */
+.ls-sky, .ls-embers { display: none; }
+.ls-senka.rp-lastshow { background: linear-gradient(#0f0a0a, #3f0d0d 55%, #7c2d12); }
+.ls-senka .ls-sky { display: block; position: absolute; inset: 0; overflow: hidden; }
+.ls-sky i { position: absolute; bottom: 0; left: 50%; width: 14px; height: 120%; transform-origin: 50% 100%; background: linear-gradient(to top, rgba(254, 249, 195, .55), transparent 80%); opacity: 0; }
+.ls-sky i:nth-child(1) { left: 18%; } .ls-sky i:nth-child(3) { left: 80%; }
+.ls-senka.s1 .ls-sky i { animation: lsBeam2 2.2s ease-in-out infinite alternate; }
+.ls-senka.s1 .ls-sky i:nth-child(2) { animation-delay: .5s; } .ls-senka.s1 .ls-sky i:nth-child(3) { animation-delay: .9s; }
+@keyframes lsBeam2 { 0% { opacity: .9; transform: rotate(-28deg); } 100% { opacity: .9; transform: rotate(28deg); } }
+.ls-senka .ls-embers { display: block; position: absolute; inset: 0; pointer-events: none; }
+.ls-embers b { position: absolute; top: -10px; width: 6px; height: 6px; border-radius: 50%; background: #fb923c; box-shadow: 0 0 8px 2px #f97316; opacity: 0; }
+.ls-senka.s2 .ls-embers b { animation: lsEmber 1.6s linear infinite; }
+@keyframes lsEmber { 0% { opacity: 0; transform: translateY(0); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(-30px, 105vh); } }
+.ls-senka.s2 { animation: gtQuake .45s 3; }
+.ms-fortline.rp-midshow { background: linear-gradient(#020617, #1e293b 70%, #334155); }
+.ms-search { position: absolute; inset: 0; overflow: hidden; }
+.ms-search i { position: absolute; bottom: 30%; width: 18px; height: 110%; transform-origin: 50% 100%; background: linear-gradient(to top, rgba(254, 249, 195, .6), transparent 85%); opacity: 0; }
+.ms-search i:first-child { left: 22%; } .ms-search i:last-child { right: 22%; }
+.ms-fortline.lights .ms-search i { animation: lsBeam2 1.6s ease-in-out infinite alternate; }
+.ms-fortline.lights .ms-search i:last-child { animation-delay: .6s; }
+.ms-wall { position: absolute; left: 0; right: 0; bottom: 0; height: 34%; display: flex; gap: 4px; padding: 0 4px; transform: translateY(100%); transition: transform 1.2s cubic-bezier(.2, .9, .3, 1.2); }
+.ms-wall i { flex: 1; background: linear-gradient(#94a3b8, #64748b 30%, #475569); border: 3px solid #1e293b; border-bottom: 0; border-radius: 6px 6px 0 0; box-shadow: inset 0 10px 0 #cbd5e1; }
+.ms-wall i:nth-child(odd) { margin-top: 18px; }
+.ms-fortline.rise .ms-wall { transform: translateY(0); }
+.ms-fortline.rise { animation: gtQuake .45s 3; }
+.ms-gate { position: absolute; left: 50%; top: 42%; width: 200px; height: 200px; transform: translate(-50%, -50%); display: flex; opacity: 0; transition: opacity .4s; }
+.ms-fortline.rise .ms-gate { opacity: 1; }
+.ms-gate i { flex: 1; background: repeating-linear-gradient(0deg, #475569 0 18px, #334155 18px 22px); border: 3px solid #0f172a; transition: transform 1s ease-in; }
+.ms-fortline.open .ms-gate i:first-child { transform: translateX(-120%); } .ms-fortline.open .ms-gate i:last-child { transform: translateX(120%); }
+/* 世界大戦ガチャ */
+.rp-gbanner.g-taisen { background: radial-gradient(circle at 85% 15%, #fbbf24 0, transparent 36%), linear-gradient(135deg, #1c1917, #9f1239 60%, #57534e); }

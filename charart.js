@@ -1441,3 +1441,161 @@ ${cute(58, 12)}<ellipse cx="60" cy="68" rx="5" ry="3.6" fill="${OL}"/><path d="M
 <circle cx="76" cy="78" r="7" fill="#dc2626" stroke="${OL}" stroke-width="1.5"/>
 <g transform="translate(98 48) rotate(35)"><rect x="-3" y="-22" width="6" height="34" rx="2" fill="#1e3a8a" stroke="${OL}" stroke-width="1.5"/><path d="M-3 12 l3 8 l3 -8z" fill="#fde047" stroke="${OL}" stroke-width="1.2"/></g>`),
 });
+
+// ===== 世界大戦の章（エクストラ章 v4.32）：実在の人物・国旗は描かない。味方はすべて架空の人物 =====
+// 中間ボス「鉄と泥の戦線」：塹壕の泥将軍 → 深海の潜水艦の影 → 鋼鉄の要塞線
+Object.assign(MID_ART, {
+  mudgeneral: wrap('mudgeneral', '#d6d3d1', '#422006', `
+<path d="M0 96 q30 -10 60 0 t60 0 v24 h-120z" fill="#78350f"/>
+<path d="M22 118 q2 -44 38 -50 q36 6 38 50z" fill="#713f12" stroke="${OL}" stroke-width="3"/>
+<path d="M14 84 q46 -16 92 0" stroke="#78716c" stroke-width="3" fill="none"/><g stroke="${OL}" stroke-width="2.5">${[24, 44, 64, 84, 98].map((x) => `<path d="M${x - 4} 80 l8 8 M${x + 4} 80 l-8 8"/>`).join('')}</g>
+<circle cx="60" cy="54" r="24" fill="#a16207" stroke="${OL}" stroke-width="3"/>
+<path d="M30 50 q0 -30 30 -30 q30 0 30 30z" fill="#57534e" stroke="${OL}" stroke-width="3"/><path d="M24 50 h72 l-4 6 h-64z" fill="#44403c" stroke="${OL}" stroke-width="2.5"/>
+${eyes(58, '#fde047')}<path d="M48 70 q12 -6 24 0" stroke="${OL}" stroke-width="3" fill="none"/><path d="M44 66 q16 6 32 0 q-4 8 -16 8 q-12 0 -16 -8z" fill="#57534e"/>
+<g fill="#78350f" opacity=".8">${[[34, 70], [86, 66], [40, 100], [80, 104]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4"/>`).join('')}</g>`),
+  subshadow: wrap('subshadow', '#7dd3fc', '#020617', `
+<path d="M0 30 q30 -8 60 0 t60 0" stroke="#bae6fd" stroke-width="2" fill="none" opacity=".6"/>
+<g fill="#bae6fd" opacity=".5">${[[20, 90, 3], [30, 76, 2], [96, 96, 3], [104, 80, 2]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>
+<path d="M52 56 v-34 h18 v8 h-10 v26" fill="#1e293b" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/><circle cx="66" cy="26" r="3" fill="#fde047"/>
+<path d="M6 74 q12 -20 54 -20 q42 0 54 20 q-12 20 -54 20 q-42 0 -54 -20z" fill="#0f172a" stroke="${OL}" stroke-width="3"/>
+<path d="M44 54 h30 l4 -10 h-38z" fill="#1e293b" stroke="${OL}" stroke-width="2.5"/>
+<g fill="#fde047">${[34, 50, 66, 82].map((x) => `<circle cx="${x}" cy="72" r="3"/>`).join('')}</g>
+<path d="M20 72 q8 -6 16 0 M84 72 q8 -6 16 0" stroke="#ef4444" stroke-width="3" fill="none"/>`),
+  fortline: wrap('fortline', '#cbd5e1', '#0f172a', `
+<path d="M0 104 h120 v16 h-120z" fill="#3f6212"/>
+<path d="M4 104 v-40 h22 v-12 h12 v12 h44 v-12 h12 v12 h22 v40z" fill="#94a3b8" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/>
+<path d="M36 104 v-28 q0 -22 24 -22 q24 0 24 22 v28z" fill="#64748b" stroke="${OL}" stroke-width="3"/>
+<rect x="20" y="72" width="14" height="8" fill="#0f172a"/><rect x="86" y="72" width="14" height="8" fill="#0f172a"/>
+<path d="M44 66 q8 -6 16 2 q-8 6 -16 -2z M76 66 q-8 -6 -16 2 q8 6 16 -2z" fill="#ef4444" stroke="${OL}" stroke-width="2"/>
+<path d="M46 84 h28" stroke="${OL}" stroke-width="4" stroke-linecap="round"/><g stroke="${OL}" stroke-width="2">${[50, 56, 62, 68].map((x) => `<path d="M${x} 82 v4"/>`).join('')}</g>
+<path d="M60 36 v-20" stroke="${OL}" stroke-width="3"/><path d="M42 38 q18 -10 36 0" fill="#475569" stroke="${OL}" stroke-width="2.5"/>`),
+});
+// ⑧ ラスボス「戦火の化身」：塹壕の泥の足、炎の体、灰の冠。顔は仮面のよう（実在の人物ではない）
+const senka = lframe('sk', '#fdba74', '#450a0a', `
+<g fill="#fb923c" opacity=".7">${Array.from({ length: 14 }, (_, i) => `<path d="M${10 + i * 11} 160 q${(i % 2 ? 1 : -1) * 6} -${30 + (i % 4) * 14} 0 -${50 + (i % 3) * 16} q${(i % 2 ? -1 : 1) * 8} ${26 + (i % 4) * 10} 0 ${50 + (i % 3) * 16}z"/>`).join('')}</g>
+<path d="M24 160 q6 -40 56 -48 q50 8 56 48z" fill="#57534e" stroke="${LK}" stroke-width="3"/>
+<g stroke="#78716c" stroke-width="3">${[40, 64, 96, 120].map((x) => `<path d="M${x - 6} 130 l12 12 M${x + 6} 130 l-12 12"/>`).join('')}</g>
+<path d="M44 108 q-8 -60 36 -76 q44 16 36 76 q-36 14 -72 0z" fill="#7f1d1d" stroke="${LK}" stroke-width="3"/>
+<path d="M54 100 q-4 -40 26 -52 q30 12 26 52 q-26 10 -52 0z" fill="#dc2626" opacity=".85"/>
+<path d="M58 66 q22 -12 44 0 v18 q-22 12 -44 0z" fill="#1c1917" stroke="${LK}" stroke-width="2.5"/>
+<path d="M62 72 q6 -4 12 1 q-6 4 -12 -1z M98 72 q-6 -4 -12 1 q6 4 12 -1z" fill="#fde047" stroke="${LK}" stroke-width="1.5"/>
+<path d="M68 86 q12 -4 24 0" stroke="#f97316" stroke-width="3" fill="none"/>
+<g fill="#a8a29e" opacity=".8">${[[30, 40, 6], [128, 34, 8], [118, 58, 5], [40, 64, 5]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>
+${lcrown(80, 30, 0.75, 'sk')}`);
+// ⑧' 仲間の★★★★「講和の使者エルザ」：白い外套、オリーブの枝、胸に白い鳩のブローチ（架空の人物）
+const elzaAlly = lframe('ez', '#e0f2fe', '#1e3a8a', `
+<g fill="#86efac" stroke="${LK}" stroke-width="1.5">${[[24, 54, -30], [32, 40, -50], [136, 54, 30], [128, 40, 50]].map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="10" ry="4.5" transform="rotate(${r} ${x} ${y})"/>`).join('')}</g>
+<path d="M36 160 q4 -56 44 -62 q40 6 44 62z" fill="#f8fafc" stroke="${LK}" stroke-width="3"/>
+<path d="M80 100 v60" stroke="#cbd5e1" stroke-width="2"/>
+<path d="M68 112 q12 -8 24 0 q-4 10 -12 10 q-8 0 -12 -10z" fill="#e0f2fe" stroke="${LK}" stroke-width="2"/>
+<circle cx="80" cy="74" r="26" fill="#f5d0b0" stroke="${LK}" stroke-width="3"/>
+<path d="M52 76 q-2 -38 28 -40 q30 2 28 40 q-6 -18 -28 -22 q-22 4 -28 22z" fill="#78350f" stroke="${LK}" stroke-width="2.5"/>
+<path d="M52 76 q-4 30 6 44 M108 76 q4 30 -6 44" stroke="#78350f" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path d="M69 76 q4 -3 8 0 M83 76 q4 -3 8 0" stroke="${LK}" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M73 88 q7 4 14 0" stroke="${LK}" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M112 120 q16 -30 30 -50" stroke="#65a30d" stroke-width="3" fill="none"/><g fill="#86efac" stroke="${LK}" stroke-width="1.5">${[[118, 108, -60], [126, 96, -50], [134, 84, -60], [124, 112, 20], [132, 100, 30]].map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="8" ry="3.5" transform="rotate(${r} ${x} ${y})"/>`).join('')}</g>`);
+Object.assign(LAST_ART, { senka });
+Object.assign(CHAR_ART, { elza: elzaAlly,
+  // 従軍記者ミナ（★集めの仲間 ★★★）：ハンチング帽、カメラ、手帳（架空の人物）
+  mina: wrap('mina', '#fef3c7', '#92400e', `
+<path d="M24 120 q2 -46 36 -52 q34 6 36 52z" fill="#a16207" stroke="${OL}" stroke-width="3"/>
+<path d="M40 70 l20 20 l20 -20" fill="none" stroke="#fef3c7" stroke-width="4"/>
+<rect x="36" y="86" width="30" height="20" rx="3" fill="#1f2937" stroke="${OL}" stroke-width="2.5"/><circle cx="51" cy="96" r="7" fill="#475569" stroke="#e2e8f0" stroke-width="2"/>
+<rect x="72" y="84" width="18" height="24" rx="2" fill="#f8fafc" stroke="${OL}" stroke-width="2"/><path d="M75 90 h12 M75 95 h12 M75 100 h8" stroke="#94a3b8" stroke-width="1.5"/>
+<circle cx="60" cy="52" r="22" fill="#f5d0b0" stroke="${OL}" stroke-width="3"/>
+<path d="M36 46 q2 -22 24 -22 q24 0 28 16 l12 4 q-2 6 -14 4 q-14 -4 -50 -2z" fill="#78350f" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M38 48 q-4 18 2 28 M82 48 q4 18 -2 28" stroke="#451a03" stroke-width="5" fill="none" stroke-linecap="round"/>
+${eyes(54)}<path d="M54 64 q6 4 12 0" stroke="${OL}" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<rect x="44" y="30" width="10" height="6" fill="#fef3c7" stroke="${OL}" stroke-width="1.5" transform="rotate(-10 49 33)"/>`),
+  // 暗号解読官ルイ（中間ボスの仲間 ★★★）：丸めがね、ヘッドホン、暗号表（架空の人物）
+  louis: wrap('louis', '#dbeafe', '#1e3a8a', `
+<path d="M24 120 q2 -46 36 -52 q34 6 36 52z" fill="#1e3a8a" stroke="${OL}" stroke-width="3"/>
+<path d="M52 70 l8 14 l8 -14" fill="#f8fafc" stroke="${OL}" stroke-width="2"/><path d="M58 84 l2 16 l2 -16z" fill="#b91c1c"/>
+<g font-family="monospace" font-size="8" font-weight="900" fill="#93c5fd" opacity=".85"><text x="10" y="30">QZX</text><text x="88" y="24">7K2</text><text x="92" y="44">ENG</text><text x="6" y="48">MKL</text></g>
+<circle cx="60" cy="54" r="22" fill="#f5d0b0" stroke="${OL}" stroke-width="3"/>
+<path d="M38 50 q0 -26 22 -26 q22 0 22 26 q-6 -14 -22 -14 q-16 0 -22 14z" fill="#1f2937" stroke="${OL}" stroke-width="2.5"/>
+<path d="M36 54 q0 -32 24 -32 q24 0 24 32" fill="none" stroke="#475569" stroke-width="4"/><rect x="30" y="48" width="10" height="16" rx="4" fill="#475569" stroke="${OL}" stroke-width="2"/><rect x="80" y="48" width="10" height="16" rx="4" fill="#475569" stroke="${OL}" stroke-width="2"/>
+<circle cx="52" cy="56" r="7" fill="#e0f2fe" stroke="${OL}" stroke-width="2.5"/><circle cx="68" cy="56" r="7" fill="#e0f2fe" stroke="${OL}" stroke-width="2.5"/><path d="M59 56 h2" stroke="${OL}" stroke-width="2.5"/>
+<circle cx="52" cy="57" r="2.2" fill="${OL}"/><circle cx="68" cy="57" r="2.2" fill="${OL}"/>
+<path d="M54 68 q6 3 12 0" stroke="${OL}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`),
+});
+// ===== 世界大戦ガチャの仲間（v4.32） =====
+Object.assign(CHAR_ART, {
+  // 伝令犬（★）：首に伝令の筒をつけて走る犬
+  denreiken: wrap1('denreiken', '#fef3c7', '#b45309', `
+<g stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M4 70 h18 M2 84 h14"/></g>
+<path d="M28 44 q-16 4 -12 26 q10 -2 14 -14z M92 44 q16 4 12 26 q-10 -2 -14 -14z" fill="#92400e" stroke="${OL}" stroke-width="2.5"/>
+<ellipse cx="60" cy="64" rx="30" ry="26" fill="#d97706" stroke="${OL}" stroke-width="3"/><ellipse cx="60" cy="74" rx="14" ry="10" fill="#fef3c7"/>
+${cute(60, 11)}<ellipse cx="60" cy="70" rx="5" ry="3.5" fill="${OL}"/>
+<path d="M38 88 q22 10 44 0" stroke="#b91c1c" stroke-width="4" fill="none"/><rect x="52" y="92" width="16" height="14" rx="4" fill="#65a30d" stroke="${OL}" stroke-width="2"/>`),
+  // 鉄かぶとガメ（★）：甲羅のかわりに鉄かぶと
+  kabutogame: wrap1('kabutogame', '#dcfce7', '#3f6212', `
+<path d="M14 86 q0 -44 46 -46 q46 2 46 46z" fill="#4d7c0f" stroke="${OL}" stroke-width="3"/><path d="M6 86 h108 l-6 8 h-96z" fill="#3f6212" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/>
+<g fill="#86efac" stroke="${OL}" stroke-width="2"><ellipse cx="30" cy="100" rx="9" ry="6"/><ellipse cx="90" cy="100" rx="9" ry="6"/></g>
+<circle cx="60" cy="96" r="14" fill="#86efac" stroke="${OL}" stroke-width="2.5"/>${cute(94, 6, 3)}<path d="M56 102 q4 3 8 0" stroke="${OL}" stroke-width="1.8" fill="none"/>`),
+  // ラッパうさぎ（★）：起床ラッパを吹くうさぎ
+  rappausagi: wrap1('rappausagi', '#fce7f3', '#be185d', `
+<path d="M44 46 q-8 -32 2 -34 q8 2 6 34 M70 46 q2 -32 12 -32 q8 4 -4 34" fill="#fff" stroke="${OL}" stroke-width="2.5"/>
+<ellipse cx="56" cy="70" rx="26" ry="24" fill="#fff" stroke="${OL}" stroke-width="3"/>${cute(66, 10).replace(/cx="(\d+(\.\d+)?)"/g, (m, v) => `cx="${+v - 4}"`)}${blush(74, 16)}
+<path d="M66 78 h18 l18 -12 v28 l-18 -12 h-18z" fill="#facc15" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>
+<g fill="${OL}"><text x="104" y="52" font-size="14" font-weight="900">♪</text></g>`),
+  // モールス・キツツキ（★★）：くちばしでツー・トンをたたく
+  morsekitsu: wrap2('morsekitsu', '#fee2e2', '#991b1b', `
+<path d="M78 24 v92" stroke="#78350f" stroke-width="14"/>
+<ellipse cx="54" cy="70" rx="22" ry="28" fill="#1f2937" stroke="${OL}" stroke-width="3"/><ellipse cx="50" cy="76" rx="12" ry="18" fill="#f8fafc"/>
+<circle cx="56" cy="44" r="16" fill="#1f2937" stroke="${OL}" stroke-width="3"/><path d="M44 36 q12 -14 22 0" fill="#dc2626" stroke="${OL}" stroke-width="2"/>
+<circle cx="56" cy="44" r="4" fill="#fff"/><circle cx="57" cy="44" r="2" fill="${OL}"/>
+<path d="M70 44 l10 2 l-10 4z" fill="#facc15" stroke="${OL}" stroke-width="2"/>
+<g fill="#fde047"><rect x="88" y="40" width="14" height="4" rx="2"/><circle cx="96" cy="54" r="2.5"/><rect x="88" y="62" width="14" height="4" rx="2"/></g>`),
+  // 迷彩ヤモリ（★★）：体が迷彩もよう
+  meisaiyamori: wrap2('meisaiyamori', '#ecfccb', '#3f6212', `
+<path d="M26 88 q-14 10 -18 24 M94 88 q14 10 18 24 M30 52 q-14 -6 -20 -20 M90 52 q14 -6 20 -20" stroke="#4d7c0f" stroke-width="6" stroke-linecap="round" fill="none"/>
+<ellipse cx="60" cy="72" rx="26" ry="34" fill="#65a30d" stroke="${OL}" stroke-width="3"/>
+<g fill="#3f6212">${[[50, 60, 8], [70, 74, 7], [54, 88, 6], [68, 50, 5]].map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 0.7}"/>`).join('')}</g><g fill="#a16207">${[[62, 64, 5], [48, 76, 4], [70, 92, 4]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>
+<ellipse cx="60" cy="40" rx="20" ry="16" fill="#65a30d" stroke="${OL}" stroke-width="3"/>${cute(38, 9, 4)}<path d="M56 46 q4 3 8 0" stroke="${OL}" stroke-width="2" fill="none"/>`),
+  // 補給ペリカン（★★）：大きなくちばしに補給の荷
+  hokyupeli: wrap2('hokyupeli', '#e0f2fe', '#0369a1', `
+<ellipse cx="50" cy="80" rx="30" ry="24" fill="#f8fafc" stroke="${OL}" stroke-width="3"/><path d="M26 76 q20 -10 40 4" stroke="#cbd5e1" stroke-width="3" fill="none"/>
+<circle cx="58" cy="42" r="16" fill="#f8fafc" stroke="${OL}" stroke-width="3"/><circle cx="56" cy="40" r="3" fill="${OL}"/>
+<path d="M70 42 h38 q4 4 0 8 q-10 22 -34 16 q-6 -8 -4 -24z" fill="#fbbf24" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="78" y="52" width="16" height="12" rx="2" fill="#a16207" stroke="${OL}" stroke-width="2"/><path d="M78 58 h16 M86 52 v12" stroke="#fef3c7" stroke-width="1.5"/>`),
+  // 装甲列車ゾウ（★★★）：鉄の板をまとったゾウ
+  resshazou: wrap('resshazou', '#e2e8f0', '#334155', `
+<path d="M4 110 h112" stroke="#57534e" stroke-width="4"/><g fill="#334155" stroke="${OL}" stroke-width="2">${[22, 46, 74, 98].map((x) => `<circle cx="${x}" cy="104" r="8"/>`).join('')}</g>
+<path d="M14 98 v-34 q0 -20 26 -22 h40 q26 2 26 22 v34z" fill="#64748b" stroke="${OL}" stroke-width="3"/>
+<g fill="#cbd5e1" stroke="${OL}" stroke-width="1.5">${[[26, 60], [46, 54], [74, 54], [94, 60], [36, 82], [84, 82]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3"/>`).join('')}</g>
+<path d="M30 46 q-20 -2 -22 22 q12 4 22 -8z M90 46 q20 -2 22 22 q-12 4 -22 -8z" fill="#94a3b8" stroke="${OL}" stroke-width="2.5"/>
+${eyes(62)}<path d="M60 72 q-4 20 6 32 q4 4 8 -2" stroke="${OL}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M60 72 q-4 20 6 32 q4 4 8 -2" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M44 76 l-6 12 M76 76 l6 12" stroke="url(#gd-resshazou)" stroke-width="5" stroke-linecap="round"/>`),
+  // 急降下ワシ（★★★）：翼をたたんで真下へ
+  kyukowashi: wrap('kyukowashi', '#fef3c7', '#78350f', `
+<g stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M30 4 v20 M46 0 v14 M74 0 v14 M90 4 v20"/></g>
+<path d="M60 40 q-34 -8 -50 -30 q14 34 34 52z M60 40 q34 -8 50 -30 q-14 34 -34 52z" fill="#78350f" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/>
+<path d="M40 50 q20 -20 40 0 v34 q-20 22 -40 0z" fill="#92400e" stroke="${OL}" stroke-width="3"/>
+<path d="M42 44 q18 -20 36 0 q-4 18 -18 18 q-14 0 -18 -18z" fill="#f8fafc" stroke="${OL}" stroke-width="3"/>
+${eyes(48, '#f59e0b')}<path d="M54 56 q6 14 12 0z" fill="#facc15" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M48 104 l-4 12 M60 106 v12 M72 104 l4 12" stroke="url(#gd-kyukowashi)" stroke-width="4" stroke-linecap="round"/>`),
+  // モビライゼーション（★★★★）：号令のラッパと、はためく旗と歯車
+  mobilize: wrap4('mobilize', '#fecaca', '#7f1d1d', `
+<g fill="#fca5a5" opacity=".5">${Array.from({ length: 8 }, (_, i) => `<path d="M60 60 L${60 + Math.cos((i / 8) * 6.28) * 70} ${60 + Math.sin((i / 8) * 6.28) * 70} L${60 + Math.cos((i / 8 + 0.04) * 6.28) * 70} ${60 + Math.sin((i / 8 + 0.04) * 6.28) * 70}z"/>`).join('')}</g>
+<path d="M34 114 q2 -34 26 -40 q24 6 26 40z" fill="#7f1d1d" stroke="${OL}" stroke-width="2.5"/><path d="M48 80 h24 v6 h-24z" fill="url(#gd-mobilize)" stroke="${OL}" stroke-width="1.5"/>
+<circle cx="56" cy="54" r="17" fill="#f5d0b0" stroke="${OL}" stroke-width="2.5"/><path d="M38 50 q2 -22 18 -22 q16 0 20 18 l-8 -4 l-4 6 l-6 -8 l-6 8 l-4 -6z" fill="#b91c1c" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>
+<path d="M49 54 q3 -2 6 0 M59 54 q3 -2 6 0" stroke="${OL}" stroke-width="2" fill="none"/><ellipse cx="57" cy="63" rx="4" ry="3" fill="#7f1d1d"/>
+<path d="M66 62 h12 l18 -12 v26 l-18 -12 h-12z" fill="url(#gd-mobilize)" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>
+<g stroke="#fde047" stroke-width="2.5" stroke-linecap="round"><path d="M100 50 l8 -6 M102 62 h10 M100 74 l8 6"/></g>`),
+  // ロジスティクス（★★★★）：補給の汽車と、線路でつながる地図
+  logistics: wrap4('logistics', '#d9f99d', '#365314', `
+<path d="M8 40 q30 30 52 10 q22 -20 52 10" stroke="#fef3c7" stroke-width="3" fill="none" stroke-dasharray="6 5"/><g fill="#fde047" stroke="${OL}" stroke-width="1.5"><circle cx="8" cy="40" r="4"/><circle cx="60" cy="50" r="4"/><circle cx="112" cy="60" r="4"/></g>
+<path d="M4 104 h112" stroke="#57534e" stroke-width="4"/>
+<rect x="44" y="64" width="54" height="30" rx="4" fill="#365314" stroke="${OL}" stroke-width="2.5"/><rect x="20" y="74" width="26" height="20" fill="#4d7c0f" stroke="${OL}" stroke-width="2.5"/><path d="M24 74 v-14 h8 v14" fill="#4d7c0f" stroke="${OL}" stroke-width="2.5"/>
+<g fill="#a16207" stroke="${OL}" stroke-width="1.5">${[52, 66, 80].map((x) => `<rect x="${x}" y="58" width="12" height="8"/>`).join('')}</g>
+<g fill="#1f2937" stroke="url(#gd-logistics)" stroke-width="2">${[30, 56, 76, 92].map((x) => `<circle cx="${x}" cy="98" r="7"/>`).join('')}</g>
+<g fill="#e7e5e4" opacity=".8"><circle cx="28" cy="50" r="6"/><circle cx="20" cy="40" r="8"/></g>`),
+  // アーミスティス（★★★★）：白旗と11時をさす懐中時計
+  armistice: wrap4('armistice', '#f8fafc', '#334155', `
+<path d="M34 112 v-84" stroke="#78350f" stroke-width="5" stroke-linecap="round"/>
+<path d="M36 30 q20 -8 34 2 q14 10 34 0 v34 q-20 10 -34 0 q-14 -10 -34 -2z" fill="#f8fafc" stroke="${OL}" stroke-width="2.5"/>
+<path d="M44 42 q16 -6 28 2 M44 52 q16 -6 28 2" stroke="#cbd5e1" stroke-width="2" fill="none"/>
+<circle cx="78" cy="88" r="20" fill="url(#gd-armistice)" stroke="${OL}" stroke-width="2.5"/><circle cx="78" cy="88" r="15" fill="#fef9c3" stroke="${OL}" stroke-width="1.5"/>
+<path d="M78 88 L${78 + Math.sin((11 / 12) * 6.283) * 9} ${88 - Math.cos((11 / 12) * 6.283) * 9} M78 88 v-12" stroke="${OL}" stroke-width="2.5" stroke-linecap="round"/><path d="M78 68 v-4" stroke="${OL}" stroke-width="3"/>`),
+});

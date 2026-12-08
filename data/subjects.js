@@ -92,4 +92,13 @@ export default [
     color: '#7e22ce',
     module: './doku/index.js',
   },
+  {
+    id: 'taisen',
+    name: '世界大戦',
+    short: '世界大戦',
+    mark: '大戦',
+    sub: '第一次・第二次世界大戦の流れと主な戦い・条約・戦後の世界 ・ 4択',
+    color: '#9f1239',
+    module: './taisen/index.js',
+  },
 ];
