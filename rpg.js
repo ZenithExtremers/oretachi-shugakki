@@ -169,8 +169,8 @@ const HERO_PROF2 = [['口ぐせ', '「〜していきたいと思います！」
 // 「ダメージ0」系は、使われずに残っていても3ターンで止まりが解ける（ためこめるのは NULL_MAX 回まで）
 const NULL_MAX = 3, nullOn = (st, n) => st.nullify > 0 && n < 3;
 const DEF_ON = { homeo: (st) => st.homeo > 0, inertia: (st) => st.inertia > 0, antidote: (st) => st.immune > 0, deter: (st) => st.deter > 0, treaty: (st) => st.treaty > 0, shield: nullOn, stealth: nullOn, decon: nullOn, fossil: nullOn, traffic: nullOn };
-const DEF_NOTE = '（効果中はゲージが「あと1」で止まり、ほかの仲間のスキルでもゲージは増えない）';
-const NULL_NOTE = '（使われるまで最大3ターン、ゲージが「あと1」で止まり、ほかの仲間のスキルでもゲージは増えない。ダメージ0はためて3回まで）';
+const DEF_NOTE = '（効果中は自分のゲージがたまらず、ほかの仲間のスキルでも増えない）';
+const NULL_NOTE = '（使われるまで最大3ターン、自分のゲージがたまらず、ほかの仲間のスキルでも増えない。ダメージ0はためて3回まで）';
 const SKILL_DESC = {
   heal: (k) => `パーティのHPを${Math.round(k.pow * 100)}%回復`,
   dmg: (k) => `攻撃力×${k.pow} のダメージ`,
@@ -216,7 +216,7 @@ const SKILL_DESC = {
   extinct: (k) => `HPが25%以下の敵をすべてたおす。いなければ場の敵全員に、それぞれ攻撃力×${k.pow} のダメージ（割り振らない）`,
   antidote: (k) => `毒を消してHPを${Math.round(k.pow * 100)}%回復。3ターンのあいだ、受けるダメージ半分で毒にならない${DEF_NOTE}`,
   deter: (k) => `${k.pow}ターンのあいだ、受けるダメージ−30%＋攻撃してきた敵に攻撃力×2を返す${DEF_NOTE}`,
-  treaty: (k) => `${k.pow}ターンのあいだ、まちがえても（ターン攻撃も）攻撃されず、仲間の攻撃×1.3（効果中は自分のゲージがたまらず、ほかの仲間のスキルでも増えない）`,
+  treaty: (k) => `${k.pow}ターンのあいだ、まちがえても（ターン攻撃も）攻撃されず、仲間の攻撃×1.3${DEF_NOTE}`,
   horns: (k) => `ねらった敵に攻撃力×${k.pow} のダメージ＋次の2回、受けるダメージ半分`,
   crush: (k) => `ねらった敵に攻撃力×${k.pow}＋その敵の残りHPの10% のダメージ（よろいごとかみくだく）`,
   tyrant: (k) => `ねらった敵に攻撃力×${k.pow} のダメージ。敵のHPが減っているほど強くなる（HPが0に近いと最大×3）`,
@@ -1488,8 +1488,8 @@ export function makeRPG(ctx) {
     }
     function drawTeam() {
       // 守りのスキル：効果が続いているあいだは、使った仲間のゲージがたまらない（タキオンなどで張り続けて無敵になるのを防ぐ）
-      // 効果中はゲージを「あと1」で止める（不平等条約は0のまま）。効果が切れた次のターンまで、タキオンなどでゲージを足すこともできない
-      for (const id of Object.keys(st.lock)) { const L = st.lock[id]; if (DEF_ON[L.k]?.(st, L.n)) st.gauge[id] = L.k === 'treaty' ? 0 : Math.min(st.gauge[id], L.cost - 1); }
+      // 効果中はゲージがたまらない（0のまま）。効果が切れた次のターンまで、タキオンなどでゲージを足すこともできない
+      for (const id of Object.keys(st.lock)) { const L = st.lock[id]; if (DEF_ON[L.k]?.(st, L.n)) st.gauge[id] = 0; }
       const el = document.getElementById('rp-team'); if (!el) return;
       const fresh = []; // いま溜まったばかりの仲間：音とポップで知らせる
       el.innerHTML = t.map((x) => {
