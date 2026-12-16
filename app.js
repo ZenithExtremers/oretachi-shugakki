@@ -97,6 +97,16 @@ const DAY3 = 3 * 86400000;
 // 復習：間違えた問題 ＋（設定オンなら）正解してから3日たった問題
 const isDue = (st) => !!st && (st.r || (store.settings.spaced && st.due && st.due <= Date.now()));
 const reviewIds = (s) => s.groups.flatMap((g) => g.questions).filter((q) => isDue(store.stats[q.id])).map((q) => q.id);
+// 苦手だけ特訓：正解より間違いのほうが多い（同じも含む）問題。間違いの差が大きい順に最大20問
+const weakIds = (s) => s.groups.flatMap((g) => g.questions).map((q) => [q.id, store.stats[q.id]]).filter(([, st]) => st && st.w > 0 && st.w >= st.c)
+  .sort((a, b) => (b[1].w - b[1].c) - (a[1].w - a[1].c) || b[1].w - a[1].w).slice(0, 20).map(([id]) => id);
+// 総合模試の配分：すべての回から、問題数に応じてなるべく均等に total 問
+function autoBlueprint(s, total) {
+  const ks = Object.keys(s.lectures).map(Number).filter((k) => s.groups.some((g) => g.lecture === k && !isPast(g))).sort((a, b) => a - b);
+  const base = Math.floor(total / ks.length); let extra = total - base * ks.length;
+  return ks.map((k) => ({ lecture: k, n: base + (extra-- > 0 ? 1 : 0) }));
+}
+const lecRange = (s) => { const ks = Object.keys(s.lectures).map(Number).sort((a, b) => a - b); return ks.length ? `第${ks[0]}〜${ks[ks.length - 1]}回` : ''; };
 
 /* ---------- ルーター ---------- */
 let timer = null;
@@ -168,7 +178,7 @@ async function viewHome() {
           <span class="rb-txt"><small>続きから</small><b>${esc(resume.title)}</b><small>${esc(resumeMeta.name)} ・ ${Object.keys(resume.answers).length}/${resume.qids.length}問</small></span>
           <span class="rb-ring" style="--p:${(Object.keys(resume.answers).length / resume.qids.length) * 100}"></span>
         </button>` : `<div class="home-hello"><img src="icons/icon-192.png" alt=""><div><b>今日もやろう。</b><small>本番と同じ形式で、テスト対策。</small></div></div>`}
-      ${backupBanner()}${todayCard(subs)}
+      ${backupBanner()}${examStrip(subs)}${todayCard(subs)}
       ${SUBJ_GROUPS.map(([h, ids]) => { const xs = subs.filter((x) => ids.includes(x.id)); return xs.length ? `<h3 class="sec">${h}</h3><div class="stiles">${xs.map(tile).join('')}</div>` : ''; }).join('')}
       ${(() => { const rest = subs.filter((x) => !SUBJ_GROUPS.some(([, ids]) => ids.includes(x.id))); return rest.length ? `<h3 class="sec">そのほか</h3><div class="stiles">${rest.map(tile).join('')}</div>` : ''; })()}
       <button class="hima-banner" data-act="nav" data-to="hima">
@@ -186,12 +196,13 @@ function viewSubject(s) {
   const tried = all.filter((q) => store.stats[q.id] && store.stats[q.id].c + store.stats[q.id].w > 0);
   const c = tried.reduce((a, q) => a + store.stats[q.id].c, 0);
   const w = tried.reduce((a, q) => a + store.stats[q.id].w, 0);
-  const rev = reviewIds(s).length;
-  const hist = store.history.filter((h) => h.subject === s.id && h.kind !== 'review');
+  const rev = reviewIds(s).length, weak = weakIds(s).length;
+  const hist = store.history.filter((h) => h.subject === s.id && h.kind !== 'review' && h.kind !== 'weak');
   const resume = session && !session.finished && session.subject === s.id;
   $app.innerHTML = `
     ${top(s.name, { back: '' })}
     <main class="wrap">
+      ${examCountdown(s)}
       <div class="stats mt">
         <div><b>${all.length}</b><small>問題数</small></div>
         <div><b>${tried.length}</b><small>解いた問題</small></div>
@@ -202,9 +213,10 @@ function viewSubject(s) {
       <div class="menu">
         ${s.lessons.length ? `<button class="menu-btn" data-act="nav" data-to="s/${s.id}/lessons"><span class="ic">基</span><div><b>基礎コース</b><small>説明を読んで確認問題 ・ クリア ${s.lessons.filter((l) => store.lessons?.[l.id]).length}/${s.lessons.length}</small></div></button>` : ''}
         <button class="menu-btn" data-act="nav" data-to="s/${s.id}/field"><span class="ic">分</span><div><b>分野別</b><small>回・問題の型を選んで、1問ずつ解説つき</small></div></button>
-        ${(s.mocks || []).map((mk, i) => `<button class="menu-btn" data-act="mock" data-i="${i}"><span class="ic">模</span><div><b>${esc(mk.name)}</b><small>${mk.note ? esc(mk.note) : '本番と同じ配分'} ・ ${mk.minutes}分</small></div></button>`).join('')}
+        ${(s.mocks || []).map((mk, i) => `<button class="menu-btn" data-act="mock" data-i="${i}"><span class="ic">模</span><div><b>${esc(mk.all ? mk.name.replace('{range}', lecRange(s)) : mk.name)}</b><small>${mk.note ? esc(mk.note) : '本番と同じ配分'} ・ ${mk.minutes}分</small></div></button>`).join('')}
         ${s.mock ? `<button class="menu-btn" data-act="mock"><span class="ic">模</span><div><b>${esc(s.mock.name)}</b><small>${s.mock.note ? esc(s.mock.note) : '本番と同じ配分'} ・ 最後にまとめて採点${s.mock.minutes ? ` ・ ${s.mock.minutes}分` : ''}</small></div></button>` : ''}
         <button class="menu-btn" ${(s.pastExams || []).length ? `data-act="nav" data-to="s/${s.id}/past"` : 'disabled'}><span class="ic">本</span><div><b>本番の問題</b><small>${esc((s.pastExams || []).map((p) => p.name).join('・') || 'まだありません')}</small></div></button>
+        <button class="menu-btn" data-act="weak" ${weak ? '' : 'disabled'}><span class="ic">苦</span><div><b>苦手だけ特訓</b><small>${weak ? '正解より間違いが多い問題だけ（最大20問）' : '間違いの多い問題はまだありません'}</small></div>${weak ? `<span class="badge">${weak}</span>` : ''}</button>
         <button class="menu-btn" data-act="review" ${rev ? '' : 'disabled'}><span class="ic">復</span><div><b>復習</b><small>${rev ? '間違えた問題と、3日前に正解した問題。正解すると消えます' : 'まだありません'}</small></div>${rev ? `<span class="badge">${rev}</span>` : ''}</button>
       </div>
       <h3 class="sec">成績</h3>
@@ -219,7 +231,7 @@ function histRow(h) {
   return `<div class="hist"><span>${esc(h.title)}<br><small class="muted">${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}</small></span><b>${h.score}/${h.total}</b></div>`;
 }
 function viewHistory(s) {
-  const hist = store.history.filter((h) => h.subject === s.id && h.kind !== 'review');
+  const hist = store.history.filter((h) => h.subject === s.id && h.kind !== 'review' && h.kind !== 'weak');
   $app.innerHTML = `${top('成績の記録', { back: 's/' + s.id })}<main class="wrap"><div class="card mt">${hist.slice().reverse().map(histRow).join('') || '<p class="muted">まだありません</p>'}</div></main>`;
 }
 
@@ -374,6 +386,26 @@ function todayCard(subs) {
   </div>`;
 }
 
+/* ---------- テスト日のカウントダウン ---------- */
+// 科目ページの上：本番までの日数と、ここまでの仕上がり（解いた問題の割合・正答率）
+function examCountdown(s) {
+  const d = daysTo(s.meta.examDate); if (d == null || d < 0) return '';
+  const qs = s.groups.flatMap((g) => g.questions); let c = 0, w = 0, tried = 0;
+  for (const q of qs) { const st = store.stats[q.id]; if (st && st.c + st.w) { c += st.c; w += st.w; tried++; } }
+  const dt = new Date(s.meta.examDate + 'T00:00:00'), wd = '日月火水木金土'[dt.getDay()];
+  const per = d > 0 ? Math.ceil(Math.max(0, qs.length - tried) / d) : 0;
+  return `<div class="cd-card mt${d <= 7 ? ' hot' : ''}" style="--c:${s.meta.color}">
+    <div class="cd-main"><small>本番 ${dt.getMonth() + 1}/${dt.getDate()}（${wd}）まで</small><b>${d === 0 ? '今日が本番！' : `あと<em>${d}</em>日`}</b></div>
+    <div class="cd-side"><span>解いた ${tried}/${qs.length}問</span><span>正答率 ${c + w ? Math.round((c / (c + w)) * 100) + '%' : '—'}</span>${per ? `<span>1日 <b>${per}</b>問で全問1周</span>` : ''}</div>
+  </div>`;
+}
+// ホーム：近いテストの順に並べたカウントダウン
+function examStrip(subs) {
+  const xs = subs.map((s) => ({ s, d: daysTo(s.meta.examDate) })).filter((x) => x.d != null && x.d >= 0).sort((a, b) => a.d - b.d);
+  if (!xs.length) return '';
+  return `<div class="cd-strip mt"><span class="td-lbl">⏳ テストまで</span>${xs.map(({ s, d }) => `<button class="cd-chip${d <= 7 ? ' hot' : ''}" data-act="nav" data-to="s/${s.id}" style="--c:${s.meta.color}"><small>${esc(s.meta.short || s.meta.name)}</small><b>${d === 0 ? '本番！' : `${d}<small>日</small>`}</b></button>`).join('')}</div>`;
+}
+
 /* ---------- 苦手分析 ---------- */
 function viewStats(s) {
   const bar = (label, a, total, extra = '') => `<div class="wk-row"><span class="wk-l">${label}</span><span class="wk-track"><i class="${a == null ? '' : a < 60 ? 'bad' : a < 80 ? 'mid' : 'good'}" style="width:${a ?? 0}%"></i></span><b class="wk-v">${a == null ? 'まだ' : a + '%'}</b>${extra}</div>`;
@@ -428,7 +460,7 @@ function makeSession(s, { kind, mode, title, groups, minutes = 0 }) {
 function startMock(s, mi = null) {
   const mk = mi == null ? s.mock : s.mocks[mi];
   const picked = [];
-  for (const { lecture, n } of mk.blueprint) {
+  for (const { lecture, n } of mk.blueprint || autoBlueprint(s, mk.all)) {
     const orig = shuffle(s.groups.filter((g) => g.lecture === lecture && !isPast(g)));
     const past = shuffle(s.groups.filter((g) => g.lecture === lecture && isPast(g)));
     let rest = n;
@@ -439,7 +471,7 @@ function startMock(s, mi = null) {
       rest -= qs.length;
     }
   }
-  makeSession(s, { kind: 'mock', mode: 'exam', title: mk.name, groups: picked, minutes: mk.minutes });
+  makeSession(s, { kind: 'mock', mode: 'exam', title: mk.all ? mk.name.replace('{range}', lecRange(s)) : mk.name, groups: picked, minutes: mk.minutes });
   session.pass = mk.pass || 0; saveSession(); // 合格ライン（免許：仮免45/50・本免90/100）
 }
 
@@ -457,13 +489,13 @@ function startField(s) {
   makeSession(s, { kind: 'field', mode: 'practice', title: '分野別' + (labels.length ? '：' + labels.join('・') : ''), groups: gs.map((g) => ({ g, qs: g.questions })) });
 }
 
-function startReview(s, qids, title = '復習') {
+function startReview(s, qids, title = '復習', kind = 'review') {
   const set = new Set(qids);
   const groups = s.groups
     .map((g) => ({ g, qs: g.questions.filter((q) => set.has(q.id)) }))
     .filter((x) => x.qs.length);
   if (!groups.length) return toast('復習する問題はありません');
-  makeSession(s, { kind: 'review', mode: 'practice', title, groups: shuffle(groups) });
+  makeSession(s, { kind, mode: 'practice', title, groups: shuffle(groups) });
 }
 
 /* ---------- 問題画面 ---------- */
@@ -1064,6 +1096,7 @@ document.addEventListener('click', async (e) => {
     case 'mock': return confirmReplace() && startMock(s, el.dataset.i == null ? null : +el.dataset.i);
     case 'past': return confirmReplace() && startPast(s, el.dataset.src, el.dataset.mode);
     case 'review': return confirmReplace() && startReview(s, reviewIds(s));
+    case 'weak': return confirmReplace() && startReview(s, weakIds(s), '苦手だけ特訓', 'weak');
     case 'cram': { const cs = await getSubject(el.dataset.sid); return cs && confirmReplace() && startCram(cs); }
     case 'calopen': calOpen = !calOpen; return viewHome();
     case 'nextlec': return confirmReplace() && startLecture(s, el.dataset.k);

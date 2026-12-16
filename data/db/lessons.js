@@ -401,4 +401,52 @@ CREATE TABLE employees (
       { q: '正規化の原則は？', choices: ['1つの事実は1か所に', '1つのテーブルに全部', '列は少ないほどよい'], answer: 0, exp: 'one-fact in one-place。' },
     ],
   },
+  // ---------- 第11回 ----------
+  {
+    id: 'db-L22', lecture: 11, title: '物理設計とインデックス',
+    blocks: [
+      '物理設計の手順：**テーブル名・列名（物理名）→ 型 → 制約・デフォルト値 → インデックス → その他（ビュー・テーブルの分割など）**。物理名は USER のような**予約語を避ける**。',
+      { code: code`
+CREATE INDEX memo_idx ON kakeibo(memo);   -- 作る（名前が必要）
+DROP INDEX memo_idx ON kakeibo;           -- 消す（MariaDB は ON テーブル名）
+EXPLAIN SELECT * FROM kakeibo WHERE memo = '不明';  -- プランを見る`, numbers: false },
+      { table: { cols: ['', '内容'], rows: [
+        ['効きやすい', 'WHERE・ORDER BY・JOIN の結合条件によく出る列（外部キーなど）。完全一致・前方一致'],
+        ['効きにくい', "後方一致・部分一致（LIKE '%明'）"],
+        ['デメリット', 'ディスク容量を使う。INSERT・UPDATE・DELETE のたびにインデックスも書き換える'],
+      ] } },
+      { note: '**インデックスは乱用しない**。全部の列に付ければ速くなるわけではない。' },
+    ],
+    questions: [
+      { q: "LIKE '%明' でインデックスは？", choices: ['ふつう使われない', '必ず使われる', 'エラー'], answer: 0, exp: '後方一致は使われにくい。' },
+      { q: 'インデックスの副作用に特に注意するのは？', choices: ['INSERT', 'SELECT', 'EXPLAIN'], answer: 0, exp: 'WHERE と一緒に使われないので、メリットがない。' },
+      { q: '物理設計の最初にやるのは？', choices: ['テーブル名・列名', 'インデックス', 'ビュー'], answer: 0, exp: '名前 → 型 → 制約 → インデックス → その他。' },
+    ],
+  },
+  {
+    id: 'db-L23', lecture: 11, title: 'ビュー・採番・安全に使う',
+    blocks: [
+      { code: code`
+CREATE VIEW kakeibo4 AS          -- 4月だけのビュー
+SELECT * FROM kakeibo
+ WHERE date >= '2024-04-01' AND date <= '2024-04-30';
+SELECT * FROM kakeibo4;          -- テーブルのように使える
+DROP VIEW kakeibo4;
+
+CREATE TABLE himoku (
+   id INT AUTO_INCREMENT PRIMARY KEY,   -- MariaDB の連番
+   name VARCHAR(20)
+);`, numbers: false },
+      { list: [
+        '**ビュー**の実体は名前を付けた SELECT 文。SQL がシンプルになり、GRANT と組み合わせて見せる範囲を決められる。ただし多くの場合 SELECT しかできず、重ねると重くなる。',
+        '**採番**：採番テーブル（どの DBMS でも使える）、連番の列（AUTO_INCREMENT など）、**シーケンス**（NEXTVAL、ロールバックしても戻らない）。`MAX(id) + 1` は重複・再利用の恐れがあり非推奨。',
+        '**ACID**：原子性・一貫性・分離性・**永続性**。永続性は**バックアップ**（オフライン／オンライン）と**災害復旧対策**で守る。',
+      ] },
+    ],
+    questions: [
+      { q: 'ビューはデータを持つ？', choices: ['持たない（SELECT 文に展開）', '持つ', '最初の1回だけ持つ'], answer: 0, exp: '元の表が変われば結果も変わる。' },
+      { q: 'AUTO_INCREMENT で 3 を消した後の次の番号は？', choices: ['4', '3', '1'], answer: 0, exp: '再利用しない。' },
+      { q: 'DB を止めて取るバックアップは？', choices: ['オフラインバックアップ', 'オンラインバックアップ', 'シーケンス'], answer: 0, exp: '整合性は保ちやすいが処理が止まる。' },
+    ],
+  },
 ];

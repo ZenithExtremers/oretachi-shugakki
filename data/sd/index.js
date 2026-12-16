@@ -3,6 +3,7 @@ import groups from './groups.js';
 import l8 from './l8.js';
 import l9 from './l9.js';
 import l10 from './l10.js';
+import l11 from './l11.js';
 import lessons from './lessons.js';
 
 export default {
@@ -18,6 +19,7 @@ export default {
     8: '第08回 ステートマシン図',
     9: '第09回 アクティビティ図',
     10: '第10回 パッケージ図',
+    11: '第11回 ケーススタディ①（授業支援システム）',
   },
   types: {
     cloze: '文章の空欄補充',
@@ -34,6 +36,9 @@ export default {
       { lecture: 6, n: 4 }, { lecture: 7, n: 4 }, { lecture: 8, n: 5 },
     ],
   },
+  mocks: [
+    { name: '総合模試（{range}・30問）', minutes: 60, all: 30, note: 'すべての回から均等に出題' },
+  ],
   lessons,
-  groups: [...groups, ...l8, ...l9, ...l10],
+  groups: [...groups, ...l8, ...l9, ...l10, ...l11],
 };

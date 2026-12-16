@@ -1,6 +1,6 @@
 # 引き継ぎメモ（新しいチャットで最初に読む）
 
-最終更新：2026-12-08（v4.33.0）
+最終更新：2026-12-16（v4.34.0）
 
 ## 基本
 - リポジトリ：ZenithExtremers/oretachi-shugakki、作業ブランチ `ccr-166814dd-wt64cg`（ここにだけ push）
@@ -11,7 +11,7 @@
 - 返事は日本語で短く
 - 新機能や見た目を変えるときは、先に選択式で質問する（質問の中身は選択肢の説明に書く。質問の前に書いた文章はユーザーに見えない）。素材の追加だけなら質問なし
 - docs/IDEAS.md のメモにある案は「アプデして」と言われてから実装
-- 変更のたびに：data/patchnotes.js の先頭に追加（先頭のバージョンがアプリのバージョン）、sw.js の CACHE を1つ上げる（今は oretachi-v140）、390px 幅で Playwright 確認、コミットして push
+- 変更のたびに：data/patchnotes.js の先頭に追加（先頭のバージョンがアプリのバージョン）、sw.js の CACHE を1つ上げる（今は oretachi-v141）、390px 幅で Playwright 確認、コミットして push
 - バージョン：左＝大きな節目、真ん中＝機能の追加、右＝小さな修正
 - ユーザーの個人情報は使わない。キャラ・ロゴ・歌詞など既存作品のものは使わず、すべてオリジナル
 - 強さの調整の基準：全員 Lv.50（★1・★2 は上限）、得意なし、正答率 80〜90%、ゲキムズ。結果を伝えるときは主人公 Lv・仲間 Lv・正答率・難易度を必ず書く。Lv.150 の主人公に合わせて敵を強くしない
@@ -24,9 +24,10 @@
 - enemies.js・enemies-stage.js：敵のデータ
 - data/<科目>/：問題・基礎コース。data/subjects.js に試験日（C/C++ 1/15・DB 1/6・設計 1/7）
 - history.js・history-map.js・data/history/：歴史ゲーム
-- C/C++ の講義は第1〜6・8・9・10回（第7回の資料はまだない）。DB は第2〜10回（第1回はガイダンス・環境構築で問題なし）、設計は第1・2・4〜10回（第3回は見学のため講義なし）。C/C++ の第7回は資料なし。回を足すときは：問題 l<回>.js＋index.js の lectures/groups、基礎コース lessons.js、単語帳 hima-words.js（＋RIVALS）、敵 enemies.js（lec 2体・boss）と enemies-stage.js（2ステージ×3体）、enemyart.js の絵
+- C/C++ の講義は第1〜6・8〜11回（第7回の資料はない）。DB は第2〜11回（第1回はガイダンス）、設計は第1・2・4〜11回（第3回は見学）。ユーザーの方針：過去の抜けた回は気にしない、これからの回を足す。第12回が来たら第12回を足し、そのとき3章のラスボス（LAST.ccpp/db/sd、まだない）を作る。テスト：DB 1/6・設計 1/7（第13回が期末確認テスト）・C/C++ 1/15。回を足すときは：問題 l<回>.js＋index.js の lectures/groups、基礎コース lessons.js、単語帳 hima-words.js（＋RIVALS）、敵 enemies.js（lec 2体・boss）と enemies-stage.js（2ステージ×3体）、enemyart.js の絵
 - 第9・10回の資料（v4.23.2）は教科書のような文章形式。複数ファイルのプログラム（kazuate・Account.h）は実行チェックなしの「動作の説明」の問題にした
 - DB の SQL は tools/verify.mjs が MariaDB で実行して確かめる（apt で mariadb-server を入れて mysqld_safe で起動）。DDL を含む問題は q.sql に DROP TABLE IF EXISTS を付けた実行用 SQL を入れる。q.tableChoices: false で、出力グループ内でも文章の選択肢にできる
+- 総合模試は index.js の mocks に { all: 30 } と書くと、すべての回から均等に出題（名前の {range} が「第1〜11回」になる）。苦手だけ特訓は weakIds（w ≥ c かつ w > 0）。テストのカウントダウンは examCountdown（科目ページ）と examStrip（ホーム）
 - 設計のアクティビティ図は data/uml.js の activity()、パッケージ図は packageDiagram()
 - 太陽系（taiyo, v4.24.0）：data/taiyo（4択240問）。冒険は第8章で nsOf=3（1回3ステージ＋ボス、★は1難易度96・合計288）。ラスボス LAST.taiyo（灼熱王ソル、仕掛け flare＝まちがえ続けるほど反撃×1.3→最大×2.2、正解でリセット）。隠しボスは MID.taiyo（hidden: true, need: 248＝冥王星の公転年数、3難易度の★の合計で出現、hpM/atkM で強さ）。報酬 sol（スキル solar）・pluto（スキル charon）・★集め hoshimeguri（スキル pinball）。隠しボスは現れるまで存在ごとかくす（hiddenKnown：★248到達・遭遇済み・仲間入りのどれか。それまでマップの枠・敵図鑑・仲間図鑑・仲間数に出さない。更新情報にも書かない）。得意科目は SPACE（uchu・taiyo）をひとまとめにして判定（subjHit）。方針：隠しボスの冥王星は太陽（ラスボス）より弱いままにする（「太陽様にかなうわけがない」）
 - エクストラ章（v4.26.0）：CHAPTERS に extra: true をつけた章。章の一覧で「本編」「エクストラ」を切り替え（r.chTab）。番号は chNo（本編＝第N章、エクストラ＝EXn）。MAIN_CH／EXTRA_CH。敵の強さは本編クリア後（主人公・仲間 Lv.100）向け：lvIdx＝32＋（回−1）×1.5（v4.26.1）。ラスボスはゲキムズ・Lv.100・正答率90%で、章の仲間（ティラノ・トリケラ・ダンクル）なら4/5勝、宇宙の編成（ホライズン・天文博士・ライナー）では0/5勝。称号「秋学期の覇者」は本編の章だけで判定。ゲキムズは敵の強さ×EX_GEKI（1.9）で、推奨は序盤 Lv.150・ラスボス Lv.200（exRec で出撃画面に表示）。自動バトル（Lv.200・章の仲間3人・正答率90%）：恐竜ラスボス2/5勝、毒と兵器ラスボス4〜5/5勝。報酬の仲間（★集め・中間ボス・ラスボス）は joinAt で主人公と同じレベル（上限が足りないぶんは lb を付ける）。v4.28.0 で、すでにいる報酬の仲間も一度だけ主人公のレベルへ（フラグ joinv1）。登場演出：中間ボスの最後の敵に entry（dying・arsenal は midShow の EXTRA_MS）、ラスボスは lastShow の ls-chicx（隕石）・ls-bella（毒の霧と花びら）。UI：勉強ホームは SUBJ_GROUPS で見出し分け（新しい科目は app.js の SUBJ_GROUPS に足す）、編成に pfil の絞り込み、敵図鑑の科目は本編／EXのチップ。v4.29.0：目標の未達成表示とまとめて受け取り、復讐の2列・解説（showExp）、ガチャタブはチップ、マップに勉強ボーナス（rp-studyb）、ヘッダーのコイン・戻り先、gnav の赤丸（gachaReady・revReady）、章の N/H/G と「続きから」（r.lastPlay）、編成の対象章（psubj）・得意優先（autoParty(subj, true)）・⬆（canUp）、仲間図鑑の未登録/ガチャ/章の報酬フィルターと hintShort。v4.30.0：バトルの見やすさ（cutIn は ciQ で順番・不透明、主人公以外のスキルはカットインだけ、pop はダメージ以外を #rp-note へ、ラスボスの仕掛けは gimTags のタグ）。v4.31.0：恐竜ガチャ・毒と兵器ガチャ（GACHAS に pickup 付きで追加。pickup のあるガチャは共通の★★★★が出ない）。★〜★★★は既存スキル、限定★★★★の新スキル：evolve（st.evo、atkOf に×(1+0.25×evo)）・fossil（cd+2・時間+10・nullify）・extinct（HP25%以下を一掃、いなければ全体×3）・antidote（st.immune：被ダメ半分・毒にならない）・deter（st.deter：被ダメ−30%＋反撃）・treaty「不平等条約」（st.treaty：3ターン攻撃されない＋味方の攻撃×1.3、v4.31.1でデメリットをなくした。v4.31.2：条約のあいだトリーティーのゲージはたまらない）。v4.31.3：守りのスキルの無敵対策（DEF_ON・st.lock）。homeo・inertia・antidote・deter・treaty と「ダメージ0」系（shield・stealth・decon・fossil・traffic）は、効果中は使った仲間のゲージがたまらない（v4.31.4 で全部トリーティーと同じ0に）。効果が切れた次のターンまでタキオン・ドア・イン・ザ・フェイス・コスモスでゲージを足せない。ダメージ0系は使われなくても3ターンで止まりが解け、ためこめるのは NULL_MAX＝3回まで。毒と兵器ラスボス Lv.200 ゲキムズ 章の仲間（衛生兵・査察官・エース）で 4/6勝。新しい守りのスキルを足すときは DEF_ON にも足す。v4.32.0：EX3「世界大戦」（data/taisen、色 #9f1239、MID.taisen＝鉄と泥の戦線・entry fortline、LAST.taisen＝戦火の化身 art senka・lastShow の ls-sky/ls-embers、timeCut は「💥 砲撃」、flare は「🔥 空襲」）。仲間：mina（scoop＝roots と同じしくみ、st.rootsBy で表示を分ける）・louis（decode）・elza（peace、st.peace で被ダメ×0.75）。世界大戦ガチャ：mobilize（st.mob）・supply（st.supply、DEF_ON）・armistice（st.armistice、DEF_ON）。ガチャのタブは選んでいるタブまで自動で横スクロール。ラスボス自動バトル（Lv.200 ゲキムズ・正答率90%）：章の仲間 4/5勝、宇宙の編成 1/3勝。v4.33.0：EX4「世界の神話」（data/shinwa、色 #b45309、MID.shinwa＝冥界の審判・entry apophis、LAST.shinwa＝終末ラグナロク art ragnarok・lastShow は ls-sky（オーロラ）と ls-embers、timeCut は「🐺 遠吠え」、flare は「🔥 スルトの炎」）。仲間：brynn（valkyrie＝revive＋nullify）・kyubi（bewitch：被ダメ半分＋残りを敵へ）・phoenix（rebirth：全体×2＋全回復＋復活）。神話ガチャ：zeus（thunder、st.thunder 攻撃+25%）・odin（allknow、正解の選択肢に .rp-know、st.knowQ で1問ずつ減らす）・quetzal（feather）。守りの DEF_ON に bewitch・allknow・valkyrie・rebirth を追加。ラスボス自動バトル：章の仲間 4/5勝。神話の問題は、今も信仰されている宗教にかかわる内容を神話・伝承として紹介する。

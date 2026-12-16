@@ -2345,3 +2345,65 @@ Object.assign(ENEMY_ART, {
   'shinwa|黄金郷の仮面': sprite('sw87', `<path d="M24 34 q36 -14 72 0 q4 40 -10 60 q-26 20 -52 0 q-14 -20 -10 -60z" fill="#facc15" stroke="${OL}" stroke-width="3"/><path d="M36 54 h16 v6 h-16z M68 54 h16 v6 h-16z" fill="${OL}"/><path d="M56 62 v14 h8" stroke="#a16207" stroke-width="3" fill="none"/><path d="M46 86 h28" stroke="${OL}" stroke-width="4" stroke-linecap="round"/><g fill="#16a34a" stroke="${OL}" stroke-width="1.5">${[30, 46, 62, 78, 92].map((x, i) => `<path d="M${x} ${30 - (i % 2) * 6} q4 -18 0 -24 q-4 6 0 24z"/>`).join('')}</g>`),
   'shinwa|金の羽根かざり': gold('sw88', `<g fill="url(#eg-sw88)" stroke="${OL}" stroke-width="2">${[-50, -25, 0, 25, 50].map((a) => `<path transform="rotate(${a} 60 96)" d="M60 96 q-10 -40 0 -76 q10 36 0 76z"/>`).join('')}</g><path d="M30 96 h60" stroke="#16a34a" stroke-width="8" stroke-linecap="round"/>${smug(96, 14).replace(/y="?96/g, '96')}`),
 });
+
+// ===== 第11回（C/C++ クラスの作成・DB 物理設計と支援機能・設計 ケーススタディ） =====
+Object.assign(ENEMY_ART, {
+  // あいまいコンストラクタ：2つの扉の前で首をかしげる箱
+  'ccpp|あいまいコンストラクタ': sprite('c11amb', `${box(10, 30, 34, 60, '#93c5fd', 4)}${box(76, 30, 34, 60, '#fca5a5', 4)}${mono(27, 64, 'Date()', 8)}${mono(93, 64, '=1', 9)}
+<circle cx="60" cy="74" r="18" fill="#fde68a" stroke="${OL}" stroke-width="3"/>${evil(72, 7, '#fff')}${mono(60, 46, '??', 14, '#dc2626')}`),
+  // イコール未定義：イコール記号の片方が欠けたスライム
+  'ccpp|イコール未定義': sprite('c11eq', `${blob('#a5f3fc', 74, 34, 28)}<rect x="38" y="52" width="44" height="8" rx="3" fill="#0e7490" stroke="${OL}" stroke-width="2"/><rect x="38" y="66" width="20" height="8" rx="3" fill="#0e7490" stroke="${OL}" stroke-width="2" stroke-dasharray="4 3"/>${evil(90, 10, '#fde047')}${mono(98, 34, '?', 16, '#dc2626')}`),
+  // 名前隠しの影武者（ボス）：同じ n の札を下げた2人の忍び。本物は後ろで薄く消えかけ
+  'ccpp|名前隠しの影武者': sprite('c11boss', `<g opacity=".35"><path d="M70 104 q-2 -50 24 -56 q24 6 22 56z" fill="#64748b" stroke="${OL}" stroke-width="2.5"/>${mono(94, 86, 'n', 14, '#fff')}</g>
+<path d="M22 108 q-2 -56 32 -64 q34 8 32 64z" fill="#1e293b" stroke="${OL}" stroke-width="3"/><circle cx="54" cy="42" r="20" fill="#1e293b" stroke="${OL}" stroke-width="3"/><rect x="36" y="36" width="36" height="10" fill="#fca5a5" stroke="${OL}" stroke-width="2"/>
+<g transform="translate(-6 -8)">${evil(49, 7, '#fde047')}</g><path d="M72 36 q16 -4 24 -14" stroke="#dc2626" stroke-width="4" fill="none" stroke-linecap="round"/>
+<rect x="40" y="70" width="28" height="22" rx="3" fill="#fef3c7" stroke="${OL}" stroke-width="2"/>${mono(54, 86, 'n', 14, '#7f1d1d')}${mono(60, 22, 'this->', 9, '#7c3aed')}`, { aura: '#7c3aed' }),
+  'ccpp|const違反ハンマー': sprite('c11hammer', `<rect x="54" y="44" width="10" height="60" rx="3" fill="#a16207" stroke="${OL}" stroke-width="2.5" transform="rotate(-30 60 74)"/><rect x="24" y="24" width="52" height="26" rx="5" fill="#94a3b8" stroke="${OL}" stroke-width="3" transform="rotate(-30 50 37)"/>
+${mono(48, 42, 'const', 9)}<path d="M84 90 l10 -10 l6 10 l10 -4" stroke="#ef4444" stroke-width="3" fill="none"/>${evil(36, 8, '#fde047').replace(/cy="36"/g, 'cy="36"')}`),
+  'ccpp|配列ほしがり': sprite('c11arr', `<g stroke="${OL}" stroke-width="2.5">${[0, 1, 2].map((i) => `<rect x="${18 + i * 30}" y="70" width="26" height="30" rx="3" fill="${i === 1 ? '#fef08a' : '#e2e8f0'}"/>`).join('')}</g>${mono(31, 90, '[0]', 8)}${mono(61, 90, '[1]', 8)}${mono(91, 90, '[2]', 8)}
+${orb(60, 42, 20, '#c4b5fd')}${evil(40, 7, '#fff')}<path d="M52 52 q8 6 16 0" stroke="${OL}" stroke-width="2" fill="none"/>`),
+  'ccpp|金のコピー': gold('c11gcopy', `<rect x="18" y="34" width="38" height="56" rx="6" fill="url(#eg-c11gcopy)" stroke="${OL}" stroke-width="3"/><rect x="64" y="34" width="38" height="56" rx="6" fill="url(#eg-c11gcopy)" stroke="${OL}" stroke-width="3"/>
+${mono(37, 66, 'a', 16, '#92400e')}${mono(83, 66, 'b', 16, '#92400e')}<path d="M54 100 q6 6 12 0" stroke="${OL}" stroke-width="2.5" fill="none"/>${mono(60, 28, 'b = a', 10, '#92400e')}`),
+  'ccpp|初期化子わすれ': sprite('c11init', `${box(20, 40, 80, 50, '#bbf7d0', 8)}${mono(60, 62, ': op(d)', 12, '#9ca3af')}<path d="M30 70 h60" stroke="#ef4444" stroke-width="3"/>
+<path d="M88 30 l14 -14 M96 30 l6 -6" stroke="${OL}" stroke-width="3"/><circle cx="84" cy="34" r="6" fill="#e5e7eb" stroke="${OL}" stroke-width="2.5"/>${evil(82, 12, '#fde047')}`),
+  'ccpp|ストリーム迷子': sprite('c11stream', `<path d="M10 70 q20 -30 40 0 t40 0 t30 -10" stroke="#38bdf8" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M10 70 q20 -30 40 0 t40 0 t30 -10" stroke="#e0f2fe" stroke-width="4" fill="none" stroke-linecap="round"/>
+${mono(30, 44, '<<', 12, '#0369a1')}${mono(86, 44, '>>', 12, '#b91c1c')}${orb(60, 90, 14, '#fda4af')}<g transform="translate(0 28)">${evil(60, 5, '#fff')}</g>`),
+  'ccpp|金の日付': gold('c11gdate', `<rect x="26" y="28" width="68" height="74" rx="6" fill="#fffbeb" stroke="${OL}" stroke-width="3"/><rect x="26" y="28" width="68" height="20" rx="6" fill="url(#eg-c11gdate)" stroke="${OL}" stroke-width="3"/>
+<path d="M40 22 v12 M80 22 v12" stroke="${OL}" stroke-width="4" stroke-linecap="round"/>${mono(60, 84, '1/15', 18, '#b45309')}${smug(62, 8).replace(/stroke="#1f2937"/g, 'stroke="#92400e"').replace(/y="62"/g, '')}`),
+
+  'db|インデックス乱用': sprite('d11abuse', `${book(22, 40, 76, 56, '#fef3c7')}<g fill="#f97316" stroke="${OL}" stroke-width="1.5">${[0, 1, 2, 3, 4, 5, 6, 7].map((i) => `<rect x="${24 + i * 9}" y="${26 - (i % 3) * 4}" width="6" height="20"/>`).join('')}</g>${evil(70, 12, '#ef4444')}${grin(84, 9)}`),
+  'db|うしろ一致': sprite('d11suffix', `${mono(60, 48, "'%明'", 18, '#7c3aed')}<path d="M18 70 h84" stroke="${OL}" stroke-width="3" stroke-dasharray="6 5"/><path d="M94 62 l10 8 l-10 8" stroke="${OL}" stroke-width="3" fill="none"/>
+${orb(36, 90, 14, '#ddd6fe')}<g transform="translate(-24 28)">${evil(60, 5, '#fff')}</g>${mono(84, 96, '索引✕', 10, '#dc2626')}`),
+  'db|ビュー展開の大蛇': sprite('d11boss', `<path d="M16 100 q20 -30 44 -10 q24 20 44 -10 q10 -20 -6 -34" stroke="${OL}" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M16 100 q20 -30 44 -10 q24 20 44 -10 q10 -20 -6 -34" stroke="#16a34a" stroke-width="14" fill="none" stroke-linecap="round"/>
+${[[30, 88], [58, 94], [86, 84]].map(([x, y]) => `<rect x="${x - 10}" y="${y - 6}" width="20" height="10" rx="2" fill="#dcfce7" stroke="${OL}" stroke-width="1.5"/>`).join('')}
+<ellipse cx="92" cy="40" rx="22" ry="16" fill="#16a34a" stroke="${OL}" stroke-width="3"/><g transform="translate(32 -12)">${evil(50, 6, '#fde047')}</g><path d="M74 50 l-12 6 l12 -2" fill="#dc2626" stroke="${OL}" stroke-width="1.5"/>
+${mono(40, 30, 'SELECT…', 10, '#166534')}`, { aura: '#22c55e' }),
+  'db|予約語USER': sprite('d11user', `<rect x="18" y="38" width="84" height="40" rx="8" fill="#fee2e2" stroke="${OL}" stroke-width="3"/>${mono(60, 66, 'USER', 20, '#b91c1c')}<path d="M20 36 l80 44" stroke="#dc2626" stroke-width="4"/>${evil(94, 12, '#fde047')}`),
+  'db|採番かぶり': sprite('d11dup', `<g transform="rotate(-8 40 60)"><rect x="14" y="36" width="44" height="54" rx="4" fill="#fde68a" stroke="${OL}" stroke-width="3"/>${mono(36, 72, '4', 22, '#92400e')}</g><g transform="rotate(8 80 60)"><rect x="62" y="36" width="44" height="54" rx="4" fill="#fde68a" stroke="${OL}" stroke-width="3"/>${mono(84, 72, '4', 22, '#92400e')}</g>
+${evil(26, 14, '#ef4444')}${mono(60, 108, 'MAX+1', 10, '#b91c1c')}`),
+  'db|金の索引': gold('d11gidx', `${book(20, 34, 80, 64, '#fffbeb')}<rect x="84" y="26" width="10" height="34" fill="url(#eg-d11gidx)" stroke="${OL}" stroke-width="2"/>${mono(42, 64, 'あ…', 10, '#92400e')}${mono(78, 64, 'ん…', 10, '#92400e')}${smug(80, 10)}`),
+  'db|シーケンスもどし': sprite('d11seq', `${box(30, 34, 60, 52, '#cbd5e1', 10)}<rect x="38" y="46" width="44" height="22" rx="3" fill="#0f172a"/>${mono(60, 63, '009', 16, '#4ade80')}
+<path d="M28 100 q-14 -10 -6 -26" stroke="#ef4444" stroke-width="4" fill="none"/><path d="M14 80 l8 -8 l4 10" stroke="#ef4444" stroke-width="4" fill="none"/><path d="M14 74 l92 30" stroke="${OL}" stroke-width="3"/>${evil(96, 12, '#fde047').replace(/96/g, '96')}`),
+  'db|バックアップ中断': sprite('d11bk', `<rect x="24" y="30" width="72" height="72" rx="6" fill="#3b82f6" stroke="${OL}" stroke-width="3"/><rect x="38" y="30" width="44" height="26" fill="#e2e8f0" stroke="${OL}" stroke-width="2.5"/><rect x="36" y="70" width="48" height="28" rx="3" fill="#f8fafc" stroke="${OL}" stroke-width="2"/>
+<rect x="36" y="70" width="22" height="28" fill="#fbbf24" opacity=".8"/>${mono(60, 90, '45%', 11, '#b91c1c')}${evil(46, 12, '#fff').replace(/stroke="#1f2937"/, 'stroke="#1f2937"')}`),
+  'db|金のバックアップ': gold('d11gbk', `<rect x="14" y="40" width="40" height="40" rx="5" fill="url(#eg-d11gbk)" stroke="${OL}" stroke-width="3"/><rect x="66" y="40" width="40" height="40" rx="5" fill="url(#eg-d11gbk)" stroke="${OL}" stroke-width="3"/>
+<path d="M54 60 h12" stroke="${OL}" stroke-width="3" stroke-dasharray="3 3"/>${mono(34, 66, 'DB', 12, '#92400e')}${mono(86, 66, 'DB', 12, '#92400e')}${smug(96, 10)}`),
+
+  'sd|再提出の分身': sprite('s11dup', `<ellipse cx="44" cy="54" rx="34" ry="16" fill="#ede9fe" stroke="${OL}" stroke-width="3"/>${mono(44, 58, '提出', 11)}<ellipse cx="78" cy="84" rx="36" ry="16" fill="#ede9fe" stroke="${OL}" stroke-width="3" stroke-dasharray="6 4"/>${mono(78, 88, '再提出', 11, '#7c3aed')}
+<g transform="translate(-16 -30)">${evil(60, 8, '#fde047')}</g>`),
+  'sd|主語なしフロー': sprite('s11nosub', `<rect x="22" y="28" width="76" height="80" rx="4" fill="#f8fafc" stroke="${OL}" stroke-width="3"/>${mono(44, 50, '1. ？は', 9, '#6b7280')}${mono(44, 66, '2. ？は', 9, '#6b7280')}${mono(44, 82, '3. ？は', 9, '#6b7280')}
+${orb(92, 92, 16, '#fecaca')}<g transform="translate(32 30)">${evil(60, 5, '#fff')}</g>`),
+  'sd|要件の霧の巨人': sprite('s11boss', `<path d="M14 104 q-8 -60 46 -76 q54 16 46 76z" fill="#cbd5e1" fill-opacity=".9" stroke="${OL}" stroke-width="3"/>
+<path d="M4 88 q20 -10 40 0 t40 0 t36 0 M2 102 q22 -8 44 0 t40 0 t36 0" stroke="#f1f5f9" stroke-width="8" fill="none" stroke-linecap="round" opacity=".9"/>
+${evil(54, 14, '#fde047')}${grin(70, 12)}${mono(28, 30, 'R1', 10, '#475569')}${mono(92, 30, 'R8', 10, '#475569')}`, { aura: '#94a3b8' }),
+  'sd|名詞拾いすぎ': sprite('s11noun', `<path d="M26 60 h68 l-8 44 h-52z" fill="#d6b48a" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/>${[['学生', 40, 50], ['佐藤', 62, 42], ['科目', 84, 52]].map(([t, x, y]) => `<rect x="${x - 14}" y="${y - 10}" width="28" height="14" rx="3" fill="#fff" stroke="${OL}" stroke-width="2"/>${mono(x, y + 1, t, 8)}`).join('')}
+<path d="M54 30 l16 16 M70 30 l-16 16" stroke="#ef4444" stroke-width="3"/>${evil(80, 10, '#fde047')}`),
+  'sd|0..1の罠': sprite('s11mult', `<path d="M14 96 h92 l-10 -16 h-72z" fill="#78716c" stroke="${OL}" stroke-width="3"/><path d="M30 80 q30 -50 60 0" stroke="#a8a29e" stroke-width="5" fill="none"/><path d="M30 80 l6 -12 M90 80 l-6 -12 M44 64 l4 -10 M76 64 l-4 -10" stroke="${OL}" stroke-width="3"/>
+${mono(60, 40, '0..1', 16, '#b91c1c')}${evil(88, 14, '#fde047')}`),
+  'sd|金の要件書': gold('s11greq', `${scrollS('#fffbeb', `${mono(60, 86, 'R1〜R8', 10, '#92400e')}`)}<circle cx="86" cy="94" r="10" fill="url(#eg-s11greq)" stroke="${OL}" stroke-width="2"/>${smug(46, 10)}`),
+  'sd|期限切れ提出': sprite('s11late', `<circle cx="56" cy="64" r="34" fill="#fef3c7" stroke="${OL}" stroke-width="3"/><path d="M56 64 v-22 M56 64 l16 10" stroke="${OL}" stroke-width="4" stroke-linecap="round"/><path d="M30 28 l-10 -8 M82 28 l10 -8" stroke="${OL}" stroke-width="5" stroke-linecap="round"/>
+<rect x="80" y="76" width="30" height="34" rx="3" fill="#fff" stroke="${OL}" stroke-width="2.5"/>${mono(95, 98, 'PDF', 9, '#dc2626')}<g transform="translate(-4 26)">${evil(60, 9, '#ef4444')}</g>`),
+  'sd|画面遷移迷子': sprite('s11screen', `${[[14, 30], [70, 30], [42, 76]].map(([x, y]) => `<rect x="${x}" y="${y}" width="36" height="26" rx="8" fill="#e0f2fe" stroke="${OL}" stroke-width="2.5"/>`).join('')}<path d="M50 43 h20 M88 56 l-20 20 M42 89 l-20 -32" stroke="${OL}" stroke-width="2.5"/><path d="M64 38 l6 5 l-6 5" stroke="${OL}" stroke-width="2.5" fill="none"/>
+<g transform="translate(0 30)">${evil(60, 7, '#fde047')}</g>${mono(98, 104, '?', 16, '#0284c7')}`),
+  'sd|金の概念モデル': gold('s11gcm', `${[[16, 30], [70, 30], [43, 76]].map(([x, y]) => `<rect x="${x}" y="${y}" width="34" height="28" fill="url(#eg-s11gcm)" stroke="${OL}" stroke-width="2.5"/><path d="M${x} ${y + 10} h34" stroke="${OL}" stroke-width="2"/>`).join('')}<path d="M50 44 h20 M60 58 v18" stroke="${OL}" stroke-width="2.5"/>${smug(94, 10)}`),
+});

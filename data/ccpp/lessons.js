@@ -688,4 +688,64 @@ p->balance();        // (*p).balance() と同じ（アロー演算子）`, numbe
       { q: 'ヘッダファイルで避けるべきものは？', choices: ['using namespace std;', 'インクルードガード', 'クラスの宣言', 'std::string'], answer: 0, exp: 'インクルードしたファイルすべてに漏れる。' },
     ],
   },
+  // ---------- 第11回 ----------
+  {
+    id: 'ccpp-L34', lecture: 11, title: 'コピー・デフォルト実引数・const',
+    blocks: [
+      { code: code`
+class Date {
+    int y, m, d;
+public:
+    Date(int yy = 1, int mm = 1, int dd = 1) { y = yy; m = mm; d = dd; }
+    int year() const { return y; }   // const メンバ関数（書き換えない）
+};
+
+Date p;              // 1年1月1日
+Date q(2021);        // 2021年1月1日
+Date r(2022, 2);     // 2022年2月1日
+Date s = r;          // 初期化 → コピーコンストラクタ
+p = q;               // 代入   → コピー代入演算子`, numbers: false },
+      { list: [
+        'コピーコンストラクタとコピー代入演算子は**自動で作られ**、メンバを1つずつコピーする。**== は自動では作られない**。',
+        '引数なしで呼べるコンストラクタが**デフォルトコンストラクタ**。`Date a[3];` に必要。`Date()` と全部デフォルト実引数のものを両方書くと**あいまい**でエラー。',
+        '**const オブジェクト**には **const メンバ関数**しか呼べない。値を読むだけの関数には `const` を付ける。',
+      ] },
+    ],
+    questions: [
+      { q: '`Date b = a;` で呼ばれるのは？', choices: ['コピーコンストラクタ', 'コピー代入演算子', 'デフォルトコンストラクタ'], answer: 0, exp: '生成と同時なので初期化。' },
+      { q: '`const Date x(2005);` で呼べるのは？', choices: ['const メンバ関数だけ', 'すべてのメンバ関数', 'コンストラクタだけ'], answer: 0, exp: '書き換えないと約束した関数だけ。' },
+      { q: '`a == b` を書くと？', choices: ['オーバーロードしないとエラー', 'メンバを比べてくれる', 'アドレスを比べる'], answer: 0, exp: '== は自動で作られない。' },
+    ],
+  },
+  {
+    id: 'ccpp-L35', lecture: 11, title: 'this・文字列ストリーム・メンバ初期化子',
+    blocks: [
+      '**this** は呼び出したオブジェクトを指すポインタ（型は `クラス名* const`、const メンバ関数では `const クラス名* const`）。仮引数とデータメンバの名前が同じときは `this->n = n;` と書き分ける。',
+      { code: code`
+string to_string() const {
+    ostringstream s;                 // <sstream>
+    s << y << "年" << m << "月" << d << "日";
+    return s.str();                  // 書き込んだ文字列を取り出す
+}
+ostream& operator<<(ostream& s, const Date& x) { return s << x.to_string(); }
+
+class Account {
+    string full_name;
+    const Date& op;                  // 参照メンバ
+public:
+    Account(string name, const Date& d)
+        : full_name(name), op(d) { } // メンバ初期化子
+};`, numbers: false },
+      { list: [
+        '**ostringstream**（書く）・**istringstream**（読む）・**stringstream**（両方）。読み込みでは `char ch` で区切りの / を読み捨てる。',
+        '**メンバ初期化子**が必須なのは、const メンバ・参照メンバ・デフォルトコンストラクタのないクラス型のメンバ。',
+        'クラスのオブジェクトをメンバに持つのは **has-a（コンポジション）**。**struct** は省略時 public、**class** は省略時 private。',
+      ] },
+    ],
+    questions: [
+      { q: '`void add(int n) { n += n; }` でメンバの n は？', choices: ['変わらない', '倍になる', 'エラー'], answer: 0, exp: '仮引数がメンバを隠す。this->n を使う。' },
+      { q: '参照メンバを初期化できるのは？', choices: ['メンバ初期化子', '{ } の中の代入', 'どこでもよい'], answer: 0, exp: ': op(d) と書く。' },
+      { q: 'operator>> の Date の仮引数は？', choices: ['Date&', 'const Date&', 'Date'], answer: 0, exp: '読み込んで書き換えるので非 const の参照。' },
+    ],
+  },
 ];

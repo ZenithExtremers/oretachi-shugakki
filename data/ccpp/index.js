@@ -10,6 +10,7 @@ import l6 from './l6.js';
 import l8 from './l8.js';
 import l9 from './l9.js';
 import l10 from './l10.js';
+import l11 from './l11.js';
 import lessons from './lessons.js';
 
 export default {
@@ -27,6 +28,7 @@ export default {
     8: '第8回 文字列とポインタ',
     9: '第9回 参照・スコープ・オーバーロード・テンプレート',
     10: '第10回 クラス入門',
+    11: '第11回 クラスの作成',
   },
   types: {
     cloze: '文章の空欄補充',
@@ -55,6 +57,9 @@ export default {
       { lecture: 6, n: 3 },
     ],
   },
+  mocks: [
+    { name: '総合模試（{range}・30問）', minutes: 60, all: 30, note: 'すべての回から均等に出題' },
+  ],
   lessons,
-  groups: [...l1, ...l2, ...l3, ...l4, ...l5, ...l6, ...l8, ...l9, ...l10, ...midterm2026],
+  groups: [...l1, ...l2, ...l3, ...l4, ...l5, ...l6, ...l8, ...l9, ...l10, ...l11, ...midterm2026],
 };

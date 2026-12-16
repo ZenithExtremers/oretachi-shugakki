@@ -2005,3 +2005,20 @@ button:focus:not(:focus-visible) { outline: none; }
 .ms-apophis.coil { animation: gtQuake .45s 2; }
 .ms-apophis.rise .ms-coil i { border-color: #7c3aed transparent; }
 .rp-gbanner.g-shinwa { background: radial-gradient(circle at 85% 15%, #fde047 0, transparent 36%), linear-gradient(135deg, #1e1b4b, #b45309 60%, #0e7490); }
+
+/* テスト日のカウントダウン */
+.cd-card { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 16px; background: linear-gradient(135deg, color-mix(in srgb, var(--c) 16%, var(--card, #fff)), var(--card, #fff)); border: 2px solid color-mix(in srgb, var(--c) 45%, transparent); }
+.cd-card.hot { border-color: #ef4444; box-shadow: 0 0 0 3px #ef444422; }
+.cd-main { flex: 1; display: flex; flex-direction: column; }
+.cd-main small { opacity: .75; font-size: 12px; }
+.cd-main b { font-size: 22px; }
+.cd-main em { font-style: normal; font-size: 36px; color: var(--c); margin: 0 2px; }
+.cd-card.hot .cd-main em { color: #ef4444; }
+.cd-side { display: flex; flex-direction: column; gap: 2px; font-size: 12px; text-align: right; opacity: .85; }
+.cd-strip { display: flex; align-items: center; gap: 8px; overflow-x: auto; padding: 2px 0; }
+.cd-chip { display: flex; flex-direction: column; align-items: center; min-width: 64px; padding: 6px 10px; border-radius: 12px; border: 2px solid var(--c); background: color-mix(in srgb, var(--c) 10%, var(--card, #fff)); color: inherit; font: inherit; }
+.cd-chip small { font-size: 11px; opacity: .8; }
+.cd-chip b { font-size: 20px; color: var(--c); line-height: 1.1; }
+.cd-chip b small { font-size: 11px; }
+.cd-chip.hot { border-color: #ef4444; }
+.cd-chip.hot b { color: #ef4444; }
