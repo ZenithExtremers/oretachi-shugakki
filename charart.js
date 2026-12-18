@@ -1740,3 +1740,42 @@ ${[[24, 30], [44, 18], [60, 14], [76, 18], [96, 30]].map(([x, y]) => `<path d="M
 <ellipse cx="60" cy="64" rx="20" ry="16" fill="#10b981" stroke="${OL}" stroke-width="3"/>
 <path d="M52 60 q4 -4 8 0 q-4 4 -8 0z M64 60 q4 -4 8 0 q-4 4 -8 0z" fill="#fde047" stroke="${OL}" stroke-width="1.5"/><path d="M52 72 q8 6 16 0" stroke="${OL}" stroke-width="2.5" fill="#065f46"/>`),
 });
+
+// ===== 本編のラスボス：第2章 データベース・第3章 ソフトウェア設計 =====
+// 竜の頭（向きと色を変えて使う）。padlock：口にくわえた南京錠
+const dHead = (c, d) => `<path d="M40 150 q-6 -50 20 -78" stroke="${LK}" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M40 150 q-6 -50 20 -78" stroke="${c}" stroke-width="16" fill="none" stroke-linecap="round"/>
+<path d="M44 140 q-2 -30 10 -50" stroke="${d}" stroke-width="5" fill="none" stroke-dasharray="6 6"/>
+<path d="M40 66 q10 -30 44 -26 q34 6 46 26 l-6 10 q-20 -6 -40 8 q-22 12 -38 2 z" fill="${c}" stroke="${LK}" stroke-width="3" stroke-linejoin="round"/>
+<path d="M50 44 l-8 -24 l18 16 M70 38 l2 -26 l10 22" fill="${d}" stroke="${LK}" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M64 52 q6 -5 12 0 q-6 5 -12 0z" fill="#fde047" stroke="${LK}" stroke-width="1.5"/><circle cx="70" cy="52" r="1.8" fill="${LK}"/><path d="M60 44 l18 4" stroke="${LK}" stroke-width="3" stroke-linecap="round"/>
+<path d="M86 74 q14 8 30 2" fill="none" stroke="${LK}" stroke-width="2.5"/><path d="M90 77 l3 5 l3 -4 l3 5 l3 -4 l3 4" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(112 78)"><path d="M-8 0 v-10 q8 -12 16 0 v10" fill="none" stroke="#94a3b8" stroke-width="4"/><rect x="-12" y="0" width="24" height="20" rx="3" fill="#f59e0b" stroke="${LK}" stroke-width="2.5"/><circle cx="0" cy="9" r="3" fill="${LK}"/><path d="M0 10 v6" stroke="${LK}" stroke-width="2"/></g>`;
+const deadlock = lframe('dl', '#fca5a5', '#450a0a', `
+<path d="M10 150 q70 -40 140 0" fill="#7f1d1d" opacity=".6"/>
+<g transform="translate(-14 34) scale(.68)">${dHead('#3b82f6', '#1e3a8a')}</g>
+<g transform="translate(174 34) scale(-.68 .68)">${dHead('#f97316', '#7c2d12')}</g>
+<path d="M30 160 q8 -46 50 -50 q42 4 50 50z" fill="#57534e" stroke="${LK}" stroke-width="3"/>
+<path d="M62 92 q18 14 36 0" stroke="#e2e8f0" stroke-width="2.5" fill="none" stroke-dasharray="4 3"/>
+${lcrown(80, 24, 0.7, 'dl')}`);
+const deadlockL = lframe('dla', '#93c5fd', '#172554', `<g transform="translate(6 10)">${dHead('#3b82f6', '#1e3a8a')}</g><text x="44" y="30" font-size="14" font-weight="900" fill="#dbeafe" font-family="monospace">SELECT</text>`);
+const deadlockR = lframe('dlb', '#fdba74', '#431407', `<g transform="translate(154 10) scale(-1 1)">${dHead('#f97316', '#7c2d12')}</g><text x="116" y="30" text-anchor="end" font-size="14" font-weight="900" fill="#ffedd5" font-family="monospace">JOIN</text>`);
+// UMLキメラ：クラス図の体、ライオンの頭（たてがみはアクティビティ図のノード）、
+// ステートマシンのヤギの頭、パッケージの翼、汎化の矢印のしっぽ
+const chimeraBody = (id) => `
+<g fill="#e0e7ff" stroke="${LK}" stroke-width="2.5"><path d="M14 54 h26 v-8 h16 v8 h4 v40 h-46z"/><path d="M146 54 h-26 v-8 h-16 v8 h-4 v40 h46z"/></g>
+<path d="M120 120 q30 4 30 -24" stroke="${LK}" stroke-width="4" fill="none"/><path d="M150 96 l-8 12 h16 z" fill="#fff" stroke="${LK}" stroke-width="2.5"/>
+<rect x="44" y="92" width="76" height="52" fill="#fff" stroke="${LK}" stroke-width="3"/><path d="M44 108 h76 M44 126 h76" stroke="${LK}" stroke-width="2"/>
+<text x="82" y="104" text-anchor="middle" font-size="10" font-weight="700" fill="${LK}" font-family="sans-serif">Chimera</text><text x="50" y="120" font-size="8" fill="#475569">- heads: 3</text><text x="50" y="138" font-size="8" fill="#475569">+ roar()</text>
+<path d="M50 144 v12 M70 144 v12 M96 144 v12 M114 144 v12" stroke="${LK}" stroke-width="6" stroke-linecap="round"/>
+<g transform="translate(110 54)"><rect x="-16" y="-12" width="36" height="24" rx="10" fill="#bbf7d0" stroke="${LK}" stroke-width="2.5"/><path d="M-12 -12 q-8 -16 4 -18 M16 -12 q8 -16 -4 -18" stroke="#a16207" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="-4" cy="-1" r="2" fill="${LK}"/><circle cx="8" cy="-1" r="2" fill="${LK}"/><path d="M-2 6 q4 3 8 0" stroke="${LK}" stroke-width="1.8" fill="none"/></g>
+<g>${Array.from({ length: 10 }, (_, i) => { const a = (i / 10) * Math.PI * 2, x = 70 + Math.cos(a) * 30, y = 66 + Math.sin(a) * 28; return i % 3 ? `<rect x="${(x - 7).toFixed(1)}" y="${(y - 6).toFixed(1)}" width="14" height="12" rx="5" fill="#fbbf24" stroke="${LK}" stroke-width="2"/>` : `<path d="M${x.toFixed(1)} ${(y - 8).toFixed(1)} l8 8 l-8 8 l-8 -8z" fill="#f59e0b" stroke="${LK}" stroke-width="2"/>`; }).join('')}</g>
+<circle cx="70" cy="66" r="22" fill="#fcd34d" stroke="${LK}" stroke-width="3"/>
+<path d="M58 62 q5 -4 10 1 q-5 4 -10 -1z M82 62 q-5 -4 -10 1 q5 4 10 -1z" fill="#dc2626" stroke="${LK}" stroke-width="1.5"/><path d="M57 55 l12 4 M83 55 l-12 4" stroke="${LK}" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M62 76 q8 -4 16 0 l-3 6 l-5 -3 l-5 3z" fill="#7f1d1d" stroke="${LK}" stroke-width="2"/>`;
+const chimera = lframe('ch', '#c4b5fd', '#1e1b4b', `${chimeraBody('ch')}${lcrown(70, 32, 0.6, 'ch')}`);
+Object.assign(LAST_ART, { deadlock, deadlockL, deadlockR, chimera });
+// 仲間になった姿（★★★★）：枠の色を変える
+Object.assign(CHAR_ART, {
+  soutouryu: lframe('dly', '#bae6fd', '#0c4a6e', `<g transform="translate(-14 34) scale(.68)">${dHead('#3b82f6', '#1e3a8a')}</g><g transform="translate(174 34) scale(-.68 .68)">${dHead('#f97316', '#7c2d12')}</g><path d="M30 160 q8 -46 50 -50 q42 4 50 50z" fill="#57534e" stroke="${LK}" stroke-width="3"/><path d="M62 112 q18 -10 36 0" stroke="#fde047" stroke-width="4" fill="none" stroke-linecap="round"/>`),
+  umlchimera: lframe('chy', '#a7f3d0', '#064e3b', chimeraBody('chy')),
+});

@@ -449,4 +449,52 @@ CREATE TABLE himoku (
       { q: 'DB を止めて取るバックアップは？', choices: ['オフラインバックアップ', 'オンラインバックアップ', 'シーケンス'], answer: 0, exp: '整合性は保ちやすいが処理が止まる。' },
     ],
   },
+  // ---------- 第12回 ----------
+  {
+    id: 'db-L24', lecture: 12, title: 'トランザクション・コミット・ロールバック',
+    blocks: [
+      '複数の SQL 文をひとかたまりにしたものが**トランザクション**。中の SQL は「全部実行された」か「1つも実行されていない」かのどちらか（**原子性**）。',
+      { code: code`
+START TRANSACTION;   -- BEGIN; でもよい
+UPDATE account SET balance = balance - 30000 WHERE id = 1;
+UPDATE account SET balance = balance + 30000 WHERE id = 2;
+COMMIT;              -- 確定する（ROLLBACK; なら全部取り消し）`, numbers: false },
+      { list: [
+        '途中の変更は「仮の状態」。**COMMIT** で確定、**ROLLBACK** でなかったことに。エラーや電源断でも自動でロールバックされる。',
+        '多くの SQL クライアントは**自動コミットモード**。1文ごとに裏でコミットされるので、うっかり DELETE は戻せない。',
+        'Oracle DB や Db2 は、指示しなくても自動でトランザクションが始まる（BEGIN を使わない）。',
+      ] },
+    ],
+    questions: [
+      { q: '振込の2つの UPDATE をまとめる理由は？', choices: ['片方だけ実行されるのを防ぐ（原子性）', '速くするため', 'インデックスのため'], answer: 0, exp: '減らしたのに増えない、を防ぐ。' },
+      { q: 'ROLLBACK すると？', choices: ['トランザクション中の変更が全部取り消し', '最後の1文だけ取り消し', '全部確定'], answer: 0, exp: 'なかったことになる。' },
+      { q: '1文ごとに自動で確定するのは？', choices: ['自動コミットモード', 'SERIALIZABLE', '排他ロック'], answer: 0, exp: 'auto commit mode。' },
+    ],
+  },
+  {
+    id: 'db-L25', lecture: 12, title: '分離レベル・ロック・デッドロック',
+    blocks: [
+      '同時に同じ行を読み書きすると起きる副作用は3つ：**ダーティーリード**（未確定を読む）、**反復不能読み取り**（UPDATE で値が変わる）、**ファントムリード**（INSERT で行数が変わる）。',
+      { table: { cols: ['分離レベル', 'ダーティー', '反復不能', 'ファントム'], rows: [
+        ['READ UNCOMMITTED', '恐れあり', '恐れあり', '恐れあり'],
+        ['READ COMMITTED（初期設定）', '発生しない', '恐れあり', '恐れあり'],
+        ['REPEATABLE READ', '発生しない', '発生しない', '恐れあり'],
+        ['SERIALIZABLE（安全・低速）', '発生しない', '発生しない', '発生しない'],
+      ] } },
+      { code: code`
+SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+SELECT * FROM account WHERE id = 1 FOR UPDATE;   -- 行の排他ロック
+LOCK TABLE account IN EXCLUSIVE MODE;             -- 表ロック（SHARE で共有）`, numbers: false },
+      { list: [
+        '**排他ロック**はほかのロックを許さない（更新時）、**共有ロック**は共有ロックどうしを許す（読み取り時）。**NOWAIT** なら待たずにエラー。ロックは**最小限**に。',
+        '**デッドロック**：X をロックした A が Y を、Y をロックした B が X を待ち合う。DBMS が片方を強制的に失敗させて解決する。',
+        '防ぐには：**トランザクションを短く**、**同じ順番でロック**する。',
+      ] },
+    ],
+    questions: [
+      { q: 'コミット前の値を読んでしまうのは？', choices: ['ダーティーリード', 'ファントムリード', 'デッドロック'], answer: 0, exp: '取り消されるかもしれない値。' },
+      { q: '多くの DBMS の初期設定は？', choices: ['READ COMMITTED', 'SERIALIZABLE', 'READ UNCOMMITTED'], answer: 0, exp: 'ダーティーリードだけ防ぐ。' },
+      { q: 'デッドロックを防ぐには？', choices: ['同じ順番でロック', 'ロックを増やす', '自動コミットにする'], answer: 0, exp: 'X→Y の順にそろえる。' },
+    ],
+  },
 ];

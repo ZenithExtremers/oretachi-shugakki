@@ -168,6 +168,8 @@ export const CHARS = {
   horizon: { name: '事象の地平線王ホライズン', icon: '🕳️', rar: 4, subj: 'uchu', hp: 125, atk: 31, limited: 'last', skill: { kind: 'horizon', pow: 3, cost: 4, name: '事象の地平線' }, prof: '光さえ逃がさないブラックホールの王。仲間になってからは、その重力で敵の動きを止めてくれる。' },
   sol: { name: '太陽王ソル', icon: '☀️', rar: 4, subj: 'taiyo', hp: 130, atk: 31, limited: 'last', skill: { kind: 'solar', pow: 2.5, cost: 5, name: 'コロナ質量放出' } },
   tyranno: { name: '暴君ティラノ', icon: '🦖', rar: 4, subj: 'kyoryu', hp: 125, atk: 33, limited: 'last', skill: { kind: 'tyrant', pow: 2.5, cost: 4, name: '骨ごとかみくだく' } },
+  soutouryu: { name: 'デッドロック双頭竜', icon: '🐉', rar: 4, subj: 'db', hp: 125, atk: 31, limited: 'last', skill: { kind: 'twinbite', pow: 1.6, cost: 4, name: '双頭の牙' }, prof: 'ゆずり合うことを覚えて仲間になった双頭竜。2つの頭が同じ順番でかみつく。' },
+  umlchimera: { name: 'UMLキメラ', icon: '🦁', rar: 4, subj: 'sd', hp: 125, atk: 31, limited: 'last', skill: { kind: 'chimera', pow: 2, cost: 5, name: '8つの図の咆哮' }, prof: '8つの図が合体した獣。仲間になってからは、図を描くたびに味方を勇気づける。' },
   phoenix: { name: '不死鳥フェニックス', icon: '🔥', rar: 4, subj: 'shinwa', hp: 125, atk: 31, limited: 'last', skill: { kind: 'rebirth', pow: 2, cost: 5, name: '転生の炎' }, prof: '終末ラグナロクの炎の中から生まれ変わった不死鳥。燃えつきても灰の中からよみがえる。' },
   elza: { name: '講和の使者エルザ', icon: '🕊️', rar: 4, subj: 'taisen', hp: 125, atk: 31, limited: 'last', skill: { kind: 'peace', pow: 2, cost: 4, name: '講和の席' }, prof: '戦火の化身が消えたあとに現れた、講和の使者（架空の人物）。どんな相手とも話し合いの席につかせる。' },
   ace: { name: 'エースパイロット', icon: '👨‍✈️', rar: 4, subj: 'doku', hp: 120, atk: 32, limited: 'last', skill: { kind: 'stealth', pow: 2, cost: 4, name: 'ステルス・ストライク' } },
@@ -258,6 +260,8 @@ const SKILL_DESC = {
   rebirth: (k) => `場の敵全員に、それぞれ攻撃力×${k.pow} のダメージ（割り振らない）＋HP全回復＋このバトルで1回、HPが0になってもHP50%で復活（使われるまで最大3ターン、自分のゲージはたまらない）`,
   thunder: (k) => `場の敵全員に、それぞれ攻撃力×${k.pow} のダメージ（割り振らない）＋3ターンのあいだ仲間全員の攻撃+25%`,
   allknow: (k) => `次の${k.pow}問、正解の選択肢が光る${DEF_NOTE}`,
+  twinbite: (k) => `ねらった敵と、場にいるほかの敵（いなければ同じ敵）に、攻撃力×${k.pow} のダメージを1回ずつ（合計2回）`,
+  chimera: (k) => `場の敵全員に、それぞれ攻撃力×${k.pow} のダメージ（割り振らない）＋自分以外の仲間のゲージ+1（守りのスキルの効果中の仲間はのぞく）`,
   feather: (k) => `場の敵全員に、それぞれ攻撃力×${k.pow} のダメージ（割り振らない）＋HP20%回復＋このバトルの経験値×1.5`,
   horns: (k) => `ねらった敵に攻撃力×${k.pow} のダメージ＋次の2回、受けるダメージ半分`,
   crush: (k) => `ねらった敵に攻撃力×${k.pow}＋その敵の残りHPの10% のダメージ（よろいごとかみくだく）`,
@@ -445,6 +449,16 @@ MID.shinwa = { after: '4', title: '冥界の審判', reward: 'kyubi', foes: [
 const midFoes = (subj) => (MID[subj]?.foes || []).map((f) => (f.boss ? { name: ENEMIES[subj].boss[f.boss][0], icon: ENEMIES[subj].boss[f.boss][1], lec: +f.boss, desc: ENEMIES[subj].boss[f.boss][2], rush: true } : { ...f, icon: MID_ART[f.art] }));
 // ラスボス：章の最後のエリアのボスを倒すと出る3形態の連戦。hpM・atkM は強さの倍率。★3でクリアすると★★★★の仲間に（すべてオリジナル）
 const LAST = {
+  db: { title: 'デッドロック双頭竜', art: 'deadlock', hpM: 1.2, atkM: 1.75, reward: 'soutouryu', crown: 'データベースの覇者', desc: '2つの頭がそれぞれ相手のロックをにぎったまま、ゆずり合わずに動かなくなった竜。SELECT の頭と JOIN の頭をもつ。', phases: [
+    { name: '双頭竜〔SELECTの頭〕', lecs: [2, 3, 4, 5], timeCut: true, tip: 'まちがえるとロック待ちで制限時間が減る' },
+    { name: '双頭竜〔JOINの頭〕', lecs: [6, 7, 8, 9], flare: true, tip: 'まちがえ続けると反撃がどんどん強くなる' },
+    { name: 'デッドロック双頭竜', lecs: [10, 11, 12], twin: true, chain: true, final: true, tip: '頭が2つ。片方だけ削るとロックされ、倒しても復活する。交互に削れ。3問続けて正解すると大ダメージ' },
+  ] },
+  sd: { title: 'UMLキメラ', art: 'chimera', hpM: 1.05, atkM: 1.3, reward: 'umlchimera', crown: '設計の覇者', desc: '8つの図が1つに合体した獣。構造の頭・ふるまいの頭・設計の頭をもち、どの図で攻めても形を変える。', phases: [
+    { name: 'UMLキメラ〔構造の頭〕', lecs: [1, 2, 4, 5], timeCut: true, tip: 'まちがえると図が組み変わり、制限時間が減る' },
+    { name: 'UMLキメラ〔ふるまいの頭〕', lecs: [6, 7, 8, 9], flare: true, tip: 'まちがえ続けると反撃がどんどん強くなる' },
+    { name: 'UMLキメラ〔設計の頭〕', lecs: [10, 11, 12], dark: true, chain: true, final: true, tip: '画面が暗く、問題文が少しずつしか見えない。3問続けて正解すると大ダメージ' },
+  ] },
   toeicL: { title: '雑音王ノイズキング', art: 'noise', hpM: 1.3, atkM: 2.0, reward: 'noiseking', crown: 'TOEICリスニングの覇者', desc: '大音量で英語をかき消す、スピーカーの体の王。', phases: [
     { name: '雑音王ノイズキング', lecs: [1, 2], noScript: true, tip: 'スクリプトは使えない' },
     { name: 'ノイズキング〔雑音モード〕', lecs: [1, 2], noScript: true, fast: true, tip: '読み上げが速く、再生は2回まで' },
@@ -564,7 +578,7 @@ export function makeRPG(ctx) {
     return ups;
   }
   // 戦闘力：HP÷2 ＋ 攻撃×5（今の科目が得意なら×1.5、全科目なら×1.2）＋ スキルの強さ
-  const SKW = { dmg: 25, heal: 120, time: 5, guard: 18, hint: 50, healguard: 160, charge: 90, nuke: 32, stardust: 30, native: 45, speedread: 40, traffic: 45, horizon: 40, chaos: 70, harmony: 160, belt: 40, coin: 6, reflect: 40, drain: 32, memory: 45, roots: 40, halfcharge: 75, weaken: 12, dot: 30, revive: 55, expup: 8, shield: 30, rollback: 50, copy: 40, poly: 35, triple: 30, homeo: 45, inertia: 40, solar: 70, charon: 40, pinball: 45, horns: 38, crush: 38, tyrant: 45, decon: 150, inspect: 15, stealth: 32, evolve: 180, fossil: 20, extinct: 14, antidote: 130, deter: 14, treaty: 20, scoop: 40, decode: 38, peace: 30, mobilize: 90, supply: 14, armistice: 20, valkyrie: 110, bewitch: 14, rebirth: 30, thunder: 34, allknow: 30, feather: 34 };
+  const SKW = { dmg: 25, heal: 120, time: 5, guard: 18, hint: 50, healguard: 160, charge: 90, nuke: 32, stardust: 30, native: 45, speedread: 40, traffic: 45, horizon: 40, chaos: 70, harmony: 160, belt: 40, coin: 6, reflect: 40, drain: 32, memory: 45, roots: 40, halfcharge: 75, weaken: 12, dot: 30, revive: 55, expup: 8, shield: 30, rollback: 50, copy: 40, poly: 35, triple: 30, homeo: 45, inertia: 40, solar: 70, charon: 40, pinball: 45, horns: 38, crush: 38, tyrant: 45, decon: 150, inspect: 15, stealth: 32, evolve: 180, fossil: 20, extinct: 14, antidote: 130, deter: 14, treaty: 20, scoop: 40, decode: 38, peace: 30, mobilize: 90, supply: 14, armistice: 20, valkyrie: 110, bewitch: 14, rebirth: 30, thunder: 34, allknow: 30, feather: 34, twinbite: 34, chimera: 40 };
   function power(id, subj = R().subj) {
     const m = member(id), k = m.skill;
     const bonus = m.bonus ? m.bonus[subj] ?? m.bonus.other : subjHit(m.subj, subj) ? 1.3 : m.subj === 'all' ? 1.2 : 1;
@@ -1471,7 +1485,7 @@ export function makeRPG(ctx) {
     const rangeLecs = isMid ? lecs.slice(0, ci + 1) : [];
     const foes = isRev ? rev.foes
       : isLast
-      ? LB.phases.map((ph) => ({ ...ph, icon: LAST_ART[LB.art], art: LB.art, boss: true, hp: Math.round(380 * lvScale * D.hp * LB.hpM), atk: Math.round(35 * lvScale * D.atk * LB.atkM) })) // 強さは自動バトルで調整（ゲキムズで最強編成の勝率 80〜95%）
+      ? LB.phases.flatMap((ph, pi) => { const b = { ...ph, pi, icon: LAST_ART[LB.art], art: LB.art, boss: true, hp: Math.round(380 * lvScale * D.hp * LB.hpM), atk: Math.round(35 * lvScale * D.atk * LB.atkM) }; return ph.twin ? [0, 1].map((h) => ({ ...b, head: h, name: `双頭竜・${h ? 'JOIN' : 'SELECT'}の頭`, icon: LAST_ART[LB.art + (h ? 'R' : 'L')] || b.icon, art: null, hp: Math.round(b.hp * 0.6), atk: Math.round(b.atk * 0.6) })) : [b]; }) /* twin：頭2つ（それぞれHP6割・攻撃6割）を同時に出す */ // 強さは自動バトルで調整（ゲキムズで最強編成の勝率 80〜95%）
       : isMid
       ? midFoes(subj).map((f) => ({ ...f, boss: true, art: f.rush ? null : f.icon, lec: f.lec || +rangeLecs[rnd(rangeLecs.length)], hp: Math.round(380 * lvScale * D.hp * (f.final ? 1.4 : 0.5) * (MID[subj].hpM || 1)), atk: Math.round(35 * lvScale * D.atk * (f.final ? 1.2 : 0.8) * (MID[subj].atkM || 1)) }))
       : boss
@@ -1491,7 +1505,7 @@ export function makeRPG(ctx) {
     }
     const maxHp = t.reduce((a, x) => a + x.hp, 0);
     // ウェーブ：雑魚ステージは3ウェーブ、ボス戦は1ウェーブ、中間ボスは1体ずつ
-    const waves = /* ボスは敵の列の真ん中に並べる */ isMid || isRev || isLast ? foes.map((_, i) => [i]) : boss ? [((z) => { z.splice(Math.floor(z.length / 2), 0, 0); return z; })(foes.map((_, i) => i).slice(1))] : [0, 1, 2].map((w) => Array.from({ length: slots }, (_, k) => w * slots + k));
+    const waves = /* ボスは敵の列の真ん中に並べる */ isLast ? foes.reduce((w, f, i) => { if (i && f.pi === foes[i - 1].pi) w[w.length - 1].push(i); else w.push([i]); return w; }, []) : isMid || isRev ? foes.map((_, i) => [i]) : boss ? [((z) => { z.splice(Math.floor(z.length / 2), 0, 0); return z; })(foes.map((_, i) => i).slice(1))] : [0, 1, 2].map((w) => Array.from({ length: slots }, (_, k) => w * slots + k));
     const st = { foes, waves, wave: 0, active: [...waves[0]], fi: 0, hp: maxHp, maxHp, gauge: Object.fromEntries(t.map((x) => [x.id, 0])), guard: 0, bonusT: 0, q: null, timer: null, left: 0, total: 1, limit: isRev ? 60 : Math.round((boss ? 90 : 12) * D.time), busy: false, combo: 0, correct: 0, miss: 0, over: false, turns: 0, event: null, rares: 0, cdMax: 3, cut: 1, chainN: 0, marks: 0, examN: 0, examOk: 0, native: 0, speedCap: 0.4, nullify: 0, weaken: 0, dot: [], revive: 0, expMul: 1, lastDmg: 0, triple: 0, coinMul: 1, reflect: 0, memory: false, roots: 0, evo: 0, immune: 0, deter: 0, treaty: 0, lock: {}, mob: 0, supply: 0, armistice: 0, peace: false, bewitch: 0, thunder: 0, allknow: 0 };
     const deckObj = DECKS.find((d) => d.id === subj) || DECKS.find((d) => d.id === subj + lec) || (subj === 'toeic' && DECKS.find((d) => d.id === 'toeic3')) || DECKS[0]; // TOEIC リーディングはレベルごとの単語帳（Part 6・7 は Lv.3）
     const deck = deckObj.words, deckId = deckObj.id;
@@ -1535,7 +1549,7 @@ export function makeRPG(ctx) {
     // ラスボスの仕掛けを短いタグで並べる（長い説明文のかわり。くわしくは出撃前の画面）
     function gimTags(f) {
       const T = [[f.gravity, '⏱ 時間が縮む'], [f.timeCut, '⏱ ミスで時間減'], [f.short, '⏱ 時間が短い'], [f.flare, `🔥 ミスで反撃UP${st.heat ? ` ×${(1 + 0.3 * st.heat).toFixed(1)}` : ''}`], [f.poison, `☠ ミスで毒${st.tox ? ` ×${st.tox}` : ''}`], [f.dark, '🌑 問題文が暗い'],
-        [f.noScript, '🚫 スクリプトなし'], [f.fast, '⏩ 速い読み上げ'], [f.double, '💥 正解で2倍'], [f.chain, `⚡ 3連続で大ダメージ ${st.chainN || 0}/3`], [f.bookmark, `📑 しおり ${st.marks || 0}/3`], [f.exam10, `📝 5問中4問 ${st.examOk || 0}/${st.examN || 0}`]];
+        [f.noScript, '🚫 スクリプトなし'], [f.fast, '⏩ 速い読み上げ'], [f.double, '💥 正解で2倍'], [f.chain, `⚡ 3連続で大ダメージ ${st.chainN || 0}/3`], [f.bookmark, `📑 しおり ${st.marks || 0}/3`], [f.exam10, `📝 5問中4問 ${st.examOk || 0}/${st.examN || 0}`], [f.twin, '🔒 頭は交互に削る']];
       return `<span class="rp-gtags">${T.filter(([on]) => on).map(([, t0]) => `<em>${t0}</em>`).join('')}</span>`;
     }
     function drawField() { const w = document.getElementById('rp-fw'); if (w) { w.innerHTML = fieldHTML(); drawHp(); } }
@@ -1605,7 +1619,10 @@ export function makeRPG(ctx) {
       dmg = Math.max(1, Math.round(dmg));
       // ヌルポには「ガッ！」（ネットのお約束「ぬるぽ」→「ガッ」）
       const gah = foes[idx].name === 'ヌルポ';
+      const tw = foes[idx].twin ? st.active.find((i) => i !== idx && foes[i].twin && foes[i].cur > 0) : undefined; // デッドロック双頭竜：もう片方の頭
+      if (tw !== undefined && foes[idx].cur / foes[idx].hp < foes[tw].cur / foes[tw].hp - 0.2) { dmg = Math.max(1, Math.round(dmg * 0.3)); label = '🔒'; if (st.fi === idx) { st.fi = tw; setTimeout(() => { if (!st.over) drawField(); }, 400); } } // 片方だけ削るとロックされる（ダメージ3割）→ もう片方をねらう
       foes[idx].cur -= dmg;
+      if (tw !== undefined && foes[idx].cur <= 0 && foes[tw].cur / foes[tw].hp > 0.3) { foes[idx].cur = Math.round(foes[idx].hp * 0.3); setTimeout(() => pop('🔒 デッドロック！ 頭が復活した', 'miss'), 300); } // もう片方がまだ元気だと復活
       pop((gah ? 'ガッ！ ' : '') + (label && label.length <= 4 ? label + ' ' : '') + dmg, gah ? 'hit big gah' : big ? 'hit big' : 'hit');
       bgm.sfx(gah ? 'gah' : big ? 'crit' : 'hit');
       const en = st.active.length > 1 ? document.querySelector(`[data-tg="${idx}"] .rp-enemy`) : document.getElementById('rp-enemy'); if (en) { en.classList.remove('shake'); void en.offsetWidth; en.classList.add('shake'); }
@@ -1648,7 +1665,7 @@ export function makeRPG(ctx) {
     const cdShort = (f) => (f.cd === 1 ? '⚠️ 次で攻撃' : `⏳ あと${f.cd}ターン`); // 敵が2体以上のときは短く
     const cdHTML = (i) => (turnAtk && foes[i].cd ? `<i class="rp-cd${foes[i].cd === 1 ? ' soon' : ''}" data-cd="${i}">${st.active.length > 1 ? cdShort(foes[i]) : cdTxt(foes[i])}</i>` : '');
     function drawCd() { document.querySelectorAll('[data-cd]').forEach((el) => { const f = foes[+el.dataset.cd]; el.textContent = st.active.length > 1 ? cdShort(f) : cdTxt(f); el.classList.toggle('soon', f.cd === 1); }); }
-    function buffHTML() { return `${st.chaos ? '<span>🌀 混沌（次の1問）</span>' : ''}${st.belt ? `<span>☄️ 小惑星 あと${st.belt}問</span>` : ''}${st.charon ? `<span>🌑 カロン あと${st.charon}問</span>` : ''}${st.pinball ? `<span>🪐 ピンボール あと${st.pinball}問</span>` : ''}${st.tox ? `<span>☠ 毒×${st.tox}</span>` : ''}${st.heat ? `<span>${subj === 'kyoryu' ? '🌊 津波' : subj === 'taisen' ? '🔥 空襲' : subj === 'shinwa' ? '🔥 炎' : '☀️ フレア'}×${(1 + 0.3 * st.heat).toFixed(1)}</span>` : ''}${st.memory ? '<span>🧠 長期記憶</span>' : ''}${st.roots ? `<span>${st.rootsBy === 'scoop' ? '📰 号外' : '🌳 ルーツ'} あと${st.roots}問</span>` : ''}${st.reflect ? '<span>↩ 返しの構え</span>' : ''}${st.coinMul > 1 ? `<span>🐿️ コイン×${st.coinMul}</span>` : ''}${st.weaken ? `<span>🐞 敵の攻撃−20% あと${st.weaken}</span>` : ''}${st.dot.length ? `<span>🐍 再帰 あと${Math.max(...st.dot.map((x) => x.n))}</span>` : ''}${st.revive ? '<span>✨ 復活まち</span>' : ''}${st.triple ? `<span>🦅 次の正解×${st.triple}</span>` : ''}${st.expMul > 1 ? `<span>🦜 経験値×${st.expMul}</span>` : ''}${st.native ? `<span>🎧 ネイティブ あと${st.native}</span>` : ''}${st.nullify ? `<span>🛡️ 次のダメージ0${st.nullify > 1 ? `×${st.nullify}` : ''}</span>` : ''}${st.speedCap > 0.4 ? '<span>📕 速読</span>' : ''}${st.homeo ? `<span>💚 恒常性 あと${st.homeo}</span>` : ''}${st.inertia ? `<span class="in">⚙️ 慣性 あと${st.inertia}</span>` : ''}${st.evo ? `<span>🧬 進化 攻撃+${st.evo * 25}%</span>` : ''}${st.immune ? `<span>🧪 免疫 あと${st.immune}</span>` : ''}${st.deter ? `<span>🏰 抑止 あと${st.deter}</span>` : ''}${st.treaty ? `<span>📜 不平等条約 あと${st.treaty}</span>` : ''}${st.mob ? `<span>📯 総動員 攻撃+20% あと${st.mob}</span>` : ''}${st.supply ? `<span>🚂 補給 あと${st.supply}</span>` : ''}${st.armistice ? `<span>🏳️ 停戦 あと${st.armistice}</span>` : ''}${st.peace ? '<span>🕊️ 講和 敵の攻撃−25%</span>' : ''}${st.bewitch ? `<span>🦊 化かし あと${st.bewitch}</span>` : ''}${st.thunder ? `<span>⚡ 雷 攻撃+25% あと${st.thunder}</span>` : ''}${st.allknow ? `<span>👁️ 全知 あと${st.allknow}問</span>` : ''}`; }
+    function buffHTML() { return `${st.chaos ? '<span>🌀 混沌（次の1問）</span>' : ''}${st.belt ? `<span>☄️ 小惑星 あと${st.belt}問</span>` : ''}${st.charon ? `<span>🌑 カロン あと${st.charon}問</span>` : ''}${st.pinball ? `<span>🪐 ピンボール あと${st.pinball}問</span>` : ''}${st.tox ? `<span>☠ 毒×${st.tox}</span>` : ''}${st.heat ? `<span>${subj === 'kyoryu' ? '🌊 津波' : subj === 'db' ? '🐉 JOINの炎' : subj === 'sd' ? '🦁 ふるまいの咆哮' : subj === 'taisen' ? '🔥 空襲' : subj === 'shinwa' ? '🔥 炎' : '☀️ フレア'}×${(1 + 0.3 * st.heat).toFixed(1)}</span>` : ''}${st.memory ? '<span>🧠 長期記憶</span>' : ''}${st.roots ? `<span>${st.rootsBy === 'scoop' ? '📰 号外' : '🌳 ルーツ'} あと${st.roots}問</span>` : ''}${st.reflect ? '<span>↩ 返しの構え</span>' : ''}${st.coinMul > 1 ? `<span>🐿️ コイン×${st.coinMul}</span>` : ''}${st.weaken ? `<span>🐞 敵の攻撃−20% あと${st.weaken}</span>` : ''}${st.dot.length ? `<span>🐍 再帰 あと${Math.max(...st.dot.map((x) => x.n))}</span>` : ''}${st.revive ? '<span>✨ 復活まち</span>' : ''}${st.triple ? `<span>🦅 次の正解×${st.triple}</span>` : ''}${st.expMul > 1 ? `<span>🦜 経験値×${st.expMul}</span>` : ''}${st.native ? `<span>🎧 ネイティブ あと${st.native}</span>` : ''}${st.nullify ? `<span>🛡️ 次のダメージ0${st.nullify > 1 ? `×${st.nullify}` : ''}</span>` : ''}${st.speedCap > 0.4 ? '<span>📕 速読</span>' : ''}${st.homeo ? `<span>💚 恒常性 あと${st.homeo}</span>` : ''}${st.inertia ? `<span class="in">⚙️ 慣性 あと${st.inertia}</span>` : ''}${st.evo ? `<span>🧬 進化 攻撃+${st.evo * 25}%</span>` : ''}${st.immune ? `<span>🧪 免疫 あと${st.immune}</span>` : ''}${st.deter ? `<span>🏰 抑止 あと${st.deter}</span>` : ''}${st.treaty ? `<span>📜 不平等条約 あと${st.treaty}</span>` : ''}${st.mob ? `<span>📯 総動員 攻撃+20% あと${st.mob}</span>` : ''}${st.supply ? `<span>🚂 補給 あと${st.supply}</span>` : ''}${st.armistice ? `<span>🏳️ 停戦 あと${st.armistice}</span>` : ''}${st.peace ? '<span>🕊️ 講和 敵の攻撃−25%</span>' : ''}${st.bewitch ? `<span>🦊 化かし あと${st.bewitch}</span>` : ''}${st.thunder ? `<span>⚡ 雷 攻撃+25% あと${st.thunder}</span>` : ''}${st.allknow ? `<span>👁️ 全知 あと${st.allknow}問</span>` : ''}`; }
     function drawBuffs() { const el = document.getElementById('rp-buffs'); if (el) el.innerHTML = buffHTML(); }
     async function enemyTurn() {
       if (!turnAtk) return;
@@ -1843,9 +1860,9 @@ export function makeRPG(ctx) {
       } else {
         if (!st.inertia) st.combo = st.memory ? Math.floor(st.combo / 2) : 0; st.miss++; // シナプス：まちがえてもコンボが半分残る
         if (F.chain) st.chainN = 0;
-        if (F.timeCut) { st.cut = Math.max(0.5, st.cut * 0.8); pop(subj === 'taiyo' ? '☀️ 黒点が広がる！ 時間が減る' : subj === 'kyoryu' ? '🔥 火球が迫る！ 時間が減る' : subj === 'doku' ? '🌫️ 毒の霧！ 時間が減る' : subj === 'taisen' ? '💥 砲撃！ 時間が減る' : subj === 'shinwa' ? '🐺 遠吠え！ 時間が減る' : 'ノイズ！ 時間が減る', 'miss'); }
+        if (F.timeCut) { st.cut = Math.max(0.5, st.cut * 0.8); pop(subj === 'taiyo' ? '☀️ 黒点が広がる！ 時間が減る' : subj === 'kyoryu' ? '🔥 火球が迫る！ 時間が減る' : subj === 'doku' ? '🌫️ 毒の霧！ 時間が減る' : subj === 'taisen' ? '💥 砲撃！ 時間が減る' : subj === 'shinwa' ? '🐺 遠吠え！ 時間が減る' : subj === 'db' ? '🔒 ロック待ち！ 時間が減る' : subj === 'sd' ? '🧩 図が組み変わる！ 時間が減る' : 'ノイズ！ 時間が減る', 'miss'); }
         const flareM = F.flare ? 1 + 0.3 * (st.heat = Math.min(4, (st.heat || 0) + 1)) : 1; // 太陽フレア：まちがえ続けるほど反撃が強くなる（最大×2.2）
-        if (F.flare) pop(`${subj === 'kyoryu' ? '🌊 津波' : subj === 'taisen' ? '🔥 空襲' : subj === 'shinwa' ? '🔥 スルトの炎' : '☀️ フレア'} 反撃×${flareM.toFixed(1)}`, 'miss');
+        if (F.flare) pop(`${subj === 'kyoryu' ? '🌊 津波' : subj === 'db' ? '🐉 JOINの炎' : subj === 'sd' ? '🦁 ふるまいの咆哮' : subj === 'taisen' ? '🔥 空襲' : subj === 'shinwa' ? '🔥 スルトの炎' : '☀️ フレア'} 反撃×${flareM.toFixed(1)}`, 'miss');
         if (isLast && subj === 'menkyo' && d === 2) st.cdMax = Math.max(1, st.cdMax - 1); // 暴走王：まちがえるたびに攻撃の間隔が短く
         bgm.sfx('miss');
         anim(document.getElementById('rp-enemy'), 'lunge'); // 敵の反撃
@@ -2188,6 +2205,13 @@ export function makeRPG(ctx) {
         if (k.kind === 'thunder') st.thunder = 3;
         if (k.kind === 'feather') { st.hp = Math.min(st.maxHp, st.hp + st.maxHp * 0.2); st.expMul = Math.max(st.expMul, 1.5); }
         drawHp(); drawBuffs(); killCheck(); }
+      else if (k.kind === 'twinbite') { // デッドロック双頭竜：2つの頭で1回ずつ
+        bgm.sfx('crit'); const live = st.active.filter((i) => foes[i].cur > 0), a = foes[st.fi]?.cur > 0 && live.includes(st.fi) ? st.fi : live[0];
+        if (a !== undefined) { hitEnemy(atkOf(x) * k.pow, '🐉双頭', true, a); const b = live.find((i) => i !== a && foes[i].cur > 0) ?? (foes[a].cur > 0 ? a : undefined); if (b !== undefined) setTimeout(() => { if (!st.over && foes[b].cur > 0) { hitEnemy(atkOf(x) * k.pow, '🐉', true, b); killCheck(); } }, 240); }
+        killCheck(); }
+      else if (k.kind === 'chimera') { // UMLキメラ：全体攻撃＋仲間のゲージ+1
+        bgm.sfx('boom'); st.active.filter((i) => foes[i].cur > 0).forEach((i, j) => hitEnemy(atkOf(x) * k.pow, j ? '' : '🦁咆哮', true, i));
+        t.forEach((m) => { if (m.id !== self.id && !st.lock[m.id]) st.gauge[m.id] = (st.gauge[m.id] || 0) + 1; }); drawTeam(); killCheck(); }
       else if (k.kind === 'allknow') { st.allknow = k.pow; if (st.qOpen) applyKnow(); pop('👁️ 全知の泉！', 'info'); bgm.sfx('skill'); drawBuffs(); }
       else if (k.kind === 'healguard') { st.hp = st.maxHp; st.guard += 2; pop('全回復＆ガード！', 'heal'); bgm.sfx('heal'); drawHp(); }
       else if (k.kind === 'hint') {

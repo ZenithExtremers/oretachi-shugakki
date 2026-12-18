@@ -1,5 +1,5 @@
 // ソフトウェア設計 基礎コース（レッスン形式）
-import { ucLibrary, cdCompany, cdAccount, cdOrder, odClass, sqSearch, cmLend, smBook, adTicket, adReturn, pdLib, pdBefore, pdAfter, ucClass, adSubmit, cdClass } from './diagrams.js';
+import { ucLibrary, cdCompany, cdAccount, cdOrder, odClass, sqSearch, cmLend, smBook, adTicket, adReturn, pdLib, pdBefore, pdAfter, ucClass, adSubmit, cdClass, cmSubmit, sqSubmit, smSubmission, pdSubmitAfter } from './diagrams.js';
 
 export default [
   {
@@ -349,6 +349,54 @@ export default [
       { q: '「公開日」はクラス？属性？', choices: ['授業資料の属性', 'クラス', 'アクター'], answer: 0, exp: '授業資料の性質。' },
       { q: '学生と教員の共通部分は？', choices: ['利用者に汎化でまとめる', 'コンポジション', 'まとめない'], answer: 0, exp: 'ID・パスワードなど。' },
       { q: '概念モデルの確かめ方は？', choices: ['オブジェクト図で場面を再現', 'すぐ実装', '操作を全部書く'], answer: 0, exp: '多重度の誤りに気づける。' },
+    ],
+  },
+  // ---------- 第12回 ----------
+  {
+    id: 'sd-L21', lecture: 12, title: 'ケーススタディ：役割分担（BCE）とレイヤ',
+    blocks: [
+      '設計では「誰が、何を頼んで、どう動くか」を決める。まず**BCE**の3つの役割に分ける。',
+      { table: { cols: ['役割', '内容', '例'], rows: [
+        ['Boundary（境界）', '利用者との窓口・画面', '課題詳細画面'],
+        ['Control（制御）', '1つのユースケースの手順', '提出管理'],
+        ['Entity（実体）', '覚えておく情報', '課題・提出物'],
+      ] } },
+      { svg: cmSubmit },
+      { list: [
+        'アクターが話すのは **Boundary だけ**。Boundary → Control → Entity の順に頼む。Boundary から Entity を直接さわらない。',
+        'BCE がそのまま**レイヤ**（ui・service・domain）になる。上の層が下の層を使い、下から上は使わない。',
+        '提出管理が提出フォームを読むと service → ui ができて双方向に → **form に切り出す**。',
+      ] },
+      { svg: pdSubmitAfter },
+    ],
+    questions: [
+      { q: '学生が直接話す相手は？', choices: ['画面（Boundary）', '提出管理', '提出物'], answer: 0, exp: 'アクターは Boundary だけ。' },
+      { q: 'Control はふつういくつ置く？', choices: ['ユースケースごとに1つ', '画面ごとに1つ', 'システムに1つ'], answer: 0, exp: '「課題を提出する」なら提出管理。' },
+      { q: 'ui の画面を作り直すと影響するのは？', choices: ['どこにも影響しない', 'domain', 'service'], answer: 0, exp: 'ui を使う層はない。' },
+    ],
+  },
+  {
+    id: 'sd-L22', lecture: 12, title: 'ケーススタディ：シーケンス図・設計クラス図・状態',
+    blocks: [
+      { svg: sqSubmit },
+      { table: { cols: ['シーケンス図', '設計クラス図・コード'], rows: [
+        ['受け取るメッセージ', '受け手の操作（is_open() は Assignment に）'],
+        ['引数・戻り値', '型（is_open(): bool）・return'],
+        ['送る向き', '関連の向き（SubmitControl → Assignment）'],
+        ['«create»', '破線の依存・コンストラクタ'],
+        ['alt / loop', 'if・else / for・while'],
+      ] } },
+      { svg: smSubmission },
+      { list: [
+        '状態 → **«enumeration»** の値（SUBMITTED・INVALID・WAITING・GRADED）、トリガ → 操作、ガード → if の条件、エフェクト → 操作の中の処理。',
+        '状態が変わらない「点数を修正する」は**内部遷移**（外に出て戻ると entry の通知がまた送られる）。',
+        '迷ったら：時間の順＝シーケンス図、1つのものの一生＝ステートマシン図、流れと担当＝アクティビティ図。',
+      ] },
+    ],
+    questions: [
+      { q: 'is_open() を書くクラスは？', choices: ['Assignment', 'SubmitControl', 'AssignmentPage'], answer: 0, exp: '受け取る側の操作。' },
+      { q: 'alt はコードでは？', choices: ['if / else', 'for', 'return'], answer: 0, exp: 'loop は for / while。' },
+      { q: '状態はクラス図で？', choices: ['列挙型＋status 属性', '子クラス', '書けない'], answer: 0, exp: '«enumeration» SubmissionStatus。' },
     ],
   },
 ];

@@ -440,3 +440,75 @@ export const cdClass = classDiagram({
     { from: 's', to: 'p', label: '提出する', fromMult: '1', toMult: '0..*' },
   ],
 });
+
+// ===== 第12回 ケーススタディ②：授業支援システムの設計（講義の題材をもとに作図） =====
+// コミュニケーション図（BCE）：課題を提出する
+export const cmSubmit = communication({
+  w: 700, h: 400,
+  nodes: [
+    { id: 's', name: '学生', x: 60, y: 50 }, { id: 'p', name: '：課題詳細画面', x: 330, y: 50 },
+    { id: 'c', name: '：提出管理', x: 330, y: 200 }, { id: 'a', name: '：課題', x: 610, y: 200 },
+    { id: 'b', name: '：提出物', x: 330, y: 350 }, { id: 'r', name: '：受付完了画面', x: 600, y: 50 },
+  ],
+  links: [
+    { from: 's', to: 'p', msgs: [{ text: '1：提出する(ファイル)' }], side: -1 },
+    { from: 'p', to: 'c', msgs: [{ text: '1.1：提出する(課題, ファイル)' }] },
+    { from: 'c', to: 'a', msgs: [{ text: '1.1.1：期限内か()' }, { text: '1.1.2 [期限内]：形式を確認する' }] },
+    { from: 'c', to: 'b', msgs: [{ text: '1.1.3：«create»(ファイル)' }] },
+    { from: 'p', to: 'r', msgs: [{ text: '1.2：表示する(受付日時)' }], side: -1 },
+  ],
+});
+
+// シーケンス図：課題を提出する
+export const sqSubmit = sequence({
+  w: 700,
+  lifelines: [
+    { id: 's', name: '学生', x: 50 }, { id: 'p', name: ':AssignmentPage', x: 175 }, { id: 'c', name: ':SubmitControl', x: 330 },
+    { id: 'a', name: ':Assignment', x: 480 }, { id: 'b', name: ':Submission', x: 620 },
+  ],
+  msgs: [
+    { from: 's', to: 'p', text: '1: submit(file)' },
+    { from: 'p', to: 'c', text: '2: submit(assignmentId, file)' },
+    { from: 'c', to: 'a', text: '3: is_open()' },
+    { from: 'a', to: 'c', text: 'open', kind: 'reply' },
+    { from: 'c', to: 'b', kind: 'create' },
+    { from: 'c', to: 'a', text: '6: add_submission(sub)' },
+    { from: 'c', to: 'p', text: 'receipt（受付日時）', kind: 'reply' },
+  ],
+  frames: [{ op: 'alt', cond: 'open', from: 4, to: 6, x1: 135, x2: 695 }],
+});
+
+// ステートマシン図：「提出物」の一生（第12回 演習課題1をもとに作図）
+export const smSubmission = stateMachine({
+  w: 700, h: 360,
+  states: [
+    { id: 'a', name: '提出済', x: 120, y: 40, w: 150 },
+    { id: 'b', name: '無効', x: 120, y: 250, w: 150 },
+    { id: 'c', name: '採点待ち', x: 400, y: 40, w: 150 },
+    { id: 'd', name: '採点済', x: 400, y: 200, w: 290, acts: ['entry / 学生に通知を送る', '点数を修正する / 点数を更新する'] },
+  ],
+  starts: [{ x: 22, y: 57 }],
+  trans: [
+    { pts: [[32, 57], [120, 57]], label: '提出する', lx: 76, ly: 45 },
+    { pts: [[195, 74], [195, 250]], label: '提出し直される', lx: 185, ly: 165, anchor: 'end' },
+    { pts: [[270, 57], [400, 57]], label: '期限が過ぎる', lx: 335, ly: 45 },
+    { pts: [[475, 74], [475, 200]], label: '採点する', lx: 485, ly: 140, anchor: 'start' },
+  ],
+});
+
+// パッケージ図：提出フォームを form に切り出したあと（第12回 アーキテクチャ設計の After）
+export const pdSubmitAfter = packageDiagram({
+  w: 690, h: 330,
+  pkgs: [
+    { x: 10, y: 20, w: 200, h: 150, name: 'ui', classes: [{ x: 25, y: 60, w: 170, label: '課題詳細画面' }, { x: 25, y: 115, w: 170, label: '受付完了画面' }] },
+    { x: 300, y: 20, w: 150, h: 110, name: 'service', classes: [{ x: 315, y: 70, w: 120, label: '提出管理' }] },
+    { x: 530, y: 20, w: 150, h: 130, name: 'domain', classes: [{ x: 545, y: 55, w: 120, label: '課題' }, { x: 545, y: 105, w: 120, label: '提出物' }] },
+    { x: 150, y: 220, w: 200, h: 80, name: 'form', classes: [{ x: 165, y: 255, w: 170, label: '提出フォーム' }] },
+  ],
+  deps: [
+    { pts: [[210, 85], [300, 85]] },
+    { pts: [[60, 188], [60, 275], [150, 275]] },
+    { pts: [[375, 148], [320, 238]] },
+    { pts: [[450, 85], [530, 85]] },
+  ],
+});

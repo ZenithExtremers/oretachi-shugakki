@@ -2022,3 +2022,20 @@ button:focus:not(:focus-visible) { outline: none; }
 .cd-chip b small { font-size: 11px; }
 .cd-chip.hot { border-color: #ef4444; }
 .cd-chip.hot b { color: #ef4444; }
+
+/* 本編のラスボスの登場演出：デッドロック双頭竜（赤い警告灯と鎖の火花）・UMLキメラ（図の線が光る） */
+.ls-deadlock.rp-lastshow { background: linear-gradient(#0f172a, #450a0a 55%, #7c2d12); }
+.ls-deadlock .ls-sky, .ls-chimera .ls-sky { display: block; position: absolute; inset: 0; overflow: hidden; }
+.ls-deadlock .ls-sky i { width: 70px; background: linear-gradient(to top, rgba(239, 68, 68, .55), rgba(249, 115, 22, .3) 60%, transparent 90%); filter: blur(5px); }
+.ls-deadlock.s1 .ls-sky i { animation: lsBeam2 1.4s ease-in-out infinite alternate; }
+.ls-deadlock.s1 .ls-sky i:nth-child(2) { animation-delay: .35s; } .ls-deadlock.s1 .ls-sky i:nth-child(3) { animation-delay: .7s; }
+.ls-deadlock .ls-embers, .ls-chimera .ls-embers { display: block; position: absolute; inset: 0; pointer-events: none; }
+.ls-deadlock.s2 .ls-embers b { animation: lsEmber 1.2s linear infinite; background: #fde047; box-shadow: 0 0 8px 2px #f59e0b; }
+.ls-deadlock.s2 { animation: gtQuake .4s 3; }
+.ls-chimera.rp-lastshow { background: linear-gradient(#020617, #1e1b4b 55%, #312e81); }
+.ls-chimera .ls-sky i { width: 4px; background: linear-gradient(to top, rgba(165, 180, 252, .9), transparent 85%); }
+.ls-chimera.s1 .ls-sky i { animation: lsBeam2 1.8s ease-in-out infinite alternate; }
+.ls-chimera.s1 .ls-sky i:nth-child(2) { animation-delay: .4s; } .ls-chimera.s1 .ls-sky i:nth-child(3) { animation-delay: .8s; }
+.ls-chimera.s2 .ls-embers b { animation: lsEmber 1.8s linear infinite; border-radius: 2px; background: #c7d2fe; box-shadow: 0 0 8px 2px #818cf8; }
+.ls-chimera.s2 { animation: gtQuake .45s 2; }
+.rp-foe .rp-enemy svg.rp-art { width: 76px; height: 76px; display: block; } /* デッドロック双頭竜の2つの頭（ラスボスの絵を2体並べる） */

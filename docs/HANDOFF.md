@@ -1,6 +1,6 @@
 # 引き継ぎメモ（新しいチャットで最初に読む）
 
-最終更新：2026-12-16（v4.34.0）
+最終更新：2026-12-18（v4.35.0）
 
 ## 基本
 - リポジトリ：ZenithExtremers/oretachi-shugakki、作業ブランチ `ccr-166814dd-wt64cg`（ここにだけ push）
@@ -11,7 +11,7 @@
 - 返事は日本語で短く
 - 新機能や見た目を変えるときは、先に選択式で質問する（質問の中身は選択肢の説明に書く。質問の前に書いた文章はユーザーに見えない）。素材の追加だけなら質問なし
 - docs/IDEAS.md のメモにある案は「アプデして」と言われてから実装
-- 変更のたびに：data/patchnotes.js の先頭に追加（先頭のバージョンがアプリのバージョン）、sw.js の CACHE を1つ上げる（今は oretachi-v141）、390px 幅で Playwright 確認、コミットして push
+- 変更のたびに：data/patchnotes.js の先頭に追加（先頭のバージョンがアプリのバージョン）、sw.js の CACHE を1つ上げる（今は oretachi-v142）、390px 幅で Playwright 確認、コミットして push
 - バージョン：左＝大きな節目、真ん中＝機能の追加、右＝小さな修正
 - ユーザーの個人情報は使わない。キャラ・ロゴ・歌詞など既存作品のものは使わず、すべてオリジナル
 - 強さの調整の基準：全員 Lv.50（★1・★2 は上限）、得意なし、正答率 80〜90%、ゲキムズ。結果を伝えるときは主人公 Lv・仲間 Lv・正答率・難易度を必ず書く。Lv.150 の主人公に合わせて敵を強くしない
@@ -24,7 +24,7 @@
 - enemies.js・enemies-stage.js：敵のデータ
 - data/<科目>/：問題・基礎コース。data/subjects.js に試験日（C/C++ 1/15・DB 1/6・設計 1/7）
 - history.js・history-map.js・data/history/：歴史ゲーム
-- C/C++ の講義は第1〜6・8〜11回（第7回の資料はない）。DB は第2〜11回（第1回はガイダンス）、設計は第1・2・4〜11回（第3回は見学）。ユーザーの方針：過去の抜けた回は気にしない、これからの回を足す。第12回が来たら第12回を足し、そのとき3章のラスボス（LAST.ccpp/db/sd、まだない）を作る。テスト：DB 1/6・設計 1/7（第13回が期末確認テスト）・C/C++ 1/15。回を足すときは：問題 l<回>.js＋index.js の lectures/groups、基礎コース lessons.js、単語帳 hima-words.js（＋RIVALS）、敵 enemies.js（lec 2体・boss）と enemies-stage.js（2ステージ×3体）、enemyart.js の絵
+- C/C++ の講義は第1〜6・8〜11回（第7回の資料はない）。DB は第2〜12回（第1回はガイダンス）、設計は第1・2・4〜12回（第3回は見学）。DB・設計は第13回が期末確認テストなので講義はここまで。ユーザーの方針：過去の抜けた回は気にしない、これからの回を足す。ラスボス：DB＝デッドロック双頭竜（最終形態は twin：頭2つを同時に出し、片方だけ削ると🔒でダメージ3割＋狙いをもう片方へ、もう片方のHPが3割より多いと倒しても3割で復活）、設計＝UMLキメラ（hpM 1.05・atkM 1.3。ゲキムズ・Lv.50・正答率85%で、設計の★3（spec,kenchiku,taka）5/6、DB は kenja,yankee,zou で 4/4）。報酬は倒したボスそのもの（soutouryu「双頭の牙」・umlchimera「8つの図の咆哮」）。C/C++ のラスボスは第12回の資料が届いてから決める（ユーザーの希望）。テスト：DB 1/6・設計 1/7（第13回が期末確認テスト）・C/C++ 1/15。回を足すときは：問題 l<回>.js＋index.js の lectures/groups、基礎コース lessons.js、単語帳 hima-words.js（＋RIVALS）、敵 enemies.js（lec 2体・boss）と enemies-stage.js（2ステージ×3体）、enemyart.js の絵
 - 第9・10回の資料（v4.23.2）は教科書のような文章形式。複数ファイルのプログラム（kazuate・Account.h）は実行チェックなしの「動作の説明」の問題にした
 - DB の SQL は tools/verify.mjs が MariaDB で実行して確かめる（apt で mariadb-server を入れて mysqld_safe で起動）。DDL を含む問題は q.sql に DROP TABLE IF EXISTS を付けた実行用 SQL を入れる。q.tableChoices: false で、出力グループ内でも文章の選択肢にできる
 - 総合模試は index.js の mocks に { all: 30 } と書くと、すべての回から均等に出題（名前の {range} が「第1〜11回」になる）。苦手だけ特訓は weakIds（w ≥ c かつ w > 0）。テストのカウントダウンは examCountdown（科目ページ）と examStrip（ホーム）
