@@ -20,6 +20,8 @@ const CSS = `
 .zc-ai{position:absolute;right:0;bottom:19%;width:min(98vw,520px);aspect-ratio:600/542}
 .zc-ai img{position:absolute;inset:0;width:100%;height:100%}
 .zc-ai .zc-hand{transform-origin:65% 92%}
+.zc-ai .zc-head{transform-origin:43% 69%}
+.zc-lit{position:absolute;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;mix-blend-mode:screen;background:radial-gradient(circle,rgba(150,240,255,.55),rgba(60,180,255,.18) 40%,transparent 70%)}
 .zc-dot{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px #5fe6ff}
 .zc-flare{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;
   background:radial-gradient(circle,#fff 0 18%,rgba(190,250,255,.9) 30%,rgba(60,200,255,.35) 55%,transparent 70%)}
@@ -44,7 +46,8 @@ export function zenchiCutin(skill = ZENCHI_SKILLS[0], host = document.body) {
   const dim = el('div', 'zc-dim', root);
   const band = el('div', 'zc-band', root);
   const ai = el('div', 'zc-ai', root);
-  const img = el('img', '', ai); img.src = 'icons/boss/zenchi_body.webp';
+  const head = el('img', 'zc-head', ai); head.src = 'icons/boss/zenchi_head.webp';
+  const brain = el('img', 'zc-head', ai); brain.src = 'icons/boss/zenchi_brain.webp';
   const gl = el('img', '', ai); gl.src = 'icons/boss/zenchi_body_g.webp'; gl.style.opacity = 0;
   const flare = el('div', 'zc-flare', ai), star = el('div', 'zc-star', ai);
   for (const f of [flare, star]) { f.style.left = TIP[0] * 100 + '%'; f.style.top = TIP[1] * 100 + '%'; }
@@ -57,6 +60,7 @@ export function zenchiCutin(skill = ZENCHI_SKILLS[0], host = document.body) {
 
   const thumb = el('img', 'zc-hand', ai); thumb.src = 'icons/boss/zenchi_thumb.webp';
   const hand = el('img', 'zc-hand', ai); hand.src = 'icons/boss/zenchi_hand.webp';
+  const lit = el('div', 'zc-lit', ai); lit.style.left = TIP[0] * 100 + '%'; lit.style.top = TIP[1] * 100 + '%';
   ai.appendChild(flare); ai.appendChild(star);
   const dots = skill.flare ? [...Array(10)].map((_, i) => { const d = el('div', 'zc-dot', ai); d.style.left = TIP[0] * 100 + '%'; d.style.top = TIP[1] * 100 + '%'; return [d, i]; }) : [];
   const o = { duration: DUR, fill: 'both' };
@@ -71,13 +75,22 @@ export function zenchiCutin(skill = ZENCHI_SKILLS[0], host = document.body) {
     // 本体：すべり込んで、あとは静かに
     A(ai, tf([[0, 'translate(70%,0) scale(1.15)', 0, 'cubic-bezier(.15,.9,.25,1)'], [550, 'translate(0,0) scale(1)', 1, 'ease-in-out'],
       [3900, 'translate(-2%,0) scale(1.03)'], [4400, 'translate(-60%,0) scale(1.05)', 0]])),
-    A(gl, op([[0, 0], [T(200), 1], [T(300), 0], [T(1000), 0], [T(1050), 1], [T(1130), 0], [T(3000), 0], [T(3020), 1], [T(3150), 0], [T(3600), 0], [T(3650), 1], [T(3730), 0], [1, 0]])),
-    // 親指を立てた手 → 手首を返して前に倒す（実際の動き：約0.8秒）
-    A(thumb, tf([[0, 'translate(0,0) rotate(0) scale(1)'], [1000, 'translate(0,0) rotate(0) scale(1)', 1, 'cubic-bezier(.45,0,.55,1)'],
-      [1700, 'translate(0,3%) rotate(72deg) scale(1.08)', 1], [1850, 'translate(0,3%) rotate(80deg) scale(1.08)', 0], [4400, 'translate(0,3%) rotate(80deg) scale(1.08)', 0]])),
-    // 人差し指を出して、そのまま止める（反動なし）
-    A(hand, tf([[0, 'translate(0,3%) rotate(-22deg) scale(1.06)', 0], [1600, 'translate(0,3%) rotate(-22deg) scale(1.06)', 0, 'cubic-bezier(.2,.6,.3,1)'],
-      [1800, 'translate(0,2%) rotate(-12deg) scale(1.04)', 1, 'cubic-bezier(.2,.6,.3,1)'], [2400, 'translate(0,0) rotate(0) scale(1)'], [4400, 'translate(0,0) rotate(0) scale(1)']])),
+    A(gl, op([[0, 0], [T(200), 1], [T(300), 0], [T(1640), 0], [T(1655), 1], [T(1720), 0], [T(3000), 0], [T(3020), 1], [T(3150), 0], [T(3600), 0], [T(3650), 1], [T(3730), 0], [1, 0]])),
+    // 頭：呼吸でわずかに上下 → 手を出すとき指先のほうへ2度かたむく。脳は0.1秒おくれてついてくる
+    ...[[head, 0], [brain, 100]].map(([e, lag]) => A(e, tf([[0, 'translateY(0) rotate(0)'], [500 + lag, 'translateY(-0.6%) rotate(0)', 1, 'ease-in-out'],
+      [900 + lag, 'translateY(0.2%) rotate(-0.8deg)', 1, 'cubic-bezier(.45,0,.55,1)'], [1900 + lag, 'translateY(0.4%) rotate(2deg)', 1, 'ease-in-out'],
+      [3000 + lag, 'translateY(0) rotate(2deg)', 1, 'ease-in-out'], [3600 + lag, 'translateY(-0.4%) rotate(1.6deg)', 1, 'ease-in-out'], [4400, 'translateY(0) rotate(1.8deg)']]))),
+    // 親指を立てた手 → 少し引いて（予備動作）→ 手首を返して前に倒す
+    A(thumb, tf([[0, 'translate(0,0) rotate(0) scale(1)'], [700, 'translate(0,0) rotate(0) scale(1)', 1, 'ease-out'],
+      [950, 'translate(-1.5%,-2%) rotate(-9deg) scale(.98)', 1, 'cubic-bezier(.5,0,.6,1)'],
+      [1650, 'translate(0,3%) rotate(72deg) scale(1.08)', 1], [1660, 'translate(4%,3%) rotate(72deg) scale(1.08)', 1], [1700, 'translate(-3%,3%) rotate(76deg) scale(1.08)', 0],
+      [4400, 'translate(0,3%) rotate(80deg) scale(1.08)', 0]])),
+    // 人差し指を出して、そのまま止める（反動なし）。切り替わりはグリッチの横ずれでかくす
+    A(hand, tf([[0, 'translate(0,3%) rotate(-22deg) scale(1.06)', 0], [1650, 'translate(0,3%) rotate(-22deg) scale(1.06)', 0],
+      [1660, 'translate(-4%,3%) rotate(-20deg) scale(1.06)', 1], [1700, 'translate(3%,3%) rotate(-18deg) scale(1.06)', 1],
+      [1740, 'translate(0,2.5%) rotate(-16deg) scale(1.05)', 1, 'cubic-bezier(.2,.6,.3,1)'], [2400, 'translate(0,0) rotate(0) scale(1)'], [4400, 'translate(0,0) rotate(0) scale(1)']])),
+    // 指先の光が手と顔をてらす
+    A(lit, tf([[0, 'scale(.3)', 0], [2250, 'scale(.3)', 0], [2900, 'scale(.9)', .8], [3050, 'scale(1.4)', 1], [3400, 'scale(1)', .6], [3900, 'scale(1)', .5], [4400, 'scale(1)', 0]])),
     A(txt, tf([[0, 'translateX(-40%)', 0], [2200, 'translateX(-40%)', 0, 'cubic-bezier(.2,.9,.2,1)'], [2550, 'translateX(0)'],
       [3000, 'translateX(0) skewX(0)'], [3040, 'translateX(3%) skewX(-12deg)'], [3150, 'translateX(0) skewX(0)'],
       [3900, 'translateX(0)'], [4400, 'translateX(30%)', 0]])),
@@ -100,7 +113,7 @@ export function zenchiCutin(skill = ZENCHI_SKILLS[0], host = document.body) {
         [3900, 'scale(1.15) rotate(120deg)'], [4400, 'scale(0) rotate(160deg)', 0]])),
       A(flash, op([[0, 0], [T(2970), 0], [T(3030), .85], [T(3330), 0], [1, 0]])),
     );
-  } else flash.remove();
+  } else { flash.remove(); lit.remove(); }
   const done = anims[0].finished.then(() => root.remove());
   return { done, root, anims };
 }
