@@ -8,8 +8,8 @@ export const ZENCHI_SKILLS = [
   { title: '煌めきショット', sub: '選択肢がひとつ見えなくなった！', flare: true },
   { title: 'オールスターダスト', sub: '', flare: true },
 ];
-const TIP = [0.645, 0.81]; // 立ち絵の中の人差し指の先（割合）
-const DUR = 1900;
+const TIP = [0.719, 0.815]; // 立ち絵の中の人差し指の先（割合）
+const DUR = 3200;
 
 const CSS = `
 .zc{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden;font-family:inherit}
@@ -18,8 +18,10 @@ const CSS = `
 .zc-band{position:absolute;left:-20%;right:-20%;top:22%;height:56%;transform:skewY(-8deg);
   background:linear-gradient(90deg,rgba(0,40,70,.0),rgba(0,60,100,.85) 25%,rgba(0,90,140,.9) 60%,rgba(0,40,70,.0));
   border-top:3px solid #7ff0ff;border-bottom:3px solid #7ff0ff;box-shadow:0 0 30px #29d4ff,inset 0 0 40px rgba(0,200,255,.4)}
-.zc-ai{position:absolute;right:-12%;bottom:18%;width:min(105vw,500px);aspect-ratio:510/525}
+.zc-ai{position:absolute;right:0;bottom:19%;width:min(98vw,520px);aspect-ratio:600/542}
 .zc-ai img{position:absolute;inset:0;width:100%;height:100%}
+.zc-ai .zc-hand{transform-origin:62% 100%}
+.zc-dot{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px #5fe6ff}
 .zc-flare{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;
   background:radial-gradient(circle,#fff 0 18%,rgba(190,250,255,.9) 30%,rgba(60,200,255,.35) 55%,transparent 70%)}
 .zc-star{position:absolute;width:260px;height:260px;margin:-130px 0 0 -130px;
@@ -54,35 +56,61 @@ export function zenchiCutin(skill = ZENCHI_SKILLS[0], host = document.body) {
   const scan = el('div', 'zc-scan', root);
   const flash = el('div', 'zc-flash', root);
 
+  const hand = el('img', 'zc-hand', ai); hand.src = 'icons/boss/zenchi_hand.webp';
+  ai.appendChild(flare); ai.appendChild(star);
+  const dots = skill.flare ? [...Array(8)].map((_, i) => { const d = el('div', 'zc-dot', ai); d.style.left = TIP[0] * 100 + '%'; d.style.top = TIP[1] * 100 + '%'; return [d, i]; }) : [];
   const o = { duration: DUR, fill: 'both' };
   const A = (e, k) => e.animate(k, o);
+  const op = (pts) => pts.map(([t, v]) => ({ offset: t, opacity: v }));
   const anims = [
-    A(dim, [{ opacity: 0 }, { opacity: .82, offset: .08 }, { opacity: .82, offset: .88 }, { opacity: 0 }]),
-    A(scan, [{ opacity: 0 }, { opacity: 1, offset: .08 }, { opacity: 1, offset: .88 }, { opacity: 0 }]),
-    A(band, [{ transform: 'skewY(-8deg) translateX(110%)' }, { transform: 'skewY(-8deg) translateX(0)', offset: .14, easing: 'cubic-bezier(.2,.8,.2,1)' },
-      { transform: 'skewY(-8deg) translateX(-3%)', offset: .86 }, { transform: 'skewY(-8deg) translateX(-120%)' }]),
-    A(ai, [{ transform: 'translateX(70%) scale(1.15)', opacity: 0 }, { transform: 'translateX(0) scale(1)', opacity: 1, offset: .18, easing: 'cubic-bezier(.15,.9,.25,1)' },
-      { transform: 'translateX(-2%) scale(1.03)', opacity: 1, offset: .86 }, { transform: 'translateX(-60%) scale(1.05)', opacity: 0 }]),
-    // バグった絵がチラッと出る
-    A(gl, [{ opacity: 0 }, { opacity: 1, offset: .10 }, { opacity: 0, offset: .13 }, { opacity: 0, offset: .55 }, { opacity: 1, offset: .56 }, { opacity: 0, offset: .59 },
-      { opacity: 0, offset: .80 }, { opacity: 1, offset: .81 }, { opacity: 0, offset: .84 }, { opacity: 0 }]),
-    A(ai, [{ filter: 'none' }, { filter: 'none', offset: .55 }, { filter: 'hue-rotate(-40deg) saturate(2)', offset: .56 }, { filter: 'none', offset: .59 }, { filter: 'none' }]),
-    A(txt, [{ transform: 'translateX(-40%)', opacity: 0 }, { transform: 'translateX(-40%)', opacity: 0, offset: .22 },
-      { transform: 'translateX(4%)', opacity: 1, offset: .30, easing: 'cubic-bezier(.2,.9,.2,1)' }, { transform: 'translateX(0)', opacity: 1, offset: .34 },
-      { transform: 'translateX(-1%) skewX(0)', opacity: 1, offset: .56 }, { transform: 'translateX(3%) skewX(-12deg)', opacity: 1, offset: .57 }, { transform: 'translateX(0) skewX(0)', opacity: 1, offset: .60 },
-      { transform: 'translateX(0)', opacity: 1, offset: .86 }, { transform: 'translateX(30%)', opacity: 0 }]),
+    A(dim, op([[0, 0], [.05, .82], [.9, .82], [1, 0]])),
+    A(scan, op([[0, 0], [.05, 1], [.9, 1], [1, 0]])),
+    A(band, [{ offset: 0, transform: 'skewY(-8deg) translateX(110%)' }, { offset: .09, transform: 'skewY(-8deg) translateX(0)', easing: 'cubic-bezier(.2,.8,.2,1)' },
+      { offset: .9, transform: 'skewY(-8deg) translateX(-3%)' }, { offset: 1, transform: 'skewY(-8deg) translateX(-120%)' }]),
+    // 本体：すべり込んで、ふわふわ
+    A(ai, [{ offset: 0, transform: 'translate(70%,0) scale(1.15)', opacity: 0 }, { offset: .12, transform: 'translate(0,0) scale(1)', opacity: 1, easing: 'cubic-bezier(.15,.9,.25,1)' },
+      { offset: .2, transform: 'translate(0,-1.5%) scale(1)', opacity: 1 }, { offset: .28, transform: 'translate(0,0) scale(1)', opacity: 1 },
+      { offset: .42, transform: 'translate(-1%,0) scale(1.02)', opacity: 1 }, { offset: .6, transform: 'translate(-1%,0) scale(1.02)', opacity: 1 },
+      { offset: .62, transform: 'translate(-3%,1%) scale(1.06)', opacity: 1 }, { offset: .7, transform: 'translate(-1%,0) scale(1.03)', opacity: 1 },
+      { offset: .9, transform: 'translate(-2%,0) scale(1.04)', opacity: 1 }, { offset: 1, transform: 'translate(-60%,0) scale(1.05)', opacity: 0 }]),
+    A(gl, op([[0, 0], [.07, 1], [.09, 0], [.24, 0], [.25, 1], [.27, 0], [.61, 0], [.62, 1], [.65, 0], [.84, 0], [.85, 1], [.87, 0], [1, 0]])),
+    // 手：ニュートラル（下にさげた状態）→ 持ちあげて人差し指をこっちに向ける
+    A(hand, [{ offset: 0, transform: 'translate(25%,70%) rotate(35deg) scale(.85)', opacity: 0 },
+      { offset: .28, transform: 'translate(25%,70%) rotate(35deg) scale(.85)', opacity: 0 },
+      { offset: .31, transform: 'translate(18%,45%) rotate(28deg) scale(.88)', opacity: .2, easing: 'cubic-bezier(.3,0,.2,1)' },
+      { offset: .39, transform: 'translate(-2%,-4%) rotate(-6deg) scale(1.04)', opacity: 1, easing: 'ease-out' },
+      { offset: .43, transform: 'translate(0,0) rotate(0) scale(1)', opacity: 1 },
+      { offset: .6, transform: 'translate(0,0) rotate(0) scale(1)', opacity: 1 },
+      { offset: .62, transform: 'translate(-1%,-2%) rotate(-3deg) scale(1.05)', opacity: 1 },
+      { offset: .68, transform: 'translate(0,0) rotate(0) scale(1)', opacity: 1 },
+      { offset: 1, transform: 'translate(0,0) rotate(0) scale(1)', opacity: 1 }]),
+    A(txt, [{ offset: 0, transform: 'translateX(-40%)', opacity: 0 }, { offset: .44, transform: 'translateX(-40%)', opacity: 0 },
+      { offset: .5, transform: 'translateX(4%)', opacity: 1, easing: 'cubic-bezier(.2,.9,.2,1)' }, { offset: .53, transform: 'translateX(0)', opacity: 1 },
+      { offset: .61, transform: 'translateX(0) skewX(0)', opacity: 1 }, { offset: .62, transform: 'translateX(3%) skewX(-12deg)', opacity: 1 }, { offset: .64, transform: 'translateX(0) skewX(0)', opacity: 1 },
+      { offset: .9, transform: 'translateX(0)', opacity: 1 }, { offset: 1, transform: 'translateX(30%)', opacity: 0 }]),
   ];
-  if (sub) anims.push(A(sub, [{ opacity: 0, transform: 'skewX(-10deg) translateY(20px)' }, { opacity: 0, transform: 'skewX(-10deg) translateY(20px)', offset: .52 },
-    { opacity: 1, transform: 'skewX(-10deg) translateY(0)', offset: .58 }, { opacity: 1, transform: 'skewX(-10deg) translateY(0)', offset: .86 }, { opacity: 0, transform: 'skewX(-10deg) translateY(0)' }]));
+  if (sub) anims.push(A(sub, [{ offset: 0, opacity: 0, transform: 'skewX(-10deg) translateY(20px)' }, { offset: .64, opacity: 0, transform: 'skewX(-10deg) translateY(20px)' },
+    { offset: .69, opacity: 1, transform: 'skewX(-10deg) translateY(0)' }, { offset: .9, opacity: 1, transform: 'skewX(-10deg) translateY(0)' }, { offset: 1, opacity: 0, transform: 'skewX(-10deg) translateY(0)' }]));
   if (skill.flare) {
+    // 指先に光の粒が集まる → ためて → はじける
+    for (const [d, i] of dots) {
+      const ang = i / dots.length * Math.PI * 2, r = 130 + (i % 3) * 40, st = .44 + (i % 4) * .02;
+      const x = Math.cos(ang) * r, y = Math.sin(ang) * r;
+      anims.push(A(d, [{ offset: 0, transform: `translate(${x}px,${y}px) scale(0)`, opacity: 0 },
+        { offset: st, transform: `translate(${x}px,${y}px) scale(1)`, opacity: 0 },
+        { offset: st + .02, transform: `translate(${x}px,${y}px) scale(1)`, opacity: 1, easing: 'cubic-bezier(.6,0,.9,.4)' },
+        { offset: Math.min(st + .1, .6), transform: 'translate(0,0) scale(.3)', opacity: 1 },
+        { offset: Math.min(st + .1, .6) + .005, transform: 'translate(0,0) scale(0)', opacity: 0 }, { offset: 1, transform: 'translate(0,0) scale(0)', opacity: 0 }]));
+    }
     anims.push(
-      A(flare, [{ transform: 'scale(0)', opacity: 0 }, { transform: 'scale(0)', opacity: 0, offset: .30 }, { transform: 'scale(1)', opacity: 1, offset: .38 },
-        { transform: 'scale(1.6)', opacity: 1, offset: .46 }, { transform: 'scale(9)', opacity: 1, offset: .52, easing: 'ease-in' },
-        { transform: 'scale(1.4)', opacity: 1, offset: .62 }, { transform: 'scale(1.6)', opacity: .9, offset: .86 }, { transform: 'scale(.5)', opacity: 0 }]),
-      A(star, [{ transform: 'scale(0) rotate(0)', opacity: 0 }, { transform: 'scale(0) rotate(0)', opacity: 0, offset: .34 },
-        { transform: 'scale(1) rotate(20deg)', opacity: 1, offset: .44 }, { transform: 'scale(1.8) rotate(45deg)', opacity: 1, offset: .52 },
-        { transform: 'scale(.9) rotate(70deg)', opacity: 1, offset: .62 }, { transform: 'scale(1.1) rotate(120deg)', opacity: 1, offset: .86 }, { transform: 'scale(0) rotate(160deg)', opacity: 0 }]),
-      A(flash, [{ opacity: 0 }, { opacity: 0, offset: .50 }, { opacity: .8, offset: .52 }, { opacity: 0, offset: .57 }, { opacity: 0 }]),
+      A(flare, [{ offset: 0, transform: 'scale(0)', opacity: 0 }, { offset: .43, transform: 'scale(0)', opacity: 0 }, { offset: .47, transform: 'scale(.8)', opacity: 1 },
+        { offset: .51, transform: 'scale(.6)', opacity: 1 }, { offset: .55, transform: 'scale(1.2)', opacity: 1 }, { offset: .58, transform: 'scale(.9)', opacity: 1 },
+        { offset: .62, transform: 'scale(11)', opacity: 1, easing: 'ease-in' }, { offset: .7, transform: 'scale(1.5)', opacity: 1 },
+        { offset: .9, transform: 'scale(1.7)', opacity: .9 }, { offset: 1, transform: 'scale(.5)', opacity: 0 }]),
+      A(star, [{ offset: 0, transform: 'scale(0) rotate(0)', opacity: 0 }, { offset: .56, transform: 'scale(0) rotate(0)', opacity: 0 },
+        { offset: .62, transform: 'scale(1.9) rotate(45deg)', opacity: 1 }, { offset: .7, transform: 'scale(1) rotate(70deg)', opacity: 1 },
+        { offset: .9, transform: 'scale(1.15) rotate(130deg)', opacity: 1 }, { offset: 1, transform: 'scale(0) rotate(170deg)', opacity: 0 }]),
+      A(flash, op([[0, 0], [.6, 0], [.62, .85], [.67, 0], [1, 0]])),
     );
   } else flash.remove();
   const done = anims[0].finished.then(() => root.remove());
