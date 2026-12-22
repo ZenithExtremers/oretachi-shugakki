@@ -8,7 +8,7 @@ export const ZENCHI_SKILLS = [
   { title: 'オールスターダスト', sub: '', flare: true },
 ];
 const TIP = [0.719, 0.815]; // 立ち絵の中の人差し指の先（割合）
-const DUR = 5600;
+const DUR = 4400;
 
 const CSS = `
 .zc{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden;font-family:inherit}
@@ -65,44 +65,40 @@ export function zenchiCutin(skill = ZENCHI_SKILLS[0], host = document.body) {
   const T = (ms) => ms / DUR;
   const tf = (pts) => pts.map(([t, tr, a = 1, ease]) => ({ offset: T(t), transform: tr, opacity: a, ...(ease ? { easing: ease } : {}) }));
   const anims = [
-    A(dim, op([[0, 0], [T(300), .82], [T(5100), .82], [1, 0]])),
-    A(scan, op([[0, 0], [T(300), 1], [T(5100), 1], [1, 0]])),
-    A(band, tf([[0, 'skewY(-8deg) translateX(110%)', 1, 'cubic-bezier(.2,.8,.2,1)'], [500, 'skewY(-8deg) translateX(0)'], [5100, 'skewY(-8deg) translateX(-3%)'], [5600, 'skewY(-8deg) translateX(-120%)']])),
-    // 本体：すべり込んで、ふわふわ
-    A(ai, tf([[0, 'translate(70%,0) scale(1.15)', 0, 'cubic-bezier(.15,.9,.25,1)'], [750, 'translate(0,0) scale(1)'],
-      [1200, 'translate(0,-1.2%) scale(1)', 1, 'ease-in-out'], [1700, 'translate(0,0) scale(1)', 1, 'ease-in-out'],
-      [3000, 'translate(-1%,0) scale(1.02)'], [4000, 'translate(-1%,0) scale(1.03)'],
-      [4100, 'translate(-3%,1%) scale(1.07)'], [4500, 'translate(-1%,0) scale(1.03)'],
-      [5100, 'translate(-2%,0) scale(1.04)'], [5600, 'translate(-60%,0) scale(1.05)', 0]])),
-    A(gl, op([[0, 0], [T(280), 1], [T(380), 0], [T(1500), 0], [T(1550), 1], [T(1650), 0], [T(4080), 0], [T(4100), 1], [T(4250), 0], [T(4800), 0], [T(4850), 1], [T(4950), 0], [1, 0]])),
-    // 親指を立てた手 → ゆっくり倒す
-    A(thumb, tf([[0, 'rotate(0)'], [1800, 'rotate(0) scale(1)', 1, 'cubic-bezier(.45,0,.3,1)'], [2300, 'rotate(-8deg) scale(1.02)', 1, 'cubic-bezier(.5,0,.4,1)'],
-      [2750, 'rotate(62deg) scale(.95)', 1], [2950, 'rotate(70deg) scale(.92)', 0], [5600, 'rotate(70deg) scale(.92)', 0]])),
-    // 人差し指をこっちに向けた手が出てくる
-    A(hand, tf([[0, 'rotate(-28deg) scale(.82)', 0], [2650, 'rotate(-28deg) scale(.82)', 0, 'cubic-bezier(.3,0,.3,1)'], [2950, 'rotate(-6deg) scale(.95)', 1, 'cubic-bezier(.2,.8,.3,1.3)'],
-      [3250, 'rotate(3deg) scale(1.06)', 1, 'ease-in-out'], [3550, 'rotate(0) scale(1)'], [4000, 'rotate(0) scale(1)'],
-      [4100, 'translate(-1%,-2%) rotate(-3deg) scale(1.06)'], [4400, 'rotate(0) scale(1)'], [5600, 'rotate(0) scale(1)']])),
-    A(txt, tf([[0, 'translateX(-40%)', 0], [3100, 'translateX(-40%)', 0, 'cubic-bezier(.2,.9,.2,1)'], [3450, 'translateX(4%)'], [3650, 'translateX(0)'],
-      [4080, 'translateX(0) skewX(0)'], [4120, 'translateX(3%) skewX(-12deg)'], [4250, 'translateX(0) skewX(0)'],
-      [5100, 'translateX(0)'], [5600, 'translateX(30%)', 0]])),
+    A(dim, op([[0, 0], [T(250), .82], [T(3900), .82], [1, 0]])),
+    A(scan, op([[0, 0], [T(250), 1], [T(3900), 1], [1, 0]])),
+    A(band, tf([[0, 'skewY(-8deg) translateX(110%)', 1, 'cubic-bezier(.2,.8,.2,1)'], [400, 'skewY(-8deg) translateX(0)'], [3900, 'skewY(-8deg) translateX(-3%)'], [4400, 'skewY(-8deg) translateX(-120%)']])),
+    // 本体：すべり込んで、あとは静かに
+    A(ai, tf([[0, 'translate(70%,0) scale(1.15)', 0, 'cubic-bezier(.15,.9,.25,1)'], [550, 'translate(0,0) scale(1)', 1, 'ease-in-out'],
+      [3900, 'translate(-2%,0) scale(1.03)'], [4400, 'translate(-60%,0) scale(1.05)', 0]])),
+    A(gl, op([[0, 0], [T(200), 1], [T(300), 0], [T(1000), 0], [T(1050), 1], [T(1130), 0], [T(3000), 0], [T(3020), 1], [T(3150), 0], [T(3600), 0], [T(3650), 1], [T(3730), 0], [1, 0]])),
+    // 親指を立てた手 → 手首を返して前に倒す（実際の動き：約0.8秒）
+    A(thumb, tf([[0, 'translate(0,0) rotate(0) scale(1)'], [1000, 'translate(0,0) rotate(0) scale(1)', 1, 'cubic-bezier(.45,0,.55,1)'],
+      [1700, 'translate(0,3%) rotate(72deg) scale(1.08)', 1], [1850, 'translate(0,3%) rotate(80deg) scale(1.08)', 0], [4400, 'translate(0,3%) rotate(80deg) scale(1.08)', 0]])),
+    // 人差し指を出して、そのまま止める（反動なし）
+    A(hand, tf([[0, 'translate(0,3%) rotate(-22deg) scale(1.06)', 0], [1600, 'translate(0,3%) rotate(-22deg) scale(1.06)', 0, 'cubic-bezier(.2,.6,.3,1)'],
+      [1800, 'translate(0,2%) rotate(-12deg) scale(1.04)', 1, 'cubic-bezier(.2,.6,.3,1)'], [2400, 'translate(0,0) rotate(0) scale(1)'], [4400, 'translate(0,0) rotate(0) scale(1)']])),
+    A(txt, tf([[0, 'translateX(-40%)', 0], [2200, 'translateX(-40%)', 0, 'cubic-bezier(.2,.9,.2,1)'], [2550, 'translateX(0)'],
+      [3000, 'translateX(0) skewX(0)'], [3040, 'translateX(3%) skewX(-12deg)'], [3150, 'translateX(0) skewX(0)'],
+      [3900, 'translateX(0)'], [4400, 'translateX(30%)', 0]])),
   ];
-  if (sub) anims.push(A(sub, tf([[0, 'skewX(-10deg) translateY(20px)', 0], [4250, 'skewX(-10deg) translateY(20px)', 0], [4550, 'skewX(-10deg) translateY(0)'],
-    [5100, 'skewX(-10deg) translateY(0)'], [5600, 'skewX(-10deg) translateY(0)', 0]])));
+  if (sub) anims.push(A(sub, tf([[0, 'skewX(-10deg) translateY(20px)', 0], [3150, 'skewX(-10deg) translateY(20px)', 0], [3400, 'skewX(-10deg) translateY(0)'],
+    [3900, 'skewX(-10deg) translateY(0)'], [4400, 'skewX(-10deg) translateY(0)', 0]])));
   if (skill.flare) {
     // 指先に光の粒が集まる → ためて → はじける
     for (const [d, i] of dots) {
-      const ang = i / dots.length * Math.PI * 2, r = 120 + (i % 3) * 45, st = 3250 + (i % 5) * 110;
+      const ang = i / dots.length * Math.PI * 2, r = 120 + (i % 3) * 45, st = 2300 + (i % 5) * 70;
       const x = Math.cos(ang) * r, y = Math.sin(ang) * r;
       anims.push(A(d, tf([[0, `translate(${x}px,${y}px) scale(0)`, 0], [st, `translate(${x}px,${y}px) scale(1)`, 0],
-        [st + 120, `translate(${x}px,${y}px) scale(1)`, 1, 'cubic-bezier(.6,0,.9,.4)'], [st + 520, 'translate(0,0) scale(.3)', 1],
-        [st + 540, 'translate(0,0) scale(0)', 0], [5600, 'translate(0,0) scale(0)', 0]])));
+        [st + 100, `translate(${x}px,${y}px) scale(1)`, 1, 'cubic-bezier(.6,0,.9,.4)'], [st + 380, 'translate(0,0) scale(.3)', 1],
+        [st + 400, 'translate(0,0) scale(0)', 0], [4400, 'translate(0,0) scale(0)', 0]])));
     }
     anims.push(
-      A(flare, tf([[0, 'scale(0)', 0], [3150, 'scale(0)', 0], [3400, 'scale(.7)'], [3600, 'scale(.5)'], [3800, 'scale(1)'], [3950, 'scale(.8)'],
-        [4100, 'scale(11)', 1, 'ease-out'], [4500, 'scale(1.5)'], [5100, 'scale(1.7)', .9], [5600, 'scale(.5)', 0]])),
-      A(star, tf([[0, 'scale(0) rotate(0)', 0], [3950, 'scale(0) rotate(0)', 0], [4100, 'scale(1.9) rotate(45deg)'], [4500, 'scale(1) rotate(70deg)'],
-        [5100, 'scale(1.15) rotate(130deg)'], [5600, 'scale(0) rotate(170deg)', 0]])),
-      A(flash, op([[0, 0], [T(4050), 0], [T(4120), .85], [T(4450), 0], [1, 0]])),
+      A(flare, tf([[0, 'scale(0)', 0], [2250, 'scale(0)', 0], [2450, 'scale(.7)'], [2600, 'scale(.5)'], [2780, 'scale(1)'], [2900, 'scale(.8)'],
+        [3020, 'scale(11)', 1, 'ease-out'], [3350, 'scale(1.5)'], [3900, 'scale(1.7)', .9], [4400, 'scale(.5)', 0]])),
+      A(star, tf([[0, 'scale(0) rotate(0)', 0], [2900, 'scale(0) rotate(0)', 0], [3020, 'scale(1.9) rotate(45deg)'], [3350, 'scale(1) rotate(70deg)'],
+        [3900, 'scale(1.15) rotate(120deg)'], [4400, 'scale(0) rotate(160deg)', 0]])),
+      A(flash, op([[0, 0], [T(2970), 0], [T(3030), .85], [T(3330), 0], [1, 0]])),
     );
   } else flash.remove();
   const done = anims[0].finished.then(() => root.remove());
